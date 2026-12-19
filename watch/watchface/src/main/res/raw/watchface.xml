@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace width="450" height="450">
+  <Scene backgroundColor="#000000">
+
+    <!-- Ultra bezel: tick marks every 15 degrees -->
+    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5">
+      <Line startX="225" startY="8" endX="225" endY="20">
+        <Stroke color="#B3FF4A00" thickness="3" cap="ROUND" />
+      </Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" angle="15" pivotX="0.5" pivotY="0.5">
+      <Line startX="225" startY="8" endX="225" endY="16">
+        <Stroke color="#66FF4A00" thickness="2" cap="ROUND" />
+      </Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" angle="30" pivotX="0.5" pivotY="0.5">
+      <Line startX="225" startY="8" endX="225" endY="20">
+        <Stroke color="#B3FF4A00" thickness="3" cap="ROUND" />
+      </Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" angle="45" pivotX="0.5" pivotY="0.5">
+      <Line startX="225" startY="8" endX="225" endY="16">
+        <Stroke color="#66FF4A00" thickness="2" cap="ROUND" />
+      </Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" angle="60" pivotX="0.5" pivotY="0.5">
+      <Line startX="225" startY="8" endX="225" endY="20">
+        <Stroke color="#B3FF4A00" thickness="3" cap="ROUND" />
+      </Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" angle="75" pivotX="0.5" pivotY="0.5">
+      <Line startX="225" startY="8" endX="225" endY="16">
+        <Stroke color="#66FF4A00" thickness="2" cap="ROUND" />
+      </Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" angle="90" pivotX="0.5" pivotY="0.5">
+      <Line startX="225" startY="8" endX="225" endY="20">
+        <Stroke color="#B3FF4A00" thickness="3" cap="ROUND" />
+      </Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" angle="105" pivotX="0.5" pivotY="0.5">
+      <Line startX="225" startY="8" endX="225" endY="16">
+        <Stroke color="#66FF4A00" thickness="2" cap="ROUND" />
+      </Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" angle="120" pivotX="0.5" pivotY="0.5">
+      <Line startX="225" startY="8" endX="225" endY="20">
+        <Stroke color="#B3FF4A00" thickness="3" cap="ROUND" />
+      </Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" angle="135" pivotX="0.5" pivotY="0.5">
+      <Line startX="225" startY="8" endX="225" endY="16">
+        <Stroke color="#66FF4A00" thickness="2" cap="ROUND" />
+      </Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" angle="150" pivotX="0.5" pivotY="0.5">
+      <Line startX="225" startY="8" endX="225" endY="20">
+        <Stroke color="#B3FF4A00" thickness="3" cap="ROUND" />
+      </Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" angle="165" pivotX="0.5" pivotY="0.5">
+      <Line startX="225" startY="8" endX="225" endY="16">
+        <Stroke color="#66FF4A00" thickness="2" cap="ROUND" />
+      </Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" angle="180" pivotX="0.5" pivotY="0.5">
+      <Line startX="225" startY="8" endX="225" endY="20">
+        <Stroke color="#B3FF4A00" thickness="3" cap="ROUND" />
+      </Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" angle="195" pivotX="0.5" pivotY="0.5">
+      <Line startX="225" startY="8" endX="225" endY="16">
+        <Stroke color="#66FF4A00" thickness="2" cap="ROUND" />
+      </Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" angle="210" pivotX="0.5" pivotY="0.5">
+      <Line startX="225" startY="8" endX="225" endY="20">
+        <Stroke color="#B3FF4A00" thickness="3" cap="ROUND" />
+      </Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" angle="225" pivotX="0.5" pivotY="0.5">
+      <Line startX="225" startY="8" endX="225" endY="16">
+        <Stroke color="#66FF4A00" thickness="2" cap="ROUND" />
+      </Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" angle="240" pivotX="0.5" pivotY="0.5">
+      <Line startX="225" startY="8" endX="225" endY="20">
+        <Stroke color="#B3FF4A00" thickness="3" cap="ROUND" />
+      </Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" angle="255" pivotX="0.5" pivotY="0.5">
+      <Line startX="225" startY="8" endX="225" endY="16">
+        <Stroke color="#66FF4A00" thickness="2" cap="ROUND" />
+      </Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" angle="270" pivotX="0.5" pivotY="0.5">
+      <Line startX="225" startY="8" endX="225" endY="20">
+        <Stroke color="#B3FF4A00" thickness="3" cap="ROUND" />
+      </Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" angle="285" pivotX="0.5" pivotY="0.5">
+      <Line startX="225" startY="8" endX="225" endY="16">
+        <Stroke color="#66FF4A00" thickness="2" cap="ROUND" />
+      </Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" angle="300" pivotX="0.5" pivotY="0.5">
+      <Line startX="225" startY="8" endX="225" endY="20">
+        <Stroke color="#B3FF4A00" thickness="3" cap="ROUND" />
+      </Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" angle="315" pivotX="0.5" pivotY="0.5">
+      <Line startX="225" startY="8" endX="225" endY="16">
+        <Stroke color="#66FF4A00" thickness="2" cap="ROUND" />
+      </Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" angle="330" pivotX="0.5" pivotY="0.5">
+      <Line startX="225" startY="8" endX="225" endY="20">
+        <Stroke color="#B3FF4A00" thickness="3" cap="ROUND" />
+      </Line>
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450" angle="345" pivotX="0.5" pivotY="0.5">
+      <Line startX="225" startY="8" endX="225" endY="16">
+        <Stroke color="#66FF4A00" thickness="2" cap="ROUND" />
+      </Line>
+    </PartDraw>
+
+    <!-- Compass numbers every 30 degrees -->
+    <Group name="compass_1" x="0" y="0" width="450" height="450">
+      <PartText x="205" y="30" width="40" height="28">
+        <Text align="CENTER">
+          <Font family="SYNC_TO_DEVICE" size="24" weight="BOLD" color="#FFFF4A00">N</Font>
+        </Text>
+      </PartText>
+    </Group>
+    <Group name="compass_2" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5">
+      <PartText x="205" y="30" width="40" height="28">
+        <Text align="CENTER">
+          <Font family="SYNC_TO_DEVICE" size="18" color="#FFB8C0CC">30</Font>
+        </Text>
+      </PartText>
+      <Transform target="angle" value="30" />
+    </Group>
+    <Group name="compass_3" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5">
+      <PartText x="205" y="30" width="40" height="28">
+        <Text align="CENTER">
+          <Font family="SYNC_TO_DEVICE" size="18" color="#FFB8C0CC">60</Font>
+        </Text>
+      </PartText>
+      <Transform target="angle" value="60" />
+    </Group>
+    <Group name="compass_4" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5">
+      <PartText x="205" y="30" width="40" height="28">
+        <Text align="CENTER">
+          <Font family="SYNC_TO_DEVICE" size="24" weight="BOLD" color="#FFFF4A00">E</Font>
+        </Text>
+      </PartText>
+      <Transform target="angle" value="90" />
+    </Group>
+    <Group name="compass_5" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5">
+      <PartText x="205" y="30" width="40" height="28">
+        <Text align="CENTER">
+          <Font family="SYNC_TO_DEVICE" size="18" color="#FFB8C0CC">120</Font>
+        </Text>
+      </PartText>
+      <Transform target="angle" value="120" />
+    </Group>
+    <Group name="compass_6" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5">
+      <PartText x="205" y="30" width="40" height="28">
+        <Text align="CENTER">
+          <Font family="SYNC_TO_DEVICE" size="18" color="#FFB8C0CC">150</Font>
+        </Text>
+      </PartText>
+      <Transform target="angle" value="150" />
+    </Group>
+    <Group name="compass_7" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5">
+      <PartText x="205" y="30" width="40" height="28">
+        <Text align="CENTER">
+          <Font family="SYNC_TO_DEVICE" size="24" weight="BOLD" color="#FFFF4A00">S</Font>
+        </Text>
+      </PartText>
+      <Transform target="angle" value="180" />
+    </Group>
+    <Group name="compass_8" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5">
+      <PartText x="205" y="30" width="40" height="28">
+        <Text align="CENTER">
+          <Font family="SYNC_TO_DEVICE" size="18" color="#FFB8C0CC">210</Font>
+        </Text>
+      </PartText>
+      <Transform target="angle" value="210" />
+    </Group>
+    <Group name="compass_9" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5">
+      <PartText x="205" y="30" width="40" height="28">
+        <Text align="CENTER">
+          <Font family="SYNC_TO_DEVICE" size="18" color="#FFB8C0CC">240</Font>
+        </Text>
+      </PartText>
+      <Transform target="angle" value="240" />
+    </Group>
+    <Group name="compass_10" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5">
+      <PartText x="205" y="30" width="40" height="28">
+        <Text align="CENTER">
+          <Font family="SYNC_TO_DEVICE" size="24" weight="BOLD" color="#FFFF4A00">W</Font>
+        </Text>
+      </PartText>
+      <Transform target="angle" value="270" />
+    </Group>
+    <Group name="compass_11" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5">
+      <PartText x="205" y="30" width="40" height="28">
+        <Text align="CENTER">
+          <Font family="SYNC_TO_DEVICE" size="18" color="#FFB8C0CC">300</Font>
+        </Text>
+      </PartText>
+      <Transform target="angle" value="300" />
+    </Group>
+    <Group name="compass_12" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5">
+      <PartText x="205" y="30" width="40" height="28">
+        <Text align="CENTER">
+          <Font family="SYNC_TO_DEVICE" size="18" color="#FFB8C0CC">330</Font>
+        </Text>
+      </PartText>
+      <Transform target="angle" value="330" />
+    </Group>
+
+    <!-- Inner bezel ring -->
+    <PartDraw x="0" y="0" width="450" height="450">
+      <Ellipse x="52" y="52" width="346" height="346">
+        <Stroke color="#3DFF4A00" thickness="2" />
+      </Ellipse>
+    </PartDraw>
+
+    <!-- Seconds needle + tip dot -->
+    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5">
+      <Line startX="225" startY="66" endX="225" endY="290">
+        <Stroke color="#CCFF4A00" thickness="3" cap="ROUND" />
+      </Line>
+      <Ellipse x="220" y="60" width="10" height="10">
+        <Fill color="#CCFF4A00" />
+      </Ellipse>
+      <Transform target="angle" value="[SECOND_MILLISECOND] * 6" />
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+    </PartDraw>
+
+    <!-- Date -->
+    <PartText x="0" y="98" width="450" height="30">
+      <Text align="CENTER">
+        <Font family="SYNC_TO_DEVICE" size="20" color="#FFFF4A00">
+          <Template>%s, %s %s
+            <Parameter expression="[DAY_OF_WEEK_S]" />
+            <Parameter expression="[MONTH_S]" />
+            <Parameter expression="[DAY]" />
+          </Template>
+        </Font>
+      </Text>
+    </PartText>
+
+    <!-- Big digital time -->
+    <DigitalClock x="0" y="0" width="450" height="450">
+      <TimeText x="0" y="140" width="450" height="110" format="hh:mm"
+        hourFormat="SYNC_TO_DEVICE" align="CENTER">
+        <Font family="SYNC_TO_DEVICE" size="88" weight="BOLD"
+          color="#FFFFFFFF" />
+      </TimeText>
+    </DigitalClock>
+
+    <!-- Complications: heart rate / battery / steps -->
+    <PartDraw x="0" y="0" width="450" height="450">
+      <Ellipse x="60" y="195" width="62" height="62">
+        <Fill color="#24FFFFFF" />
+        <Stroke color="#59FFFFFF" thickness="1" />
+      </Ellipse>
+      <Ellipse x="328" y="195" width="62" height="62">
+        <Fill color="#24FFFFFF" />
+        <Stroke color="#59FFFFFF" thickness="1" />
+      </Ellipse>
+      <Ellipse x="194" y="315" width="62" height="62">
+        <Fill color="#24FFFFFF" />
+        <Stroke color="#59FFFFFF" thickness="1" />
+      </Ellipse>
+    </PartDraw>
+
+    <PartText x="60" y="208" width="62" height="20">
+      <Text align="CENTER">
+        <Font family="SYNC_TO_DEVICE" size="14" color="#FFFF7A7A">
+          <Template>♥ %s<Parameter expression="[HEART_RATE]" /></Template>
+        </Font>
+      </Text>
+    </PartText>
+    <PartText x="60" y="230" width="62" height="16">
+      <Text align="CENTER">
+        <Font family="SYNC_TO_DEVICE" size="10" color="#FF8A94A6">BPM</Font>
+      </Text>
+    </PartText>
+
+    <PartText x="328" y="208" width="62" height="20">
+      <Text align="CENTER">
+        <Font family="SYNC_TO_DEVICE" size="15" color="#FF3DDC84">
+          <Template>%s%%<Parameter expression="[BATTERY_PERCENT]" /></Template>
+        </Font>
+      </Text>
+    </PartText>
+    <PartText x="328" y="230" width="62" height="16">
+      <Text align="CENTER">
+        <Font family="SYNC_TO_DEVICE" size="10" color="#FF8A94A6">BATT</Font>
+      </Text>
+    </PartText>
+
+    <PartText x="194" y="328" width="62" height="20">
+      <Text align="CENTER">
+        <Font family="SYNC_TO_DEVICE" size="14" color="#FF2AC2E6">
+          <Template>%s<Parameter expression="[STEP_COUNT]" /></Template>
+        </Font>
+      </Text>
+    </PartText>
+    <PartText x="194" y="350" width="62" height="16">
+      <Text align="CENTER">
+        <Font family="SYNC_TO_DEVICE" size="10" color="#FF8A94A6">STEPS</Font>
+      </Text>
+    </PartText>
+
+  </Scene>
+</WatchFace>

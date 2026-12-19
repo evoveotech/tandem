@@ -14,3 +14,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = "bridge"
 include(":app")
+include(":watchface")
