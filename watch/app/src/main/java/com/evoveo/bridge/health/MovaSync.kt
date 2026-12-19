@@ -216,7 +216,7 @@ object MovaServer {
         }
         val sleep = batch.filter { it.type == HealthRecord.TYPE_SLEEP }.map {
             mapOf("device_id" to DEVICE_ID, "start_ts" to it.startMs,
-                  "end_ts" to it.endMs, "synced" to 1)
+                  "end_ts" to it.endMs, "user_edited" to false, "synced" to 1)
         }
         if (!uploadTable(ctx, "hr_sample", hr)) return@withLock 0
         if (!uploadTable(ctx, "sleep_session", sleep)) return@withLock 0
