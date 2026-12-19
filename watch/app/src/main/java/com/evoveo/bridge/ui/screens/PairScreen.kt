@@ -27,6 +27,17 @@ import kotlinx.coroutines.flow.onEach
 fun PairScreen(onBack: () -> Unit) {
     val ctx = LocalContext.current
     val state by BridgeRuntime.manager.state.collectAsState()
+
+    // Devices already bonded at OS level (e.g. an iPhone paired in Settings).
+    val bonded = remember {
+        val bt = ctx.getSystemService(Context.BLUETOOTH_SERVICE) as BluetoothManager
+        try {
+            bt.adapter.bondedDevices.map {
+                DeviceScanner.Found(it.name, it.address, -60, isApple = true, solicitsAncs = false)
+            }
+        } catch (e: SecurityException) { emptyList() }
+    }
+
     val found = remember { mutableStateOf<List<DeviceScanner.Found>>(emptyList()) }
     androidx.compose.runtime.LaunchedEffect(Unit) {
         DeviceScanner(ctx).scan().onEach { f ->
@@ -49,6 +60,16 @@ fun PairScreen(onBack: () -> Unit) {
                     IphoneBleManager.LinkState.FAILED -> "Failed — tap to retry"
                     else -> "Tap your iPhone"
                 }
+            )
+        }
+        items(bonded, key = { "bond-" + it.address }) { d ->
+            Chip(
+                onClick = {
+                    val bt = ctx.getSystemService(Context.BLUETOOTH_SERVICE) as BluetoothManager
+                    BridgeRuntime.manager.connectTo(bt.adapter.getRemoteDevice(d.address))
+                },
+                modifier = Modifier.fillMaxWidth(),
+                label = { Text("${d.name ?: d.address} (paired)") }
             )
         }
         items(found.value, key = { it.address }) { d ->

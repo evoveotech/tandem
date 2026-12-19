@@ -8,6 +8,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.SharedPreferences
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
@@ -98,11 +99,15 @@ class IphoneBleManager(context: Context) : BleManager(context) {
             }
         }
 
-        bondTimeout = Runnable {
-            Log.w(TAG, "bond timeout")
-            _state.value = LinkState.FAILED
+        // Timeout only applies while actually bonding — a bonded device
+        // must never have its READY state overwritten by this timer.
+        if (_state.value == LinkState.BONDING) {
+            bondTimeout = Runnable {
+                Log.w(TAG, "bond timeout")
+                if (_state.value != LinkState.READY) _state.value = LinkState.FAILED
+            }
+            handler.postDelayed(bondTimeout!!, BOND_TIMEOUT_MS)
         }
-        handler.postDelayed(bondTimeout!!, BOND_TIMEOUT_MS)
     }
 
     private fun listenForBond(device: BluetoothDevice?) {
@@ -211,7 +216,17 @@ class IphoneBleManager(context: Context) : BleManager(context) {
         dataSource?.let { enableNotifications(it).enqueue() }
         notificationSource?.let {
             enableNotifications(it)
-                .done { _state.value = LinkState.READY }
+                .done {
+                    _state.value = LinkState.READY
+                    bluetoothDevice?.address?.let { addr ->
+                        context.getSharedPreferences("bridge", Context.MODE_PRIVATE)
+                            .edit().putString("last_device", addr).apply()
+                        bluetoothDevice?.name?.let { n ->
+                            context.getSharedPreferences("bridge", Context.MODE_PRIVATE)
+                                .edit().putString("last_name", n).apply()
+                        }
+                    }
+                }
                 .fail { _, s -> Log.e(TAG, "NS subscribe failed: $s") }
                 .enqueue()
         }
@@ -222,7 +237,16 @@ class IphoneBleManager(context: Context) : BleManager(context) {
             enableNotifications(c).enqueue()
         }
 
-        // Ask AMS for player + track attributes.
+        // Ask AMS for player + track attributes once the link is ready.
+        notificationSource?.let {
+            enableNotifications(it)
+                .done { subscribeAmsEntities() }
+                .fail { _, _ -> }
+                .enqueue()
+        }
+    }
+
+    private fun subscribeAmsEntities() {
         amsEntityAttr?.let { c ->
             writeCharacteristic(c,
                 com.evoveo.bridge.ams.Ams.entitySubscription(
@@ -266,6 +290,10 @@ class IphoneBleManager(context: Context) : BleManager(context) {
         val c = bridgeHealth ?: return
         writeCharacteristic(c, bytes, BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT).enqueue()
     }
+
+    fun lastPairedAddress(): String? =
+        context.getSharedPreferences("bridge", Context.MODE_PRIVATE)
+            .getString("last_device", null)
 
     fun connectTo(device: BluetoothDevice) {
         _state.value = LinkState.CONNECTING

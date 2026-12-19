@@ -89,7 +89,15 @@ class BridgeService : Service() {
     private fun reconnectIfBonded() {
         val bt = getSystemService(BluetoothManager::class.java)?.adapter ?: return
         try {
-            bt.bondedDevices?.firstOrNull()?.let { BridgeRuntime.manager.connectTo(it) }
+            val bonded = bt.bondedDevices ?: return
+            val last = BridgeRuntime.manager.lastPairedAddress()
+            val target = bonded.firstOrNull { it.address == last }
+                ?: bonded.firstOrNull {
+                    it.name?.contains("iphone", true) == true ||
+                        it.name?.contains("apple", true) == true
+                }
+                ?: return // nothing sensible to reconnect to — user pairs manually
+            BridgeRuntime.manager.connectTo(target)
         } catch (e: SecurityException) {
             Log.w(TAG, "no BT permission at reconnect", e)
         }
