@@ -6,7 +6,6 @@ wearCompose = "1.4.0"
 nordicBle = "2.7.3"
 coroutines = "1.8.1"
 healthServices = "1.1.0"
-watchfaceComplications = "1.2.1"
 lifecycle = "2.8.6"
 activityCompose = "1.9.2"
 coreKtx = "1.13.1"
@@ -39,7 +38,6 @@ material-icons-extended = { group = "androidx.compose.material", name = "materia
 
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 wear-ongoing = { group = "androidx.wear", name = "wear-ongoing", version = "1.0.0" }
-watchface-complications-data-source = { group = "androidx.wear.watchface", name = "watchface-complications-data-source", version.ref = "watchfaceComplications" }
 
 
 [plugins]

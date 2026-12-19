@@ -29,30 +29,17 @@ Open `ios/Bridge/Bridge.xcodeproj` in Xcode → Signing → pick your Apple ID t
 run on your iPhone. Free Apple ID works (re-sign every 7 days, or use SideStore);
 a $99/yr developer account signs for a year.
 
-## 4. Install the Bridge Ultra watch face (Modular Ultra style)
+## 4. Remove the Bridge Ultra watch face (battery drain)
+
+The face and its complication providers were removed because they drained the
+battery. To clear it off the watch:
 
 ```bash
+# switch to a Samsung face first: long-press current face → pick a stock face
+$ANDROID_HOME/platform-tools/adb -s <watch-ip>:5555 uninstall com.evoveo.bridge.watchface
 $ANDROID_HOME/platform-tools/adb -s <watch-ip>:5555 install -r \
-  watch/watchface/build/outputs/apk/debug/watchface-debug.apk
+  watch/app/build/outputs/apk/debug/app-debug.apk   # providers removed from the app too
 ```
-
-On the watch: long-press the current face → swipe to **Bridge Ultra** → tap to
-apply. Then long-press it → **Edit** to point each slot at a Bridge provider
-(one-time; Wear OS remembers):
-
-| Slot | Assign |
-|---|---|
-| Compass (top-right circle) | Bridge compass |
-| Forecast (wide strip) | Bridge weather |
-| Activity rings (bottom-left) | Bridge activity rings |
-| App icon (bottom-centre) | Bridge icon |
-| Sun dial (bottom-right) | any provider (default: sunrise/sunset) |
-| Elevation (bottom text) | Bridge elevation |
-
-Prereqs: open the Bridge app once and grant Location (weather/elevation) and
-Body sensors/Activity recognition (rings). Weather needs watch Wi-Fi; rings
-fill in as Health Services batches arrive. Untouched slots keep their system
-defaults, so the face is fully working before assignment.
 
 ## Rebuild
 

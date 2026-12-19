@@ -73,37 +73,12 @@ managers as thin wrappers.
 - **Never:** copy non-MIT code verbatim; claim "tested on device" before user verifies; commit
   keystores, provisioning profiles, or secrets.
 
-## Watch Face: "Bridge Ultra" (Modular Ultra replica)
+## Watch Face: REMOVED
 
-Replicate the Apple Watch Ultra **Modular Ultra** face (reference photo in conversation) on the
-Galaxy Watch 5 Pro. Wear OS 5 only supports Watch Face Format, so the face is declarative
-(`watchface/src/main/res/raw/watchface.xml`, WFF v1 for Wear OS 4+5 compat) and all live visuals
-that WFF expressions can't produce come from `ComplicationDataSourceService` providers inside the
-`app` module (`com.evoveo.bridge.complication`).
-
-Layout (450×450 canvas):
-
-- Elevation bezel ring: minor ticks, mirrored FT (left, 0–500) / M (right, 0–150) scales,
-  orange accent ticks across the bottom arc, tangential numerals
-- Top-left: date disc (weekday red-orange + day number) — native WFF
-- Top-center: small image complication slot + red unread-notification badge slot
-- Top-right: circular slot → Bridge compass provider (dial + `269° W`)
-- Middle: large digital `hh:mm` (white) + orange `:ss`, `SYNC_TO_DEVICE` hour format
-- Weather header + hourly forecast strip → Bridge weather provider (`PHOTO_IMAGE`,
-  Open-Meteo over watch Wi-Fi, no API key; system-provider fallback text)
-- Bottom row: activity-rings slot → Bridge rings provider (Health Services daily
-  steps/calories/distance), center app-shortcut icon slot, right circular slot
-  (default sunrise/sunset)
-- Bottom center: elevation readout `≈ +66 M` → Bridge elevation provider
-  (GPS altitude preferred, barometer fallback)
-
-Boundaries:
-
-- WFF cannot default a slot to a third-party provider → slots use sensible system-provider
-  defaults; user assigns "Bridge" providers once via long-press → Edit (persists).
-- No new deps beyond `androidx.wear.watchface:watchface-complications-data-source` (allowed:
-  androidx/wear family). Weather via `HttpURLConnection` + `org.json` (both platform-bundled).
-- Sideloaded WFF faces appear in the picker automatically on Wear OS 4+.
+The "Bridge Ultra" WFF face + `complication/*` providers were removed (see commit history).
+Reason: sensor listeners + periodic complication refreshes caused unacceptable battery drain.
+If a face is revisited, providers must not hold sensor listeners and must rely on
+`UPDATE_PERIOD_SECONDS`-driven pulls only.
 
 ## Success Criteria
 

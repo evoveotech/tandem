@@ -77,7 +77,6 @@ dependencies {
     implementation(libs.kotlinx.coroutines.guava)
     implementation(libs.wear.ongoing)
     implementation(libs.health.services)
-    implementation(libs.watchface.complications.data.source)
 
     testImplementation(libs.junit)
 }

@@ -78,19 +78,10 @@ class PassiveBridgeService : PassiveListenerService() {
                     )
                 )
             }
-            points.getData(DataType.STEPS).forEach {
-                add(HealthRecord.TYPE_STEPS, it)
-                DailyRings.add(this@PassiveBridgeService, HealthRecord.TYPE_STEPS, it.value.toDouble())
-            }
-            points.getData(DataType.DISTANCE).forEach {
-                add(HealthRecord.TYPE_DISTANCE, it)
-                DailyRings.add(this@PassiveBridgeService, HealthRecord.TYPE_DISTANCE, it.value.toDouble())
-            }
+            points.getData(DataType.STEPS).forEach { add(HealthRecord.TYPE_STEPS, it) }
+            points.getData(DataType.DISTANCE).forEach { add(HealthRecord.TYPE_DISTANCE, it) }
             points.getData(DataType.FLOORS).forEach { add(HealthRecord.TYPE_FLOORS, it) }
-            points.getData(DataType.CALORIES).forEach {
-                add(HealthRecord.TYPE_CALORIES, it)
-                DailyRings.add(this@PassiveBridgeService, HealthRecord.TYPE_CALORIES, it.value.toDouble())
-            }
+            points.getData(DataType.CALORIES).forEach { add(HealthRecord.TYPE_CALORIES, it) }
             points.getData(DataType.HEART_RATE_BPM).forEach { p ->
                 val t = p.getTimeInstant(boot).toEpochMilli()
                 add(HealthRecord(HealthRecord.TYPE_HR, t, t, p.value))
