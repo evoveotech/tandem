@@ -97,6 +97,15 @@ class BridgeService : Service() {
             }
             .launchIn(scope)
 
+        // Also flush whenever new health data lands while already linked.
+        com.evoveo.bridge.health.HealthSync.flushRequests
+            .onEach {
+                if (BridgeRuntime.manager.state.value ==
+                    com.evoveo.bridge.ble.IphoneBleManager.LinkState.READY
+                ) flushHealth()
+            }
+            .launchIn(scope)
+
         reconnectIfBonded()
     }
 
@@ -106,11 +115,13 @@ class BridgeService : Service() {
         while (true) {
             val batch = buffer.peek(32)
             if (batch.isEmpty()) return
+            var sent = 0
             for (r in batch) {
-                BridgeRuntime.manager.sendHealthPacket(r.encode())
+                if (!BridgeRuntime.manager.sendHealthPacket(r.encode())) break
+                sent++
             }
-            // iOS applies a write-with-response per record; acknowledge the batch.
-            buffer.commitSent(batch.size)
+            if (sent == 0) return // channel not up; keep everything queued
+            buffer.commitSent(sent)
             kotlinx.coroutines.delay(250)
         }
     }

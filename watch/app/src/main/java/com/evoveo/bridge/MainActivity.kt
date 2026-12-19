@@ -21,13 +21,14 @@ import com.evoveo.bridge.ui.screens.HomeScreen
 import com.evoveo.bridge.ui.screens.MediaScreen
 import com.evoveo.bridge.ui.screens.PairScreen
 import com.evoveo.bridge.ui.screens.ToolsScreen
+import com.evoveo.bridge.ui.BridgeTheme
 import com.evoveo.bridge.ui.screens.PermissionGate
 
 class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent { BridgeRoot() }
+        setContent { BridgeTheme { BridgeRoot() } }
     }
 }
 

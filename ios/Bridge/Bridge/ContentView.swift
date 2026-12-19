@@ -41,29 +41,76 @@ struct ContentView: View {
     @EnvironmentObject var ring: RingController
     @EnvironmentObject var camera: CameraController
 
+    private var linked: Bool { ble.state == .poweredOn && ble.watchConnected }
+
     var body: some View {
         NavigationStack {
             List {
-                Section("Link") {
-                    LabeledContent("Bluetooth", value: ble.state == .poweredOn ? "On" : "Off")
-                    LabeledContent("Advertising", value: ble.advertising ? "Yes" : "No")
-                    LabeledContent("Watch", value: ble.watchConnected ? "Connected" : "Waiting")
+                Section {
+                    HStack(spacing: 14) {
+                        ZStack {
+                            Circle()
+                                .fill(linked ? Color.green.opacity(0.15) : Color.gray.opacity(0.15))
+                                .frame(width: 54, height: 54)
+                            Image(systemName: "applewatch")
+                                .font(.system(size: 26))
+                                .foregroundStyle(linked ? .green : .secondary)
+                        }
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(linked ? "Watch connected" : "Waiting for watch")
+                                .font(.headline)
+                            Text(ble.state == .poweredOn
+                                 ? (ble.advertising ? "Advertising — keep this app open" : "Bluetooth on, not advertising")
+                                 : "Turn Bluetooth on")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                        Spacer()
+                        Circle()
+                            .fill(linked ? .green : ble.state == .poweredOn ? .orange : .red)
+                            .frame(width: 10, height: 10)
+                    }
+                    .padding(.vertical, 6)
                 }
+
+                Section("Health sync") {
+                    Label("Steps, distance & floors", systemImage: "figure.walk")
+                    Label("Heart rate & calories", systemImage: "heart.fill")
+                        .foregroundStyle(.red)
+                    Label("Sleep detection", systemImage: "bed.double.fill")
+                    Text("Data flows automatically while the watch and this app are connected.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+
                 if ring.ringing {
                     Section {
-                        Button("Stop ringing", role: .destructive) { ring.stop() }
+                        Button(role: .destructive) { ring.stop() } label: {
+                            Label("Stop ringing", systemImage: "bell.slash.fill")
+                                .frame(maxWidth: .infinity)
+                        }
                     }
                 }
+
                 if let img = camera.lastShot {
                     Section("Last photo") {
-                        Image(uiImage: img).resizable().scaledToFit().frame(height: 120)
+                        Image(uiImage: img)
+                            .resizable().scaledToFit()
+                            .frame(maxHeight: 160)
+                            .clipShape(RoundedRectangle(cornerRadius: 10))
                     }
                 }
-                Section("Log") {
-                    ForEach(ble.log, id: \.self) { Text($0).font(.caption) }
+
+                Section("Activity") {
+                    ForEach(ble.log, id: \.self) { line in
+                        Text(line)
+                            .font(.system(.caption2, design: .monospaced))
+                            .foregroundStyle(.secondary)
+                    }
                 }
             }
             .navigationTitle("Bridge")
         }
+        .tint(.cyan)
     }
 }

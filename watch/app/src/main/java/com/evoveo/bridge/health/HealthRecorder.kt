@@ -90,6 +90,7 @@ class PassiveBridgeService : PassiveListenerService() {
         if (records.isEmpty()) return
         scope.launch {
             HealthBuffer.get(this@PassiveBridgeService).add(records)
+            HealthSync.flushRequests.tryEmit(Unit)
             Log.i(TAG, "buffered ${records.size} records")
         }
     }
@@ -115,4 +116,9 @@ class PassiveBridgeService : PassiveListenerService() {
     override fun onPermissionLost() {
         Log.w(TAG, "health permission revoked")
     }
+}
+
+/** Shared trigger so new records flush promptly while the link is up. */
+object HealthSync {
+    val flushRequests = kotlinx.coroutines.flow.MutableSharedFlow<Unit>(extraBufferCapacity = 8)
 }

@@ -53,6 +53,7 @@ dependencies {
     implementation(libs.wear.compose.material)
     implementation(libs.wear.compose.foundation)
     implementation(libs.wear.compose.navigation)
+    implementation(libs.material.icons.extended)
 
     implementation(libs.nordic.ble.ktx)
     implementation(libs.nordic.ble.common)

@@ -12,6 +12,7 @@
 		58D7D81A24E86B63C87AC988 /* BridgeProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 344DDAEB93FDD05A9A27DA94 /* BridgeProtocol.swift */; };
 		6BAC695C6171CEB04D3E5C6D /* BleServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FCE4D5EE91735CC7D826092 /* BleServer.swift */; };
 		A23865388378AF66553C201A /* HealthStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50A027B2A0589CBC04DBB7AD /* HealthStore.swift */; };
+		E03F9FCEC73346A9F1D1A930 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3BFF44BFCFAEFE4A2B3C5F9E /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -19,6 +20,7 @@
 		2E596084B05F4F0B620D0AD6 /* RingAndCamera.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RingAndCamera.swift; sourceTree = "<group>"; };
 		2EBA9446753DB8F5EF177141 /* Bridge.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Bridge.entitlements; sourceTree = "<group>"; };
 		344DDAEB93FDD05A9A27DA94 /* BridgeProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BridgeProtocol.swift; sourceTree = "<group>"; };
+		3BFF44BFCFAEFE4A2B3C5F9E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		50A027B2A0589CBC04DBB7AD /* HealthStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthStore.swift; sourceTree = "<group>"; };
 		58E003C57BDD9F417908C0C4 /* Bridge.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Bridge.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7FCE4D5EE91735CC7D826092 /* BleServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BleServer.swift; sourceTree = "<group>"; };
@@ -29,6 +31,7 @@
 		7DC938314EF794B867060CCD /* Bridge */ = {
 			isa = PBXGroup;
 			children = (
+				3BFF44BFCFAEFE4A2B3C5F9E /* Assets.xcassets */,
 				7FCE4D5EE91735CC7D826092 /* BleServer.swift */,
 				2EBA9446753DB8F5EF177141 /* Bridge.entitlements */,
 				344DDAEB93FDD05A9A27DA94 /* BridgeProtocol.swift */,
@@ -64,6 +67,7 @@
 			buildConfigurationList = C42B1A54D22B91E34796471E /* Build configuration list for PBXNativeTarget "Bridge" */;
 			buildPhases = (
 				B7ACD7B96F68BDDDA4EF2E93 /* Sources */,
+				0A4D4B35D24B404F1BF6D859 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -86,6 +90,7 @@
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					01BD799B74B4F20209F01FFF = {
+						DevelopmentTeam = T859L4FY76;
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -108,6 +113,17 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		0A4D4B35D24B404F1BF6D859 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E03F9FCEC73346A9F1D1A930 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		B7ACD7B96F68BDDDA4EF2E93 /* Sources */ = {
@@ -133,6 +149,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = T859L4FY76;
 				INFOPLIST_FILE = Bridge/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -216,6 +233,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = T859L4FY76;
 				INFOPLIST_FILE = Bridge/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (

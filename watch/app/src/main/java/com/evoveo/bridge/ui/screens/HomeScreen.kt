@@ -1,52 +1,157 @@
 package com.evoveo.bridge.ui.screens
 
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.BluetoothDisabled
+import androidx.compose.material.icons.rounded.ErrorOutline
+import androidx.compose.material.icons.rounded.GraphicEq
+import androidx.compose.material.icons.rounded.Link
+import androidx.compose.material.icons.rounded.MusicNote
+import androidx.compose.material.icons.rounded.Notifications
+import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.Watch
+import androidx.compose.material.icons.rounded.WatchOff
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.wear.compose.material.Chip
 import androidx.wear.compose.foundation.lazy.ScalingLazyColumn
+import androidx.wear.compose.material.Chip
+import androidx.wear.compose.material.ChipDefaults
+import androidx.wear.compose.material.Icon
+import androidx.wear.compose.material.MaterialTheme
 import androidx.wear.compose.material.Text
 import com.evoveo.bridge.BridgeRuntime
-import com.evoveo.bridge.ble.IphoneBleManager
+import com.evoveo.bridge.ble.IphoneBleManager.LinkState
+import com.evoveo.bridge.ui.BridgeColors
 
 @Composable
 fun HomeScreen(onPair: () -> Unit, onAlerts: () -> Unit, onMedia: () -> Unit, onTools: () -> Unit) {
     val state by BridgeRuntime.manager.state.collectAsState()
-    val address by BridgeRuntime.manager.bondedAddress.collectAsState()
+    val name by BridgeRuntime.manager.bondedName.collectAsState()
 
     ScalingLazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp)
+        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 20.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        item { StatusRing(state) }
         item {
             Text(
                 when (state) {
-                    IphoneBleManager.LinkState.READY -> "Connected to iPhone"
-                    IphoneBleManager.LinkState.BONDING -> "Pairing…"
-                    IphoneBleManager.LinkState.CONNECTING,
-                    IphoneBleManager.LinkState.DISCOVERING,
-                    IphoneBleManager.LinkState.SUBSCRIBING -> "Connecting…"
-                    IphoneBleManager.LinkState.FAILED -> "Connection failed"
-                    IphoneBleManager.LinkState.DISCONNECTED -> "Not connected"
+                    LinkState.READY -> "Connected"
+                    LinkState.BONDING -> "Pairing…"
+                    LinkState.CONNECTING, LinkState.DISCOVERING,
+                    LinkState.SUBSCRIBING -> "Connecting…"
+                    LinkState.FAILED -> "Link failed"
+                    LinkState.DISCONNECTED -> "Disconnected"
+                },
+                style = MaterialTheme.typography.title3,
+                color = when (state) {
+                    LinkState.READY -> BridgeColors.Ok
+                    LinkState.FAILED -> BridgeColors.Warn
+                    else -> MaterialTheme.colors.onSurface
                 }
             )
         }
-        if (!address.isNullOrBlank()) item { Text(address ?: "") }
-        item { Chip(onClick = onPair, label = { Text("Pair iPhone") }) }
-        item { Chip(onClick = onAlerts, label = { Text("Notifications") }) }
-        item { Chip(onClick = onMedia, label = { Text("Media") }) }
-        item { Chip(onClick = onTools, label = { Text("Tools") }) }
+        if (!name.isNullOrBlank() && state == LinkState.READY) {
+            item {
+                Text(
+                    name!!,
+                    style = MaterialTheme.typography.caption1,
+                    color = BridgeColors.Muted,
+                    maxLines = 1, overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
         item {
-            Chip(
-                onClick = { BridgeRuntime.manager.unpair() },
-                label = { Text("Disconnect") }
+            ActionChip("Pair iPhone", Icons.Rounded.Link, onPair,
+                secondary = state != LinkState.READY)
+        }
+        item { ActionChip("Notifications", Icons.Rounded.Notifications, onAlerts) }
+        item { ActionChip("Media controls", Icons.Rounded.MusicNote, onMedia) }
+        item { ActionChip("Tools & health", Icons.Rounded.Tune, onTools) }
+    }
+}
+
+/** Pulsing ring that encodes link state — reads at a glance on the wrist. */
+@Composable
+private fun StatusRing(state: LinkState) {
+    val transition = rememberInfiniteTransition(label = "ring")
+    val pulse by transition.animateFloat(
+        initialValue = 0.75f, targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(900)),
+        label = "pulse"
+    )
+    val ringColor = when (state) {
+        LinkState.READY -> BridgeColors.Ok
+        LinkState.FAILED -> BridgeColors.Warn
+        LinkState.DISCONNECTED -> BridgeColors.Muted
+        else -> BridgeColors.Accent
+    }
+    val alpha = if (state == LinkState.READY || state == LinkState.FAILED ||
+        state == LinkState.DISCONNECTED) 1f else pulse
+
+    Box(contentAlignment = Alignment.Center, modifier = Modifier.size(96.dp)) {
+        Canvas(Modifier.fillMaxSize()) {
+            drawArc(
+                color = ringColor.copy(alpha = 0.25f),
+                startAngle = 0f, sweepAngle = 360f, useCenter = false,
+                style = Stroke(width = 6.dp.toPx(), cap = StrokeCap.Round)
+            )
+            drawArc(
+                color = ringColor.copy(alpha = alpha),
+                startAngle = -90f, sweepAngle = if (state == LinkState.READY) 360f else 270f,
+                useCenter = false,
+                style = Stroke(width = 6.dp.toPx(), cap = StrokeCap.Round)
             )
         }
+        Icon(
+            when (state) {
+                LinkState.READY -> Icons.Rounded.Watch
+                LinkState.FAILED -> Icons.Rounded.ErrorOutline
+                LinkState.DISCONNECTED -> Icons.Rounded.WatchOff
+                else -> Icons.Rounded.GraphicEq
+            },
+            contentDescription = null,
+            tint = ringColor,
+            modifier = Modifier.size(34.dp)
+        )
     }
+}
+
+@Composable
+private fun ActionChip(
+    label: String,
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    onClick: () -> Unit,
+    secondary: Boolean = false
+) {
+    Chip(
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth(),
+        colors = if (secondary) ChipDefaults.secondaryChipColors()
+                 else ChipDefaults.primaryChipColors(),
+        icon = { Icon(icon, null, modifier = Modifier.size(20.dp)) },
+        label = { Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+    )
 }

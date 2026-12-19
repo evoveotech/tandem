@@ -39,17 +39,22 @@ final class CameraController: NSObject, ObservableObject {
         AVCaptureDevice.requestAccess(for: .video) { [weak self] ok in
             guard ok, let self else { return }
             self.session.beginConfiguration()
-            defer { self.session.commitConfiguration() }
             guard let cam = AVCaptureDevice.default(.builtInWideAngleCamera,
                                                     for: .video, position: .back),
                   let input = try? AVCaptureDeviceInput(device: cam),
                   self.session.canAddInput(input),
                   self.session.canAddOutput(self.output)
-            else { return }
+            else {
+                self.session.commitConfiguration()
+                return
+            }
             self.session.addInput(input)
             self.session.addOutput(self.output)
-            self.session.startRunning()
-            self.ready = true
+            self.session.commitConfiguration()
+            DispatchQueue.global(qos: .userInitiated).async {
+                self.session.startRunning()
+                DispatchQueue.main.async { self.ready = true }
+            }
         }
     }
 

@@ -1,20 +1,39 @@
 package com.evoveo.bridge.ui.screens
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.NotificationsOff
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.wear.compose.material.Chip
 import androidx.wear.compose.foundation.lazy.ScalingLazyColumn
-import androidx.wear.compose.material.Text
 import androidx.wear.compose.foundation.lazy.items
+import androidx.wear.compose.material.Chip
+import androidx.wear.compose.material.ChipDefaults
+import androidx.wear.compose.material.Icon
+import androidx.wear.compose.material.MaterialTheme
+import androidx.wear.compose.material.Text
 import com.evoveo.bridge.BridgeRuntime
+import com.evoveo.bridge.ui.BridgeColors
+
+private val avatarPalette = listOf(
+    Color(0xFFEF5350), Color(0xFFAB47BC), Color(0xFF5C6BC0),
+    Color(0xFF26A69A), Color(0xFFFFA726), Color(0xFF66BB6A)
+)
 
 @Composable
 fun AlertsScreen() {
@@ -23,11 +42,33 @@ fun AlertsScreen() {
     ScalingLazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp)
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        item { Text("Notifications (${notifications.size})") }
-        if (notifications.isEmpty()) item { Text("Nothing yet") }
+        item {
+            Text("Notifications", style = MaterialTheme.typography.title3)
+        }
+        if (notifications.isEmpty()) {
+            item {
+                Icon(
+                    Icons.Rounded.NotificationsOff, null,
+                    tint = BridgeColors.Muted,
+                    modifier = Modifier.size(30.dp)
+                )
+            }
+            item {
+                Text(
+                    "Alerts from your iPhone\nwill land here",
+                    style = MaterialTheme.typography.caption1,
+                    color = BridgeColors.Muted,
+                    textAlign = TextAlign.Center
+                )
+            }
+        }
         items(notifications, key = { it.uid }) { n ->
+            val app = n.appName ?: n.appId ?: "iPhone"
+            val color = avatarPalette[
+                (app.hashCode() and Int.MAX_VALUE) % avatarPalette.size]
             Chip(
                 onClick = {
                     if (n.hasNegativeAction) {
@@ -35,9 +76,23 @@ fun AlertsScreen() {
                     }
                 },
                 modifier = Modifier.fillMaxWidth(),
+                colors = ChipDefaults.secondaryChipColors(),
+                icon = {
+                    Box(
+                        modifier = Modifier.size(28.dp).clip(CircleShape)
+                            .background(color),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            app.first().uppercaseChar().toString(),
+                            style = MaterialTheme.typography.title3,
+                            color = Color.White
+                        )
+                    }
+                },
                 label = {
                     Text(
-                        "${n.appName ?: n.appId ?: "iPhone"}: ${n.title ?: ""}",
+                        listOfNotNull(app, n.title).joinToString(" · "),
                         maxLines = 1, overflow = TextOverflow.Ellipsis
                     )
                 },

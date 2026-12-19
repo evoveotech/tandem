@@ -34,6 +34,7 @@ nordic-ble-common = { group = "no.nordicsemi.android", name = "ble-common", vers
 kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "coroutines" }
 kotlinx-coroutines-guava = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-guava", version.ref = "coroutines" }
 health-services = { group = "androidx.health", name = "health-services-client", version.ref = "healthServices" }
+material-icons-extended = { group = "androidx.compose.material", name = "material-icons-extended" }
 
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 

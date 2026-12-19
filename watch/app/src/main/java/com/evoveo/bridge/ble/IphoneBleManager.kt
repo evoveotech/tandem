@@ -37,6 +37,9 @@ class IphoneBleManager(context: Context) : BleManager(context) {
     private val _bondedAddress = MutableStateFlow<String?>(null)
     val bondedAddress: StateFlow<String?> = _bondedAddress.asStateFlow()
 
+    private val _bondedName = MutableStateFlow<String?>(null)
+    val bondedName: StateFlow<String?> = _bondedName.asStateFlow()
+
     private var gattRef: BluetoothGatt? = null
     private var notificationSource: BluetoothGattCharacteristic? = null
     private var dataSource: BluetoothGattCharacteristic? = null
@@ -122,6 +125,7 @@ class IphoneBleManager(context: Context) : BleManager(context) {
                     BluetoothDevice.BOND_BONDED -> {
                         cancelBondTimeout(); unlistenBond()
                         _bondedAddress.value = dev?.address
+                        _bondedName.value = dev?.name
                         afterBonded()
                     }
                     BluetoothDevice.BOND_NONE -> {
@@ -224,6 +228,7 @@ class IphoneBleManager(context: Context) : BleManager(context) {
                         bluetoothDevice?.name?.let { n ->
                             context.getSharedPreferences("bridge", Context.MODE_PRIVATE)
                                 .edit().putString("last_name", n).apply()
+                        _bondedName.value = n
                         }
                     }
                 }
@@ -286,10 +291,15 @@ class IphoneBleManager(context: Context) : BleManager(context) {
             .enqueue()
     }
 
-    fun sendHealthPacket(bytes: ByteArray) {
-        val c = bridgeHealth ?: return
+    fun sendHealthPacket(bytes: ByteArray): Boolean {
+        val c = bridgeHealth ?: return false
         writeCharacteristic(c, bytes, BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT).enqueue()
+        return true
     }
+
+    fun lastPairedName(): String? =
+        context.getSharedPreferences("bridge", Context.MODE_PRIVATE)
+            .getString("last_name", null)
 
     fun lastPairedAddress(): String? =
         context.getSharedPreferences("bridge", Context.MODE_PRIVATE)
