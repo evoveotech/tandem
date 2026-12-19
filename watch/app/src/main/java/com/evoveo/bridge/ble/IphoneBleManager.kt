@@ -252,7 +252,7 @@ class IphoneBleManager(context: Context) : BleManager(context) {
     }
 
     private fun subscribeAmsEntities() {
-        amsEntityAttr?.let { c ->
+        amsEntityUpdate?.let { c ->
             writeCharacteristic(c,
                 com.evoveo.bridge.ams.Ams.entitySubscription(
                     com.evoveo.bridge.ams.Ams.ENTITY_PLAYER,
@@ -261,27 +261,35 @@ class IphoneBleManager(context: Context) : BleManager(context) {
                     com.evoveo.bridge.ams.Ams.PLAYER_ATTR_VOLUME
                 ),
                 BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT
-            ).enqueue()
-            writeCharacteristic(c,
-                com.evoveo.bridge.ams.Ams.entitySubscription(
-                    com.evoveo.bridge.ams.Ams.ENTITY_TRACK,
-                    com.evoveo.bridge.ams.Ams.TRACK_ATTR_ARTIST,
-                    com.evoveo.bridge.ams.Ams.TRACK_ATTR_ALBUM,
-                    com.evoveo.bridge.ams.Ams.TRACK_ATTR_TITLE,
-                    com.evoveo.bridge.ams.Ams.TRACK_ATTR_DURATION
-                ),
-                BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT
-            ).enqueue()
-            writeCharacteristic(c,
-                com.evoveo.bridge.ams.Ams.entitySubscription(
-                    com.evoveo.bridge.ams.Ams.ENTITY_QUEUE,
-                    com.evoveo.bridge.ams.Ams.QUEUE_ATTR_INDEX,
-                    com.evoveo.bridge.ams.Ams.QUEUE_ATTR_COUNT,
-                    com.evoveo.bridge.ams.Ams.QUEUE_ATTR_SHUFFLE,
-                    com.evoveo.bridge.ams.Ams.QUEUE_ATTR_REPEAT
-                ),
-                BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT
-            ).enqueue()
+            )
+            .done {
+                writeCharacteristic(c,
+                    com.evoveo.bridge.ams.Ams.entitySubscription(
+                        com.evoveo.bridge.ams.Ams.ENTITY_TRACK,
+                        com.evoveo.bridge.ams.Ams.TRACK_ATTR_ARTIST,
+                        com.evoveo.bridge.ams.Ams.TRACK_ATTR_ALBUM,
+                        com.evoveo.bridge.ams.Ams.TRACK_ATTR_TITLE,
+                        com.evoveo.bridge.ams.Ams.TRACK_ATTR_DURATION
+                    ),
+                    BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT
+                )
+                .done {
+                    writeCharacteristic(c,
+                        com.evoveo.bridge.ams.Ams.entitySubscription(
+                            com.evoveo.bridge.ams.Ams.ENTITY_QUEUE,
+                            com.evoveo.bridge.ams.Ams.QUEUE_ATTR_INDEX,
+                            com.evoveo.bridge.ams.Ams.QUEUE_ATTR_COUNT,
+                            com.evoveo.bridge.ams.Ams.QUEUE_ATTR_SHUFFLE,
+                            com.evoveo.bridge.ams.Ams.QUEUE_ATTR_REPEAT
+                        ),
+                        BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT
+                    ).fail { _, st -> Log.e(TAG, "queue sub failed: $st") }.enqueue()
+                }
+                .fail { _, st -> Log.e(TAG, "track sub failed: $st") }
+                .enqueue()
+            }
+            .fail { _, st -> Log.e(TAG, "player sub failed: $st") }
+            .enqueue()
         }
     }
 

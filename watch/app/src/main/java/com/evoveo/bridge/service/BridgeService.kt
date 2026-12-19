@@ -103,8 +103,17 @@ class BridgeService : Service() {
                 if (BridgeRuntime.manager.state.value ==
                     com.evoveo.bridge.ble.IphoneBleManager.LinkState.READY
                 ) flushHealth()
+                scope.launch { runCatching { com.evoveo.bridge.health.MovaServer.flush(this@BridgeService) } }
             }
             .launchIn(scope)
+
+        // Periodic server upload — the durable lane that works with no iPhone in range.
+        scope.launch {
+            while (true) {
+                runCatching { com.evoveo.bridge.health.MovaServer.flush(this@BridgeService) }
+                kotlinx.coroutines.delay(3 * 60_000L)
+            }
+        }
 
         reconnectIfBonded()
     }

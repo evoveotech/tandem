@@ -87,16 +87,23 @@ class HealthBuffer private constructor(private val file: File) {
 
     companion object {
         @Volatile private var instance: HealthBuffer? = null
+        @Volatile private var serverInstance: HealthBuffer? = null
+
+        private fun open(ctx: Context, name: String) = HealthBuffer(
+            File(ctx.filesDir, name)
+        ).also {
+            kotlinx.coroutines.runBlocking { it._pending.value = it.pendingCount() }
+        }
+
         fun get(ctx: Context): HealthBuffer =
             instance ?: synchronized(this) {
-                instance ?: HealthBuffer(
-                    File(ctx.filesDir, "health_queue.jsonl")
-                ).also {
-                    instance = it
-                    kotlinx.coroutines.runBlocking {
-                        it._pending.value = it.pendingCount()
-                    }
-                }
+                instance ?: open(ctx, "health_queue.jsonl").also { instance = it }
+            }
+
+        /** Queue drained by the HTTPS server upload lane (independent of the BLE ack). */
+        fun getServer(ctx: Context): HealthBuffer =
+            serverInstance ?: synchronized(this) {
+                serverInstance ?: open(ctx, "server_queue.jsonl").also { serverInstance = it }
             }
     }
 }

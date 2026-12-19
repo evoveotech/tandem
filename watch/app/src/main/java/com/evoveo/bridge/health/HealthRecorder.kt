@@ -90,6 +90,8 @@ class PassiveBridgeService : PassiveListenerService() {
         if (records.isEmpty()) return
         scope.launch {
             HealthBuffer.get(this@PassiveBridgeService).add(records)
+            HealthBuffer.getServer(this@PassiveBridgeService).add(records)
+            Rollup.add(this@PassiveBridgeService, records)
             HealthSync.flushRequests.tryEmit(Unit)
             Log.i(TAG, "buffered ${records.size} records")
         }
@@ -105,9 +107,10 @@ class PassiveBridgeService : PassiveListenerService() {
             prefs.edit().remove(KEY_ASLEEP_SINCE).apply()
             if (changed - asleepSince >= MIN_SLEEP_MS) {
                 scope.launch {
-                    HealthBuffer.get(this@PassiveBridgeService).add(
-                        listOf(HealthRecord(HealthRecord.TYPE_SLEEP, asleepSince, changed, 1.0))
-                    )
+                    val recs = listOf(HealthRecord(HealthRecord.TYPE_SLEEP, asleepSince, changed, 1.0))
+                    HealthBuffer.get(this@PassiveBridgeService).add(recs)
+                    HealthBuffer.getServer(this@PassiveBridgeService).add(recs)
+                    HealthSync.flushRequests.tryEmit(Unit)
                 }
             }
         }

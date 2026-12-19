@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -14,6 +16,18 @@ android {
         targetSdk = 34
         versionCode = 1
         versionName = "0.1.0"
+
+        // MOVA cloud-upload credentials (owner build; values live in gitignored local.properties).
+        val movaProps = Properties().apply {
+            val f = rootProject.file("local.properties")
+            if (f.exists()) f.inputStream().use { load(it) }
+        }
+        buildConfigField("String", "MOVA_SERVER_URL",
+            "\"${movaProps.getProperty("mova.server.url", "")}\"")
+        buildConfigField("String", "MOVA_EMAIL",
+            "\"${movaProps.getProperty("mova.email", "")}\"")
+        buildConfigField("String", "MOVA_PASSWORD",
+            "\"${movaProps.getProperty("mova.password", "")}\"")
     }
 
     buildTypes {
@@ -37,6 +51,7 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
