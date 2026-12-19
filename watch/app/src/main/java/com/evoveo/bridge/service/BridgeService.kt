@@ -23,6 +23,7 @@ import com.evoveo.bridge.ancs.PhoneNotification
 import com.evoveo.bridge.ams.MediaState
 import com.evoveo.bridge.health.HealthBuffer
 import com.evoveo.bridge.health.HealthRecorder
+import com.evoveo.bridge.ui.AppIcons
 import com.evoveo.bridge.ui.IncomingCallActivity
 import com.evoveo.bridge.ui.MiniPlayer
 import kotlinx.coroutines.CoroutineScope
@@ -209,6 +210,7 @@ class BridgeService : Service() {
         )
         val notif: Notification = NotificationCompat.Builder(this, CHANNEL_ALERTS)
             .setSmallIcon(R.drawable.ic_launcher)
+            .setLargeIcon(AppIcons.bitmap(n.appId, n.appName))
             .setContentTitle(n.title ?: n.appName ?: n.appId ?: "iPhone")
             .setContentText(n.message ?: n.subtitle ?: "")
             .setContentIntent(open)
@@ -230,6 +232,7 @@ class BridgeService : Service() {
         )
         val notif = NotificationCompat.Builder(this, CHANNEL_CALLS)
             .setSmallIcon(R.drawable.ic_launcher)
+            .setLargeIcon(AppIcons.bitmap(n.appId, n.appName))
             .setContentTitle("Incoming call")
             .setContentText(n.title ?: "Unknown")
             .setCategory(NotificationCompat.CATEGORY_CALL)
