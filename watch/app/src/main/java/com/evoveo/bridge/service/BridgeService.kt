@@ -41,6 +41,7 @@ import kotlinx.coroutines.launch
 class BridgeService : Service() {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private val alertedUids = mutableSetOf<Long>()
 
     companion object {
         private const val TAG = "BridgeService"
@@ -58,6 +59,10 @@ class BridgeService : Service() {
     }
 
     override fun onBind(intent: Intent?): IBinder? = null
+
+    /** Sticky so the OS resurrects the link after a memory kill. */
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int =
+        START_STICKY
 
     override fun onCreate() {
         super.onCreate()
@@ -78,7 +83,15 @@ class BridgeService : Service() {
         }
 
         BridgeRuntime.ancs.notifications
-            .onEach { list -> list.firstOrNull()?.let(::postAlert) }
+            .onEach { list ->
+                // Alert only for uids never seen before — the list flow also
+                // re-emits on attribute backfill, which would re-ping the top
+                // card over and over.
+                list.firstOrNull { it.uid !in alertedUids }?.let { n ->
+                    alertedUids.add(n.uid)
+                    postAlert(n)
+                }
+            }
             .launchIn(scope)
 
         BridgeRuntime.ancs.incomingCall
@@ -86,8 +99,11 @@ class BridgeService : Service() {
             .launchIn(scope)
 
         BridgeRuntime.ancs.removed
-            .onEach { uid -> getSystemService(NotificationManager::class.java)
-                ?.cancel(uid.toInt() and 0x7FFFFFFF) }
+            .onEach { uid ->
+                alertedUids.remove(uid)
+                getSystemService(NotificationManager::class.java)
+                    ?.cancel(uid.toInt() and 0x7FFFFFFF)
+            }
             .launchIn(scope)
 
         BridgeRuntime.ancs.callEnded
@@ -272,8 +288,11 @@ class BridgeService : Service() {
         nm.createNotificationChannel(
             NotificationChannel(CHANNEL_LINK, "Link status", NotificationManager.IMPORTANCE_MIN)
         )
+        // Importance is baked into the channel at creation — delete any older
+        // DEFAULT-priority channel so HIGH (heads-up + haptic) actually takes.
+        nm.deleteNotificationChannel(CHANNEL_ALERTS)
         nm.createNotificationChannel(
-            NotificationChannel(CHANNEL_ALERTS, "iPhone alerts", NotificationManager.IMPORTANCE_DEFAULT)
+            NotificationChannel(CHANNEL_ALERTS, "iPhone alerts", NotificationManager.IMPORTANCE_HIGH)
         )
         nm.createNotificationChannel(
             NotificationChannel(CHANNEL_CALLS, "Calls", NotificationManager.IMPORTANCE_HIGH)
