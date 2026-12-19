@@ -1,11 +1,15 @@
 package com.evoveo.bridge.ui.screens
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
@@ -22,13 +26,12 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.wear.compose.foundation.lazy.ScalingLazyColumn
 import androidx.wear.compose.foundation.lazy.items
-import androidx.wear.compose.material.Chip
-import androidx.wear.compose.material.ChipDefaults
 import androidx.wear.compose.material.Icon
 import androidx.wear.compose.material.MaterialTheme
 import androidx.wear.compose.material.Text
 import com.evoveo.bridge.BridgeRuntime
 import com.evoveo.bridge.ui.BridgeColors
+import com.evoveo.bridge.ui.Glass
 
 private val avatarPalette = listOf(
     Color(0xFFEF5350), Color(0xFFAB47BC), Color(0xFF5C6BC0),
@@ -69,40 +72,44 @@ fun AlertsScreen() {
             val app = n.appName ?: n.appId ?: "iPhone"
             val color = avatarPalette[
                 (app.hashCode() and Int.MAX_VALUE) % avatarPalette.size]
-            Chip(
-                onClick = {
-                    if (n.hasNegativeAction) {
-                        BridgeRuntime.ancs.performAction(n.uid, positive = false)
+            // Frosted notification card — tap dismisses on the iPhone too.
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .then(with(Glass) { Modifier.pane(corner = 22.dp) })
+                    .clickable {
+                        if (n.hasNegativeAction) {
+                            BridgeRuntime.ancs.performAction(n.uid, positive = false)
+                        }
                     }
-                },
-                modifier = Modifier.fillMaxWidth(),
-                colors = ChipDefaults.secondaryChipColors(),
-                icon = {
-                    Box(
-                        modifier = Modifier.size(28.dp).clip(CircleShape)
-                            .background(color),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            app.first().uppercaseChar().toString(),
-                            style = MaterialTheme.typography.title3,
-                            color = Color.White
-                        )
-                    }
-                },
-                label = {
+                    .padding(horizontal = 12.dp, vertical = 10.dp)
+            ) {
+                Box(
+                    modifier = Modifier.size(30.dp).clip(CircleShape)
+                        .background(color),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        app.first().uppercaseChar().toString(),
+                        style = MaterialTheme.typography.title3,
+                        color = Color.White
+                    )
+                }
+                Column(Modifier.padding(start = 10.dp)) {
                     Text(
                         listOfNotNull(app, n.title).joinToString(" · "),
+                        style = MaterialTheme.typography.caption1,
                         maxLines = 1, overflow = TextOverflow.Ellipsis
                     )
-                },
-                secondaryLabel = {
                     Text(
                         n.message ?: n.subtitle ?: "",
+                        style = MaterialTheme.typography.caption2,
+                        color = BridgeColors.Muted,
                         maxLines = 2, overflow = TextOverflow.Ellipsis
                     )
                 }
-            )
+            }
         }
     }
 }

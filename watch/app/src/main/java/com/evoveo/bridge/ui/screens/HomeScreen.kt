@@ -5,13 +5,19 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.BluetoothDisabled
 import androidx.compose.material.icons.rounded.ErrorOutline
@@ -28,20 +34,20 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.wear.compose.foundation.lazy.ScalingLazyColumn
-import androidx.wear.compose.material.Chip
-import androidx.wear.compose.material.ChipDefaults
 import androidx.wear.compose.material.Icon
 import androidx.wear.compose.material.MaterialTheme
 import androidx.wear.compose.material.Text
 import com.evoveo.bridge.BridgeRuntime
 import com.evoveo.bridge.ble.IphoneBleManager.LinkState
 import com.evoveo.bridge.ui.BridgeColors
+import com.evoveo.bridge.ui.Glass
 
 @Composable
 fun HomeScreen(onPair: () -> Unit, onAlerts: () -> Unit, onMedia: () -> Unit, onTools: () -> Unit) {
@@ -146,12 +152,26 @@ private fun ActionChip(
     onClick: () -> Unit,
     secondary: Boolean = false
 ) {
-    Chip(
-        onClick = onClick,
-        modifier = Modifier.fillMaxWidth(),
-        colors = if (secondary) ChipDefaults.secondaryChipColors()
-                 else ChipDefaults.primaryChipColors(),
-        icon = { Icon(icon, null, modifier = Modifier.size(20.dp)) },
-        label = { Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis) }
-    )
+    // Frosted pill — liquid-glass nav row.
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(52.dp)
+            .then(
+                with(Glass) {
+                    if (secondary) Modifier.accent() else Modifier.pill()
+                }
+            )
+            .clickable(onClick = onClick)
+            .padding(horizontal = 18.dp)
+    ) {
+        Icon(
+            icon, null,
+            tint = if (secondary) BridgeColors.Accent else Color.White,
+            modifier = Modifier.size(20.dp)
+        )
+        Spacer(Modifier.width(10.dp))
+        Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
 }

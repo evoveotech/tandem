@@ -36,6 +36,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.style.TextAlign
@@ -51,13 +52,19 @@ import androidx.wear.compose.material.Text
 import android.graphics.Bitmap
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.blur
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import com.evoveo.bridge.BridgeRuntime
 import com.evoveo.bridge.ams.Ams
 import com.evoveo.bridge.ams.ArtworkStore
 import com.evoveo.bridge.ui.BridgeColors
+import com.evoveo.bridge.ui.Glass
+import com.evoveo.bridge.ui.Glass.pill
 import kotlinx.coroutines.delay
 
 private fun fmt(sec: Float): String {
@@ -89,12 +96,13 @@ fun MediaScreen() {
 
     Box(Modifier.fillMaxSize()) {
         artwork?.let { bmp ->
+            // Frosted backdrop: blurred art + tint, like the iOS Now Playing pane.
             Image(
                 bitmap = bmp.asImageBitmap(), contentDescription = null,
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize()
+                modifier = Modifier.fillMaxSize().blur(28.dp)
             )
-            Box(Modifier.fillMaxSize().background(androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.55f)))
+            Box(Modifier.fillMaxSize().background(androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.45f)))
         }
         ScalingLazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -153,10 +161,14 @@ fun MediaScreen() {
                 Text(elapsed?.let(::fmt) ?: "--:--",
                     style = MaterialTheme.typography.caption2,
                     color = BridgeColors.Muted)
-                Box(Modifier.weight(1f).height(10.dp), contentAlignment = Alignment.Center) {
-                    Canvas(Modifier.fillMaxWidth().height(4.dp)) {
+                Box(
+                    Modifier.weight(1f).height(12.dp)
+                        .then(with(Glass) { Modifier.pill(alpha = 0.08f, rimAlpha = 0.25f) }),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Canvas(Modifier.fillMaxWidth().height(5.dp)) {
                         drawLine(
-                            color = BridgeColors.Muted.copy(alpha = 0.3f),
+                            color = Color.White.copy(alpha = 0.14f),
                             start = androidx.compose.ui.geometry.Offset(0f, size.height / 2),
                             end = androidx.compose.ui.geometry.Offset(size.width, size.height / 2),
                             strokeWidth = size.height, cap = StrokeCap.Round
@@ -188,12 +200,17 @@ fun MediaScreen() {
                 MiniButton(onClick = { BridgeRuntime.ams.previous() }) {
                     Icon(Icons.Rounded.SkipPrevious, null)
                 }
-                Button(
-                    onClick = { BridgeRuntime.ams.toggle() },
-                    modifier = Modifier.size(ButtonDefaults.LargeButtonSize)
+                // Primary transport — accent glass disc.
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier
+                        .size(ButtonDefaults.LargeButtonSize)
+                        .then(with(Glass) { Modifier.accent() })
+                        .clip(CircleShape)
+                        .clickable { BridgeRuntime.ams.toggle() }
                 ) {
                     Icon(if (media.playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
-                        null, modifier = Modifier.size(30.dp))
+                        null, tint = Color.White, modifier = Modifier.size(30.dp))
                 }
                 MiniButton(onClick = { BridgeRuntime.ams.next() }) {
                     Icon(Icons.Rounded.SkipNext, null)
@@ -262,9 +279,13 @@ fun MediaScreen() {
 
 @Composable
 private fun MiniButton(onClick: () -> Unit, content: @Composable () -> Unit) {
-    Button(
-        onClick = onClick,
-        colors = ButtonDefaults.secondaryButtonColors(),
-        modifier = Modifier.size(ButtonDefaults.SmallButtonSize)
+    // Frosted glass disc.
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = Modifier
+            .size(ButtonDefaults.SmallButtonSize)
+            .then(with(Glass) { Modifier.pill() })
+            .clip(CircleShape)
+            .clickable(onClick = onClick)
     ) { content() }
 }
