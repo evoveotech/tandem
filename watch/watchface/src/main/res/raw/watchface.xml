@@ -2,318 +2,346 @@
 <WatchFace width="450" height="450">
   <Scene backgroundColor="#000000">
 
-    <!-- Bezel scale: minor ticks every 10 deg, major every 30 -->
+    <!-- Altitude-style bezel: minor ticks every 10 deg, major every 30 -->
     <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5">
-      <Line startX="225" startY="6" endX="225" endY="24">
+      <Line startX="225" startY="6" endX="225" endY="22">
         <Stroke color="#B3FFFFFF" thickness="3" cap="ROUND" />
       </Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" angle="10" pivotX="0.5" pivotY="0.5">
-      <Line startX="225" startY="6" endX="225" endY="18">
+      <Line startX="225" startY="6" endX="225" endY="16">
         <Stroke color="#59FFFFFF" thickness="2" cap="ROUND" />
       </Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" angle="20" pivotX="0.5" pivotY="0.5">
-      <Line startX="225" startY="6" endX="225" endY="18">
+      <Line startX="225" startY="6" endX="225" endY="16">
         <Stroke color="#59FFFFFF" thickness="2" cap="ROUND" />
       </Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" angle="30" pivotX="0.5" pivotY="0.5">
-      <Line startX="225" startY="6" endX="225" endY="24">
+      <Line startX="225" startY="6" endX="225" endY="22">
         <Stroke color="#B3FFFFFF" thickness="3" cap="ROUND" />
       </Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" angle="40" pivotX="0.5" pivotY="0.5">
-      <Line startX="225" startY="6" endX="225" endY="18">
+      <Line startX="225" startY="6" endX="225" endY="16">
         <Stroke color="#59FFFFFF" thickness="2" cap="ROUND" />
       </Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" angle="50" pivotX="0.5" pivotY="0.5">
-      <Line startX="225" startY="6" endX="225" endY="18">
+      <Line startX="225" startY="6" endX="225" endY="16">
         <Stroke color="#59FFFFFF" thickness="2" cap="ROUND" />
       </Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" angle="60" pivotX="0.5" pivotY="0.5">
-      <Line startX="225" startY="6" endX="225" endY="24">
+      <Line startX="225" startY="6" endX="225" endY="22">
         <Stroke color="#B3FFFFFF" thickness="3" cap="ROUND" />
       </Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" angle="70" pivotX="0.5" pivotY="0.5">
-      <Line startX="225" startY="6" endX="225" endY="18">
+      <Line startX="225" startY="6" endX="225" endY="16">
         <Stroke color="#59FFFFFF" thickness="2" cap="ROUND" />
       </Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" angle="80" pivotX="0.5" pivotY="0.5">
-      <Line startX="225" startY="6" endX="225" endY="18">
+      <Line startX="225" startY="6" endX="225" endY="16">
         <Stroke color="#59FFFFFF" thickness="2" cap="ROUND" />
       </Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" angle="90" pivotX="0.5" pivotY="0.5">
-      <Line startX="225" startY="6" endX="225" endY="24">
+      <Line startX="225" startY="6" endX="225" endY="22">
         <Stroke color="#B3FFFFFF" thickness="3" cap="ROUND" />
       </Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" angle="100" pivotX="0.5" pivotY="0.5">
-      <Line startX="225" startY="6" endX="225" endY="18">
+      <Line startX="225" startY="6" endX="225" endY="16">
         <Stroke color="#59FFFFFF" thickness="2" cap="ROUND" />
       </Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" angle="110" pivotX="0.5" pivotY="0.5">
-      <Line startX="225" startY="6" endX="225" endY="18">
+      <Line startX="225" startY="6" endX="225" endY="16">
         <Stroke color="#59FFFFFF" thickness="2" cap="ROUND" />
       </Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" angle="120" pivotX="0.5" pivotY="0.5">
-      <Line startX="225" startY="6" endX="225" endY="24">
+      <Line startX="225" startY="6" endX="225" endY="22">
         <Stroke color="#B3FFFFFF" thickness="3" cap="ROUND" />
       </Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" angle="130" pivotX="0.5" pivotY="0.5">
-      <Line startX="225" startY="6" endX="225" endY="18">
+      <Line startX="225" startY="6" endX="225" endY="16">
         <Stroke color="#59FFFFFF" thickness="2" cap="ROUND" />
       </Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" angle="140" pivotX="0.5" pivotY="0.5">
-      <Line startX="225" startY="6" endX="225" endY="18">
+      <Line startX="225" startY="6" endX="225" endY="16">
         <Stroke color="#59FFFFFF" thickness="2" cap="ROUND" />
       </Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" angle="150" pivotX="0.5" pivotY="0.5">
-      <Line startX="225" startY="6" endX="225" endY="24">
+      <Line startX="225" startY="6" endX="225" endY="22">
         <Stroke color="#B3FFFFFF" thickness="3" cap="ROUND" />
       </Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" angle="160" pivotX="0.5" pivotY="0.5">
-      <Line startX="225" startY="6" endX="225" endY="18">
+      <Line startX="225" startY="6" endX="225" endY="16">
         <Stroke color="#59FFFFFF" thickness="2" cap="ROUND" />
       </Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" angle="170" pivotX="0.5" pivotY="0.5">
-      <Line startX="225" startY="6" endX="225" endY="18">
+      <Line startX="225" startY="6" endX="225" endY="16">
         <Stroke color="#59FFFFFF" thickness="2" cap="ROUND" />
       </Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" angle="180" pivotX="0.5" pivotY="0.5">
-      <Line startX="225" startY="6" endX="225" endY="24">
+      <Line startX="225" startY="6" endX="225" endY="22">
         <Stroke color="#B3FFFFFF" thickness="3" cap="ROUND" />
       </Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" angle="190" pivotX="0.5" pivotY="0.5">
-      <Line startX="225" startY="6" endX="225" endY="18">
+      <Line startX="225" startY="6" endX="225" endY="16">
         <Stroke color="#59FFFFFF" thickness="2" cap="ROUND" />
       </Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" angle="200" pivotX="0.5" pivotY="0.5">
-      <Line startX="225" startY="6" endX="225" endY="18">
+      <Line startX="225" startY="6" endX="225" endY="16">
         <Stroke color="#59FFFFFF" thickness="2" cap="ROUND" />
       </Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" angle="210" pivotX="0.5" pivotY="0.5">
-      <Line startX="225" startY="6" endX="225" endY="24">
+      <Line startX="225" startY="6" endX="225" endY="22">
         <Stroke color="#B3FFFFFF" thickness="3" cap="ROUND" />
       </Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" angle="220" pivotX="0.5" pivotY="0.5">
-      <Line startX="225" startY="6" endX="225" endY="18">
+      <Line startX="225" startY="6" endX="225" endY="16">
         <Stroke color="#59FFFFFF" thickness="2" cap="ROUND" />
       </Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" angle="230" pivotX="0.5" pivotY="0.5">
-      <Line startX="225" startY="6" endX="225" endY="18">
+      <Line startX="225" startY="6" endX="225" endY="16">
         <Stroke color="#59FFFFFF" thickness="2" cap="ROUND" />
       </Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" angle="240" pivotX="0.5" pivotY="0.5">
-      <Line startX="225" startY="6" endX="225" endY="24">
+      <Line startX="225" startY="6" endX="225" endY="22">
         <Stroke color="#B3FFFFFF" thickness="3" cap="ROUND" />
       </Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" angle="250" pivotX="0.5" pivotY="0.5">
-      <Line startX="225" startY="6" endX="225" endY="18">
+      <Line startX="225" startY="6" endX="225" endY="16">
         <Stroke color="#59FFFFFF" thickness="2" cap="ROUND" />
       </Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" angle="260" pivotX="0.5" pivotY="0.5">
-      <Line startX="225" startY="6" endX="225" endY="18">
+      <Line startX="225" startY="6" endX="225" endY="16">
         <Stroke color="#59FFFFFF" thickness="2" cap="ROUND" />
       </Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" angle="270" pivotX="0.5" pivotY="0.5">
-      <Line startX="225" startY="6" endX="225" endY="24">
+      <Line startX="225" startY="6" endX="225" endY="22">
         <Stroke color="#B3FFFFFF" thickness="3" cap="ROUND" />
       </Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" angle="280" pivotX="0.5" pivotY="0.5">
-      <Line startX="225" startY="6" endX="225" endY="18">
+      <Line startX="225" startY="6" endX="225" endY="16">
         <Stroke color="#59FFFFFF" thickness="2" cap="ROUND" />
       </Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" angle="290" pivotX="0.5" pivotY="0.5">
-      <Line startX="225" startY="6" endX="225" endY="18">
+      <Line startX="225" startY="6" endX="225" endY="16">
         <Stroke color="#59FFFFFF" thickness="2" cap="ROUND" />
       </Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" angle="300" pivotX="0.5" pivotY="0.5">
-      <Line startX="225" startY="6" endX="225" endY="24">
+      <Line startX="225" startY="6" endX="225" endY="22">
         <Stroke color="#B3FFFFFF" thickness="3" cap="ROUND" />
       </Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" angle="310" pivotX="0.5" pivotY="0.5">
-      <Line startX="225" startY="6" endX="225" endY="18">
+      <Line startX="225" startY="6" endX="225" endY="16">
         <Stroke color="#59FFFFFF" thickness="2" cap="ROUND" />
       </Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" angle="320" pivotX="0.5" pivotY="0.5">
-      <Line startX="225" startY="6" endX="225" endY="18">
+      <Line startX="225" startY="6" endX="225" endY="16">
         <Stroke color="#59FFFFFF" thickness="2" cap="ROUND" />
       </Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" angle="330" pivotX="0.5" pivotY="0.5">
-      <Line startX="225" startY="6" endX="225" endY="24">
+      <Line startX="225" startY="6" endX="225" endY="22">
         <Stroke color="#B3FFFFFF" thickness="3" cap="ROUND" />
       </Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" angle="340" pivotX="0.5" pivotY="0.5">
-      <Line startX="225" startY="6" endX="225" endY="18">
+      <Line startX="225" startY="6" endX="225" endY="16">
         <Stroke color="#59FFFFFF" thickness="2" cap="ROUND" />
       </Line>
     </PartDraw>
     <PartDraw x="0" y="0" width="450" height="450" angle="350" pivotX="0.5" pivotY="0.5">
-      <Line startX="225" startY="6" endX="225" endY="18">
+      <Line startX="225" startY="6" endX="225" endY="16">
         <Stroke color="#59FFFFFF" thickness="2" cap="ROUND" />
       </Line>
     </PartDraw>
 
     <!-- Tangential degree numerals every 30 deg -->
     <Group name="num_0" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5">
-      <PartText x="205" y="28" width="40" height="26">
+      <PartText x="200" y="26" width="50" height="28">
         <Text align="CENTER">
-          <Font family="SYNC_TO_DEVICE" size="16" color="#FFB8C0CC">0</Font>
+          <Font family="SYNC_TO_DEVICE" size="17" color="#FFE8ECF2">0</Font>
         </Text>
       </PartText>
     </Group>
     <Group name="num_30" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5">
-      <PartText x="205" y="28" width="40" height="26">
+      <PartText x="200" y="26" width="50" height="28">
         <Text align="CENTER">
-          <Font family="SYNC_TO_DEVICE" size="16" color="#FFB8C0CC">30</Font>
+          <Font family="SYNC_TO_DEVICE" size="17" color="#FFE8ECF2">30</Font>
         </Text>
       </PartText>
         <Transform target="angle" value="30" />
     </Group>
     <Group name="num_60" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5">
-      <PartText x="205" y="28" width="40" height="26">
+      <PartText x="200" y="26" width="50" height="28">
         <Text align="CENTER">
-          <Font family="SYNC_TO_DEVICE" size="16" color="#FFB8C0CC">60</Font>
+          <Font family="SYNC_TO_DEVICE" size="17" color="#FFE8ECF2">60</Font>
         </Text>
       </PartText>
         <Transform target="angle" value="60" />
     </Group>
     <Group name="num_90" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5">
-      <PartText x="205" y="28" width="40" height="26">
+      <PartText x="200" y="26" width="50" height="28">
         <Text align="CENTER">
-          <Font family="SYNC_TO_DEVICE" size="16" color="#FFB8C0CC">90</Font>
+          <Font family="SYNC_TO_DEVICE" size="17" color="#FFE8ECF2">90</Font>
         </Text>
       </PartText>
         <Transform target="angle" value="90" />
     </Group>
     <Group name="num_120" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5">
-      <PartText x="205" y="28" width="40" height="26">
+      <PartText x="200" y="26" width="50" height="28">
         <Text align="CENTER">
-          <Font family="SYNC_TO_DEVICE" size="16" color="#FFB8C0CC">120</Font>
+          <Font family="SYNC_TO_DEVICE" size="17" color="#FFE8ECF2">120</Font>
         </Text>
       </PartText>
         <Transform target="angle" value="120" />
     </Group>
     <Group name="num_150" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5">
-      <PartText x="205" y="28" width="40" height="26">
+      <PartText x="200" y="26" width="50" height="28">
         <Text align="CENTER">
-          <Font family="SYNC_TO_DEVICE" size="16" color="#FFB8C0CC">150</Font>
+          <Font family="SYNC_TO_DEVICE" size="17" color="#FFE8ECF2">150</Font>
         </Text>
       </PartText>
         <Transform target="angle" value="150" />
     </Group>
     <Group name="num_180" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5">
-      <PartText x="205" y="28" width="40" height="26">
+      <PartText x="200" y="26" width="50" height="28">
         <Text align="CENTER">
-          <Font family="SYNC_TO_DEVICE" size="16" color="#FFB8C0CC">180</Font>
+          <Font family="SYNC_TO_DEVICE" size="17" color="#FFE8ECF2">180</Font>
         </Text>
       </PartText>
         <Transform target="angle" value="180" />
     </Group>
     <Group name="num_210" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5">
-      <PartText x="205" y="28" width="40" height="26">
+      <PartText x="200" y="26" width="50" height="28">
         <Text align="CENTER">
-          <Font family="SYNC_TO_DEVICE" size="16" color="#FFB8C0CC">210</Font>
+          <Font family="SYNC_TO_DEVICE" size="17" color="#FFE8ECF2">210</Font>
         </Text>
       </PartText>
         <Transform target="angle" value="210" />
     </Group>
     <Group name="num_240" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5">
-      <PartText x="205" y="28" width="40" height="26">
+      <PartText x="200" y="26" width="50" height="28">
         <Text align="CENTER">
-          <Font family="SYNC_TO_DEVICE" size="16" color="#FFB8C0CC">240</Font>
+          <Font family="SYNC_TO_DEVICE" size="17" color="#FFE8ECF2">240</Font>
         </Text>
       </PartText>
         <Transform target="angle" value="240" />
     </Group>
     <Group name="num_270" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5">
-      <PartText x="205" y="28" width="40" height="26">
+      <PartText x="200" y="26" width="50" height="28">
         <Text align="CENTER">
-          <Font family="SYNC_TO_DEVICE" size="16" color="#FFB8C0CC">270</Font>
+          <Font family="SYNC_TO_DEVICE" size="17" color="#FFE8ECF2">270</Font>
         </Text>
       </PartText>
         <Transform target="angle" value="270" />
     </Group>
     <Group name="num_300" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5">
-      <PartText x="205" y="28" width="40" height="26">
+      <PartText x="200" y="26" width="50" height="28">
         <Text align="CENTER">
-          <Font family="SYNC_TO_DEVICE" size="16" color="#FFB8C0CC">300</Font>
+          <Font family="SYNC_TO_DEVICE" size="17" color="#FFE8ECF2">300</Font>
         </Text>
       </PartText>
         <Transform target="angle" value="300" />
     </Group>
     <Group name="num_330" x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5">
-      <PartText x="205" y="28" width="40" height="26">
+      <PartText x="200" y="26" width="50" height="28">
         <Text align="CENTER">
-          <Font family="SYNC_TO_DEVICE" size="16" color="#FFB8C0CC">330</Font>
+          <Font family="SYNC_TO_DEVICE" size="17" color="#FFE8ECF2">330</Font>
         </Text>
       </PartText>
         <Transform target="angle" value="330" />
     </Group>
 
-    <!-- Big digital time: white HH:mm, orange seconds -->
-    <DigitalClock x="0" y="0" width="450" height="450">
-      <TimeText x="0" y="112" width="450" height="92" format="hh:mm"
-        hourFormat="SYNC_TO_DEVICE" align="CENTER">
-        <Font family="SYNC_TO_DEVICE" size="84" weight="BOLD" color="#FFFFFFFF" />
-      </TimeText>
-      <TimeText x="332" y="150" width="58" height="44" format="ss" align="START">
-        <Font family="SYNC_TO_DEVICE" size="32" weight="BOLD" color="#FFFF4A00" />
-      </TimeText>
-    </DigitalClock>
-
-    <!-- Static date, top-left (Apple's Modular Ultra date slot) -->
-    <PartText x="52" y="72" width="110" height="40">
-      <Text align="START">
-        <Font family="SYNC_TO_DEVICE" size="17" weight="BOLD" color="#FFFFFFFF">
-          <Template>%s %s
-            <Parameter expression="[DAY_OF_WEEK_S]" />
-            <Parameter expression="[DAY]" />
-          </Template>
+    <!-- Top-left date disc: weekday over day-number (Apple Modular Ultra) -->
+    <PartDraw x="0" y="0" width="450" height="450">
+      <Ellipse x="56" y="56" width="80" height="80">
+        <Fill color="#1AFFFFFF" />
+      </Ellipse>
+    </PartDraw>
+    <PartText x="56" y="66" width="80" height="18">
+      <Text align="CENTER">
+        <Font family="SYNC_TO_DEVICE" size="14" weight="BOLD" color="#FFFF4A00">
+          <Template>%s<Parameter expression="[DAY_OF_WEEK_S]" /></Template>
+        </Font>
+      </Text>
+    </PartText>
+    <PartText x="56" y="84" width="80" height="42">
+      <Text align="CENTER">
+        <Font family="SYNC_TO_DEVICE" size="30" weight="BOLD" color="#FFFFFFFF">
+          <Template>%s<Parameter expression="[DAY]" /></Template>
         </Font>
       </Text>
     </PartText>
 
-    <!-- Modular Ultra complication grid (user-assignable) -->
-    <ComplicationSlot x="185" y="62" width="80" height="44" slotId="2"
-        name="Top" displayName="Top" supportedTypes="SHORT_TEXT MONOCHROMATIC_IMAGE" isCustomizable="TRUE">
-      <BoundingBox x="0" y="0" width="80" height="44" />
-      <DefaultProviderPolicy defaultSystemProvider="STEP_COUNT" defaultSystemProviderType="SHORT_TEXT" />
+    <!-- Big digital time: white hh:mm + large orange seconds -->
+    <DigitalClock x="0" y="0" width="450" height="450">
+      <TimeText x="0" y="128" width="450" height="96" format="hh:mm"
+        hourFormat="SYNC_TO_DEVICE" align="CENTER">
+        <Font family="SYNC_TO_DEVICE" size="86" weight="BOLD" color="#FFFFFFFF" />
+      </TimeText>
+      <TimeText x="336" y="152" width="74" height="62" format="ss" align="START">
+        <Font family="SYNC_TO_DEVICE" size="52" weight="BOLD" color="#FFFF4A00" />
+      </TimeText>
+    </DigitalClock>
+
+    <!-- Sweeping seconds needle: thin orange hand + counterweight + center cap -->
+    <PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5">
+      <Line startX="225" startY="18" endX="225" endY="225">
+        <Stroke color="#FFFF4A00" thickness="3" cap="ROUND" />
+      </Line>
+      <Line startX="225" startY="225" endX="225" endY="262">
+        <Stroke color="#FFFF4A00" thickness="5" cap="ROUND" />
+      </Line>
+      <Transform target="angle" value="[SECOND] * 6.0" />
+    </PartDraw>
+    <PartDraw x="0" y="0" width="450" height="450">
+      <Ellipse x="217" y="217" width="16" height="16">
+        <Fill color="#FFFF4A00" />
+      </Ellipse>
+      <Ellipse x="221" y="221" width="8" height="8">
+        <Fill color="#FF000000" />
+      </Ellipse>
+    </PartDraw>
+
+
+    <ComplicationSlot x="188" y="66" width="74" height="46" slotId="1"
+        name="Top center" displayName="Top center" supportedTypes="MONOCHROMATIC_IMAGE SHORT_TEXT" isCustomizable="TRUE">
+      <BoundingBox x="0" y="0" width="74" height="46" />
+      <DefaultProviderPolicy defaultSystemProvider="UNREAD_NOTIFICATION_COUNT" defaultSystemProviderType="SHORT_TEXT" />
       <Complication type="SHORT_TEXT">
-        <PartImage x="32" y="2" width="16" height="16">
+        <PartImage x="29" y="2" width="16" height="16">
           <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
         </PartImage>
-        <PartText x="0" y="18" width="80" height="26">
+        <PartText x="0" y="18" width="74" height="28">
           <Text align="CENTER" ellipsis="TRUE">
             <Font family="SYNC_TO_DEVICE" size="15" color="#FFFFFFFF">
               <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
@@ -322,179 +350,130 @@
         </PartText>
       </Complication>
       <Complication type="MONOCHROMATIC_IMAGE">
-        <PartImage x="28" y="10" width="24" height="24">
+        <PartImage x="25" y="11" width="24" height="24">
           <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
         </PartImage>
       </Complication>
     </ComplicationSlot>
-    <ComplicationSlot x="326" y="66" width="100" height="44" slotId="3"
-        name="Top right" displayName="Top right" supportedTypes="SHORT_TEXT MONOCHROMATIC_IMAGE" isCustomizable="TRUE">
-      <BoundingBox x="0" y="0" width="100" height="44" />
-      <DefaultProviderPolicy defaultSystemProvider="WORLD_CLOCK" defaultSystemProviderType="SHORT_TEXT" />
+    <ComplicationSlot x="318" y="58" width="90" height="90" slotId="2"
+        name="Top right" displayName="Top right" supportedTypes="RANGED_VALUE SMALL_IMAGE MONOCHROMATIC_IMAGE SHORT_TEXT" isCustomizable="TRUE">
+      <BoundingOval x="0" y="0" width="90" height="90" />
+      <DefaultProviderPolicy defaultSystemProvider="WATCH_BATTERY" defaultSystemProviderType="RANGED_VALUE" />
       <Complication type="SHORT_TEXT">
-        <PartImage x="42" y="2" width="16" height="16">
+        <PartImage x="37" y="2" width="16" height="16">
           <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
         </PartImage>
-        <PartText x="0" y="18" width="100" height="26">
+        <PartText x="0" y="18" width="90" height="72">
           <Text align="CENTER" ellipsis="TRUE">
             <Font family="SYNC_TO_DEVICE" size="15" color="#FFFFFFFF">
               <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
             </Font>
           </Text>
         </PartText>
-      </Complication>
-      <Complication type="MONOCHROMATIC_IMAGE">
-        <PartImage x="38" y="10" width="24" height="24">
-          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
-        </PartImage>
-      </Complication>
-    </ComplicationSlot>
-    <ComplicationSlot x="140" y="208" width="170" height="34" slotId="4"
-        name="Below time" displayName="Below time" supportedTypes="SHORT_TEXT LONG_TEXT" isCustomizable="TRUE">
-      <BoundingBox x="0" y="0" width="170" height="34" />
-      <DefaultProviderPolicy defaultSystemProvider="DAY_AND_DATE" defaultSystemProviderType="SHORT_TEXT" />
-      <Complication type="SHORT_TEXT">
-        <PartImage x="77" y="2" width="16" height="16">
-          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
-        </PartImage>
-        <PartText x="0" y="18" width="170" height="16">
-          <Text align="CENTER" ellipsis="TRUE">
-            <Font family="SYNC_TO_DEVICE" size="15" color="#FFFFFFFF">
-              <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
-            </Font>
-          </Text>
-        </PartText>
-      </Complication>
-      <Complication type="LONG_TEXT">
-        <PartText x="0" y="6" width="170" height="22">
-          <Text align="CENTER" ellipsis="TRUE">
-            <Font family="SYNC_TO_DEVICE" size="13" color="#FFFFFFFF">
-              <Template>%s<Parameter expression="[COMPLICATION.LONG_TEXT]" /></Template>
-            </Font>
-          </Text>
-        </PartText>
-      </Complication>
-    </ComplicationSlot>
-    <ComplicationSlot x="26" y="250" width="398" height="66" slotId="5"
-        name="Forecast" displayName="Forecast" supportedTypes="LONG_TEXT SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE" isCustomizable="TRUE">
-      <BoundingBox x="0" y="0" width="398" height="66" />
-      <DefaultProviderPolicy defaultSystemProvider="NEXT_EVENT" defaultSystemProviderType="LONG_TEXT" />
-      <Complication type="SHORT_TEXT">
-        <PartImage x="191" y="2" width="16" height="16">
-          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
-        </PartImage>
-        <PartText x="0" y="18" width="398" height="48">
-          <Text align="CENTER" ellipsis="TRUE">
-            <Font family="SYNC_TO_DEVICE" size="15" color="#FFFFFFFF">
-              <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
-            </Font>
-          </Text>
-        </PartText>
-      </Complication>
-      <Complication type="LONG_TEXT">
-        <PartText x="0" y="22" width="398" height="22">
-          <Text align="CENTER" ellipsis="TRUE">
-            <Font family="SYNC_TO_DEVICE" size="13" color="#FFFFFFFF">
-              <Template>%s<Parameter expression="[COMPLICATION.LONG_TEXT]" /></Template>
-            </Font>
-          </Text>
-        </PartText>
-      </Complication>
-      <Complication type="MONOCHROMATIC_IMAGE">
-        <PartImage x="187" y="21" width="24" height="24">
-          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
-        </PartImage>
       </Complication>
       <Complication type="RANGED_VALUE">
-        <PartText x="0" y="21" width="398" height="24">
+        <PartDraw x="0" y="0" width="90" height="90">
+          <Arc centerX="45" centerY="45" width="52" height="52" startAngle="-90" endAngle="270">
+            <Stroke color="#33FFFFFF" thickness="4" cap="ROUND" />
+          </Arc>
+          <Arc centerX="45" centerY="45" width="52" height="52" startAngle="-90" endAngle="270">
+            <Stroke color="#FFFF4A00" thickness="4" cap="ROUND" />
+            <Transform target="endAngle" value="360.0 * (([COMPLICATION.RANGED_VALUE] - [COMPLICATION.RANGED_MIN]) / ([COMPLICATION.RANGED_MAX] - [COMPLICATION.RANGED_MIN])) - 90" />
+          </Arc>
+        </PartDraw>
+        <PartText x="0" y="35" width="90" height="20">
           <Text align="CENTER" ellipsis="TRUE">
-            <Font family="SYNC_TO_DEVICE" size="16" weight="BOLD" color="#FFFFFFFF">
+            <Font family="SYNC_TO_DEVICE" size="13" weight="BOLD" color="#FFFFFFFF">
               <Template>%s<Parameter expression="[COMPLICATION.RANGED_VALUE]" /></Template>
             </Font>
           </Text>
         </PartText>
       </Complication>
-    </ComplicationSlot>
-    <ComplicationSlot x="52" y="330" width="80" height="76" slotId="6"
-        name="Bottom left" displayName="Bottom left" supportedTypes="RANGED_VALUE SMALL_IMAGE MONOCHROMATIC_IMAGE SHORT_TEXT" isCustomizable="TRUE">
-      <BoundingOval x="0" y="0" width="80" height="76" />
-      <DefaultProviderPolicy defaultSystemProvider="STEP_COUNT" defaultSystemProviderType="RANGED_VALUE" />
-      <Complication type="SHORT_TEXT">
-        <PartImage x="32" y="2" width="16" height="16">
-          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
-        </PartImage>
-        <PartText x="0" y="18" width="80" height="58">
-          <Text align="CENTER" ellipsis="TRUE">
-            <Font family="SYNC_TO_DEVICE" size="15" color="#FFFFFFFF">
-              <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
-            </Font>
-          </Text>
-        </PartText>
-      </Complication>
       <Complication type="MONOCHROMATIC_IMAGE">
-        <PartImage x="28" y="26" width="24" height="24">
+        <PartImage x="33" y="33" width="24" height="24">
           <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
         </PartImage>
       </Complication>
       <Complication type="SMALL_IMAGE">
-        <PartImage x="28" y="26" width="24" height="24">
+        <PartImage x="33" y="33" width="24" height="24">
           <Image resource="[COMPLICATION.SMALL_IMAGE]" />
         </PartImage>
       </Complication>
-      <Complication type="RANGED_VALUE">
-        <PartText x="0" y="26" width="80" height="24">
+    </ComplicationSlot>
+    <ComplicationSlot x="105" y="222" width="240" height="34" slotId="3"
+        name="Temps" displayName="Temps" supportedTypes="SHORT_TEXT LONG_TEXT" isCustomizable="TRUE">
+      <BoundingBox x="0" y="0" width="240" height="34" />
+      <DefaultProviderPolicy defaultSystemProvider="DAY_AND_DATE" defaultSystemProviderType="SHORT_TEXT" />
+      <Complication type="SHORT_TEXT">
+        <PartImage x="112" y="2" width="16" height="16">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+        </PartImage>
+        <PartText x="0" y="18" width="240" height="16">
           <Text align="CENTER" ellipsis="TRUE">
-            <Font family="SYNC_TO_DEVICE" size="16" weight="BOLD" color="#FFFFFFFF">
+            <Font family="SYNC_TO_DEVICE" size="15" color="#FFFFFFFF">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+      <Complication type="LONG_TEXT">
+        <PartText x="0" y="6" width="240" height="22">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="13" color="#FFFFFFFF">
+              <Template>%s<Parameter expression="[COMPLICATION.LONG_TEXT]" /></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+    </ComplicationSlot>
+    <ComplicationSlot x="30" y="298" width="390" height="76" slotId="4"
+        name="Forecast" displayName="Forecast" supportedTypes="LONG_TEXT SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE" isCustomizable="TRUE">
+      <BoundingBox x="0" y="0" width="390" height="80" />
+      <DefaultProviderPolicy defaultSystemProvider="NEXT_EVENT" defaultSystemProviderType="LONG_TEXT" />
+      <Complication type="SHORT_TEXT">
+        <PartImage x="187" y="4" width="16" height="16">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+        </PartImage>
+        <PartText x="0" y="20" width="390" height="56">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="15" color="#FFFFFFFF">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+      <Complication type="LONG_TEXT">
+        <PartText x="0" y="28" width="390" height="24">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="14" color="#FFFFFFFF">
+              <Template>%s<Parameter expression="[COMPLICATION.LONG_TEXT]" /></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+      <Complication type="RANGED_VALUE">
+        <PartDraw x="0" y="0" width="390" height="80">
+          <Arc centerX="195" centerY="40" width="52" height="52" startAngle="-90" endAngle="270">
+            <Stroke color="#33FFFFFF" thickness="4" cap="ROUND" />
+          </Arc>
+          <Arc centerX="195" centerY="40" width="52" height="52" startAngle="-90" endAngle="270">
+            <Stroke color="#FFFF4A00" thickness="4" cap="ROUND" />
+            <Transform target="endAngle" value="360.0 * (([COMPLICATION.RANGED_VALUE] - [COMPLICATION.RANGED_MIN]) / ([COMPLICATION.RANGED_MAX] - [COMPLICATION.RANGED_MIN])) - 90" />
+          </Arc>
+        </PartDraw>
+        <PartText x="0" y="30" width="390" height="20">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="13" weight="BOLD" color="#FFFFFFFF">
               <Template>%s<Parameter expression="[COMPLICATION.RANGED_VALUE]" /></Template>
             </Font>
           </Text>
         </PartText>
       </Complication>
-    </ComplicationSlot>
-    <ComplicationSlot x="189" y="344" width="72" height="56" slotId="7"
-        name="Bottom center" displayName="Bottom center" supportedTypes="MONOCHROMATIC_IMAGE SHORT_TEXT" isCustomizable="TRUE">
-      <BoundingOval x="0" y="0" width="72" height="56" />
-      <DefaultProviderPolicy defaultSystemProvider="WATCH_BATTERY" defaultSystemProviderType="MONOCHROMATIC_IMAGE" />
-      <Complication type="SHORT_TEXT">
-        <PartImage x="28" y="2" width="16" height="16">
-          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
-        </PartImage>
-        <PartText x="0" y="18" width="72" height="38">
-          <Text align="CENTER" ellipsis="TRUE">
-            <Font family="SYNC_TO_DEVICE" size="15" color="#FFFFFFFF">
-              <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
-            </Font>
-          </Text>
-        </PartText>
-      </Complication>
       <Complication type="MONOCHROMATIC_IMAGE">
-        <PartImage x="24" y="16" width="24" height="24">
+        <PartImage x="183" y="28" width="24" height="24">
           <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
         </PartImage>
       </Complication>
     </ComplicationSlot>
-    <ComplicationSlot x="318" y="330" width="80" height="76" slotId="8"
-        name="Bottom right" displayName="Bottom right" supportedTypes="SHORT_TEXT MONOCHROMATIC_IMAGE" isCustomizable="TRUE">
-      <BoundingOval x="0" y="0" width="80" height="76" />
-      <DefaultProviderPolicy defaultSystemProvider="DATE" defaultSystemProviderType="SHORT_TEXT" />
-      <Complication type="SHORT_TEXT">
-        <PartImage x="32" y="2" width="16" height="16">
-          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
-        </PartImage>
-        <PartText x="0" y="18" width="80" height="58">
-          <Text align="CENTER" ellipsis="TRUE">
-            <Font family="SYNC_TO_DEVICE" size="15" color="#FFFFFFFF">
-              <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
-            </Font>
-          </Text>
-        </PartText>
-      </Complication>
-      <Complication type="MONOCHROMATIC_IMAGE">
-        <PartImage x="28" y="26" width="24" height="24">
-          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
-        </PartImage>
-      </Complication>
-    </ComplicationSlot>
-
   </Scene>
 </WatchFace>
