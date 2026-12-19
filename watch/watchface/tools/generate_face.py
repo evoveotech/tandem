@@ -302,11 +302,11 @@ def face() -> str:
         hourFormat="SYNC_TO_DEVICE" align="CENTER">
         <Font family="SYNC_TO_DEVICE" size="86" weight="BOLD" color="{WHITE}" />
       </TimeText>
-      <TimeText x="356" y="160" width="60" height="62" format="ss" align="START">
+      <TimeText x="362" y="160" width="70" height="62" format="ss" align="START">
         <Font family="SYNC_TO_DEVICE" size="50" weight="BOLD" color="{ORANGE}" />
       </TimeText>
     </DigitalClock>
-    <PartText x="336" y="166" width="22" height="56">
+    <PartText x="342" y="166" width="20" height="56">
       <Text align="CENTER">
         <Font family="SYNC_TO_DEVICE" size="50" weight="BOLD" color="{ORANGE}">:</Font>
       </Text>
