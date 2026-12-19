@@ -18,13 +18,17 @@ import com.evoveo.bridge.MainActivity
 import com.evoveo.bridge.R
 import com.evoveo.bridge.ancs.Ancs
 import com.evoveo.bridge.ancs.PhoneNotification
+import com.evoveo.bridge.health.HealthBuffer
+import com.evoveo.bridge.health.HealthRecorder
 import com.evoveo.bridge.ui.IncomingCallActivity
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.launch
 
 /**
  * Keeps the BLE link alive in the background and mirrors iPhone alerts as
@@ -83,7 +87,32 @@ class BridgeService : Service() {
             .onEach { getSystemService(NotificationManager::class.java)?.cancel(FG_ID + 1) }
             .launchIn(scope)
 
+        scope.launch { HealthRecorder.apply(this@BridgeService) }
+
+        BridgeRuntime.manager.state
+            .onEach { state ->
+                if (state == com.evoveo.bridge.ble.IphoneBleManager.LinkState.READY) {
+                    flushHealth()
+                }
+            }
+            .launchIn(scope)
+
         reconnectIfBonded()
+    }
+
+    /** Drains the health queue over the GATT link, oldest first. */
+    private suspend fun flushHealth() {
+        val buffer = HealthBuffer.get(this)
+        while (true) {
+            val batch = buffer.peek(32)
+            if (batch.isEmpty()) return
+            for (r in batch) {
+                BridgeRuntime.manager.sendHealthPacket(r.encode())
+            }
+            // iOS applies a write-with-response per record; acknowledge the batch.
+            buffer.commitSent(batch.size)
+            kotlinx.coroutines.delay(250)
+        }
     }
 
     private fun reconnectIfBonded() {

@@ -19,13 +19,10 @@ struct BridgeApp: App {
 
     private func wire() {
         camera.prepare()
-        ble.onHealthPacket = { type, date, value in
+        ble.onHealthPacket = { type, start, end, value in
             Task {
                 try? await health.authorize()
-                switch type {
-                case .heartRate: try? await health.saveHeartRate(value, at: date)
-                case .steps: try? await health.saveSteps(value, at: date)
-                }
+                try? await health.save(type: type, start: start, end: end, value: value)
             }
         }
         ble.onCommand = { cmd in

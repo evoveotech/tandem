@@ -21,20 +21,31 @@ enum BridgeCommand: UInt8 {
 }
 
 enum HealthPacketType: UInt8 {
-    case heartRate = 0x01
-    case steps = 0x02
+    case heartRate = 0x10
+    case steps = 0x11
+    case distance = 0x12
+    case floors = 0x13
+    case calories = 0x14
+    case sleep = 0x15
+    case spo2 = 0x16
 }
 
-/// Health packet: type(1) + epochMs(8 LE) + value(u32 LE).
+/// Health packet v2: type(1) + startMs(8 LE) + endMs(8 LE) + float32(4 LE) = 21 B.
 enum HealthPacket {
-    static func decode(_ data: Data) -> (type: HealthPacketType, date: Date, value: UInt32)? {
-        guard data.count >= 13,
+    static func decode(_ data: Data) -> (type: HealthPacketType, start: Date, end: Date, value: Double)? {
+        guard data.count >= 21,
               let type = HealthPacketType(rawValue: data[0])
         else { return nil }
-        var epochMs: UInt64 = 0
-        for i in 0..<8 { epochMs |= UInt64(data[1 + i]) << (8 * i) }
-        var value: UInt32 = 0
-        for i in 0..<4 { value |= UInt32(data[9 + i]) << (8 * i) }
-        return (type, Date(timeIntervalSince1970: TimeInterval(epochMs) / 1000), value)
+        func u64(_ off: Int) -> UInt64 {
+            var v: UInt64 = 0
+            for i in 0..<8 { v |= UInt64(data[off + i]) << (8 * i) }
+            return v
+        }
+        var bits: UInt32 = 0
+        for i in 0..<4 { bits |= UInt32(data[17 + i]) << (8 * i) }
+        return (type,
+                Date(timeIntervalSince1970: TimeInterval(u64(1)) / 1000),
+                Date(timeIntervalSince1970: TimeInterval(u64(9)) / 1000),
+                Double(Float(bitPattern: bits)))
     }
 }

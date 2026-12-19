@@ -10,7 +10,7 @@ final class BleServer: NSObject, ObservableObject {
     @Published var watchConnected = false
     @Published var log: [String] = []
 
-    var onHealthPacket: ((HealthPacketType, Date, UInt32) -> Void)?
+    var onHealthPacket: ((HealthPacketType, Date, Date, Double) -> Void)?
     var onCommand: ((BridgeCommand) -> Void)?
 
     private var peripheral: CBPeripheralManager!
@@ -97,9 +97,9 @@ extension BleServer: CBPeripheralManagerDelegate {
             guard let data = req.value else { continue }
             switch req.characteristic.uuid {
             case BridgeGatt.healthData:
-                if let (t, d, v) = HealthPacket.decode(data) {
+                if let (t, s, e, v) = HealthPacket.decode(data) {
                     note("health \(t) = \(v)")
-                    onHealthPacket?(t, d, v)
+                    onHealthPacket?(t, s, e, v)
                 }
             case BridgeGatt.command:
                 if let first = data.first, let cmd = BridgeCommand(rawValue: first) {
