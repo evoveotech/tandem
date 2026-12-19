@@ -44,36 +44,65 @@ object ArtworkStore {
 
     private val scope = CoroutineScope(Dispatchers.Default)
 
-    /** Frames are [index:1][jpeg chunk...]; a lone 0xFF ends the image. */
+    private var streamKey: String? = null
+
+    /**
+     * Frame protocol on the artwork characteristic:
+     *  - 0xFE + "title|artist"   stream header — names the track the image
+     *    belongs to, so late/aborted streams can't be cached under the
+     *    wrong (now-current) track.
+     *  - 0x00..0xNN + jpeg bytes indexed chunks
+     *  - 0xFF                   end of image (or "not found")
+     */
     fun onFrame(frame: ByteArray) {
-        if (frame.size == 1 && frame[0] == 0xFF.toByte()) {
-            if (receiving) {
-                val bytes = buffer.toByteArray()
-                buffer = ByteArrayOutputStream(); receiving = false
-                val key = currentKey
-                // Decode + frost off the main thread; BLE callbacks run on it.
-                scope.launch {
-                    val bmp = runCatching {
-                        BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
-                            ?.let { frost(it) }
-                    }.getOrNull()
-                    if (bmp != null) {
-                        key?.let {
-                            if (cache.size >= MAX_CACHE) cache.remove(cache.keys.first())
-                            cache[it] = bmp
-                        }
-                        _artwork.value = bmp
-                        Log.i(TAG, "artwork decoded: ${bytes.size} B")
-                    } else {
-                        Log.w(TAG, "artwork decode failed (${bytes.size} B)")
-                    }
-                }
+        if (frame.isEmpty()) return
+        when {
+            frame[0] == 0xFE.toByte() && frame.size > 1 -> {
+                val q = String(frame, 1, frame.size - 1, Charsets.UTF_8)
+                // iOS echoes "title|artist"; cache key is "artist|title".
+                val p = q.split('|', limit = 2)
+                streamKey = "${p.getOrElse(1) { "" }}|${p.getOrElse(0) { "" }}"
+                buffer = ByteArrayOutputStream()
+                receiving = true
             }
-            return
+            frame.size == 1 && frame[0] == 0xFF.toByte() -> {
+                val bytes = buffer.toByteArray()
+                val key = streamKey
+                buffer = ByteArrayOutputStream(); receiving = false; streamKey = null
+                if (bytes.isNotEmpty()) decodeAndPublish(bytes, key)
+            }
+            frame.size < 2 -> Unit
+            else -> {
+                // Index-0 frame while a partial stream is buffered = the
+                // previous image was abandoned mid-flight; start clean.
+                if (frame[0] == 0.toByte() && receiving && buffer.size() > 0) {
+                    buffer = ByteArrayOutputStream()
+                }
+                if (!receiving) { buffer = ByteArrayOutputStream(); receiving = true }
+                buffer.write(frame, 1, frame.size - 1)
+            }
         }
-        if (frame.size < 2) return
-        if (!receiving) { buffer = ByteArrayOutputStream(); receiving = true }
-        buffer.write(frame, 1, frame.size - 1)
+    }
+
+    /** Decode + frost off the main thread; BLE callbacks run on it. */
+    private fun decodeAndPublish(bytes: ByteArray, key: String?) {
+        scope.launch {
+            val bmp = runCatching {
+                BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+                    ?.let { frost(it) }
+            }.getOrNull()
+            if (bmp == null) {
+                Log.w(TAG, "artwork decode failed (${bytes.size} B)")
+                return@launch
+            }
+            if (key != null) {
+                if (cache.size >= MAX_CACHE) cache.remove(cache.keys.first())
+                cache[key] = bmp
+            }
+            // Only display if this image still matches the current track.
+            if (key == null || key == currentKey) _artwork.value = bmp
+            Log.i(TAG, "artwork decoded: ${bytes.size} B")
+        }
     }
 
     /**
@@ -118,6 +147,6 @@ object ArtworkStore {
 
     fun reset() {
         buffer = ByteArrayOutputStream(); receiving = false
-        lastRequest = null; _artwork.value = null
+        streamKey = null; lastRequest = null; _artwork.value = null
     }
 }

@@ -2,10 +2,39 @@ import SwiftUI
 
 @main
 struct BridgeApp: App {
-    @StateObject private var ble = BleServer()
-    @StateObject private var ring = RingController()
-    @StateObject private var camera = CameraController()
-    private let health = HealthStore()
+    @StateObject private var ble: BleServer
+    @StateObject private var ring: RingController
+    @StateObject private var camera: CameraController
+    private let health: HealthStore
+
+    init() {
+        // Eager so the peripheral manager exists before CoreBluetooth hands
+        // us a pending restored-state event on background relaunch.
+        let server = BleServer()
+        let ringer = RingController()
+        let cam = CameraController()
+        let healthStore = HealthStore()
+        health = healthStore
+        _ble = StateObject(wrappedValue: server)
+        _ring = StateObject(wrappedValue: ringer)
+        _camera = StateObject(wrappedValue: cam)
+        // Data lanes must be wired at launch — on a background relaunch the
+        // view never appears, so onAppear wiring would drop health packets.
+        server.onHealthPacket = { type, start, end, value in
+            Task {
+                try? await healthStore.authorize()
+                try? await healthStore.save(type: type, start: start, end: end, value: value)
+            }
+        }
+        server.onCommand = { cmd in
+            switch cmd {
+            case .ringPhone: ringer.start()
+            case .stopRing: ringer.stop()
+            case .takePhoto: cam.shoot()
+            case .requestBattery: server.sendStatus(StatusPayload.battery())
+            }
+        }
+    }
 
     var body: some Scene {
         WindowGroup {
@@ -17,23 +46,12 @@ struct BridgeApp: App {
         }
     }
 
+    /// UI-time only: camera prep + Apple Music permission for artwork.
+    /// Data wiring lives in init() so background relaunches keep working.
     private func wire() {
         camera.prepare()
         Task { await ArtworkFetcher.requestAuthorization() }
-        ble.onHealthPacket = { type, start, end, value in
-            Task {
-                try? await health.authorize()
-                try? await health.save(type: type, start: start, end: end, value: value)
-            }
-        }
-        ble.onCommand = { cmd in
-            switch cmd {
-            case .ringPhone: ring.start()
-            case .stopRing: ring.stop()
-            case .takePhoto: camera.shoot()
-            case .requestBattery: ble.sendStatus(StatusPayload.battery())
-            }
-        }
+        Task { try? await health.authorize() }
     }
 }
 

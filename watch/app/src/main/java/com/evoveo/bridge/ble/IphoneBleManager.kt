@@ -83,7 +83,9 @@ class IphoneBleManager(context: Context) : BleManager(
     override fun log(priority: Int, message: String) {
         Log.println(priority, TAG, message)
     }
-    override fun getMinLogPriority() = Log.INFO
+    // WARN+ only: INFO logging hex-dumps every frame — string-building ~40 KB
+    // per artwork burst was a measurable chunk of the watch's jank.
+    override fun getMinLogPriority() = Log.WARN
 
     /** ANCS is invisible pre-bond: always accept, discover again later. */
     override fun isRequiredServiceSupported(gatt: BluetoothGatt): Boolean {

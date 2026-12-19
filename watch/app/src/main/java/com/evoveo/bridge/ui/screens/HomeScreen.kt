@@ -5,6 +5,7 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -34,6 +35,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -55,7 +57,17 @@ fun HomeScreen(onPair: () -> Unit, onAlerts: () -> Unit, onMedia: () -> Unit, on
     val name by BridgeRuntime.manager.bondedName.collectAsState()
 
     ScalingLazyColumn(
-        modifier = Modifier.fillMaxSize(),
+        // Ambient glass backdrop — deep indigo wash fading to black, like the
+        // dim-lit pane behind iOS 26's liquid glass surfaces.
+        modifier = Modifier
+            .fillMaxSize()
+            .background(
+                Brush.verticalGradient(
+                    0f to Color(0xFF0E1526),
+                    0.45f to Color(0xFF080B14),
+                    1f to Color.Black
+                )
+            ),
         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 20.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -117,18 +129,43 @@ private fun StatusRing(state: LinkState) {
     val alpha = if (state == LinkState.READY || state == LinkState.FAILED ||
         state == LinkState.DISCONNECTED) 1f else pulse
 
-    Box(contentAlignment = Alignment.Center, modifier = Modifier.size(96.dp)) {
+    Box(contentAlignment = Alignment.Center, modifier = Modifier.size(104.dp)) {
+        // Frosted disc the ring floats on.
+        Box(
+            Modifier
+                .size(88.dp)
+                .then(with(Glass) { Modifier.pill(alpha = 0.07f, rimAlpha = 0.22f) })
+        )
         Canvas(Modifier.fillMaxSize()) {
+            // Soft halo behind the arc — cheap fake bloom.
             drawArc(
-                color = ringColor.copy(alpha = 0.25f),
+                color = ringColor.copy(alpha = 0.14f * alpha),
                 startAngle = 0f, sweepAngle = 360f, useCenter = false,
-                style = Stroke(width = 6.dp.toPx(), cap = StrokeCap.Round)
+                style = Stroke(width = 16.dp.toPx(), cap = StrokeCap.Round)
             )
+            // Track.
             drawArc(
-                color = ringColor.copy(alpha = alpha),
+                color = ringColor.copy(alpha = 0.22f),
+                startAngle = 0f, sweepAngle = 360f, useCenter = false,
+                style = Stroke(width = 5.dp.toPx(), cap = StrokeCap.Round)
+            )
+            // Lit arc — sweep gradient so the stroke has depth, not a flat line.
+            drawArc(
+                brush = Brush.sweepGradient(
+                    0f to ringColor.copy(alpha = 0.35f * alpha),
+                    0.5f to ringColor.copy(alpha = alpha),
+                    0.75f to ringColor.copy(alpha = alpha),
+                    1f to ringColor.copy(alpha = 0.35f * alpha)
+                ),
                 startAngle = -90f, sweepAngle = if (state == LinkState.READY) 360f else 270f,
                 useCenter = false,
-                style = Stroke(width = 6.dp.toPx(), cap = StrokeCap.Round)
+                style = Stroke(width = 5.dp.toPx(), cap = StrokeCap.Round)
+            )
+            // Specular fleck at the top — the little highlight that sells glass.
+            drawArc(
+                color = Color.White.copy(alpha = 0.55f * alpha),
+                startAngle = -100f, sweepAngle = 20f, useCenter = false,
+                style = Stroke(width = 5.dp.toPx(), cap = StrokeCap.Round)
             )
         }
         Icon(
@@ -166,11 +203,18 @@ private fun ActionChip(
             .clickable(onClick = onClick)
             .padding(horizontal = 18.dp)
     ) {
-        Icon(
-            icon, null,
-            tint = if (secondary) BridgeColors.Accent else Color.White,
-            modifier = Modifier.size(20.dp)
-        )
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .size(30.dp)
+                .then(with(Glass) { Modifier.pill(alpha = 0.10f, rimAlpha = 0.3f) })
+        ) {
+            Icon(
+                icon, null,
+                tint = if (secondary) BridgeColors.Accent else Color.White,
+                modifier = Modifier.size(16.dp)
+            )
+        }
         Spacer(Modifier.width(10.dp))
         Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }

@@ -22,7 +22,12 @@ final class BleServer: NSObject, ObservableObject {
 
     override init() {
         super.init()
-        peripheral = CBPeripheralManager(delegate: self, queue: nil)
+        // Restore identifier: lets iOS relaunch the app into the background
+        // when the watch connects/subscribes after the system killed it.
+        peripheral = CBPeripheralManager(
+            delegate: self, queue: nil,
+            options: [CBPeripheralManagerOptionRestoreIdentifierKey: "bridge-peripheral"]
+        )
     }
 
     private func note(_ s: String) {
@@ -30,7 +35,11 @@ final class BleServer: NSObject, ObservableObject {
         DispatchQueue.main.async { self.log.insert(s, at: 0); self.log = Array(self.log.prefix(60)) }
     }
 
+    private var published = false
+
     private func publish() {
+        guard !published else { return }
+        published = true
         let health = CBMutableCharacteristic(
             type: BridgeGatt.healthData,
             properties: [.write, .writeWithoutResponse],
@@ -60,6 +69,8 @@ final class BleServer: NSObject, ObservableObject {
 
     /// Streams a JPEG to the watch as framed notifies:
     /// each frame is [index:1][chunk...]; a single 0xFF byte terminates the image.
+    private var artworkReqId = 0
+
     private func serveArtwork(_ query: String) {
         let parts = query.split(separator: "|", maxSplits: 1).map(String.init)
         let title = parts.first ?? ""
@@ -67,12 +78,20 @@ final class BleServer: NSObject, ObservableObject {
         pendingArtwork = Data()   // abort any in-flight stream
         artworkOffset = 0
         frameIndex = 0
+        artworkReqId += 1
+        let reqId = artworkReqId
         Task {
-            guard let jpeg = await ArtworkFetcher.fetch(title: title, artist: artist) else {
+            let jpeg = await ArtworkFetcher.fetch(title: title, artist: artist)
+            // A newer request arrived while fetching — drop this result.
+            guard reqId == artworkReqId else { return }
+            guard let jpeg else {
                 note("artwork: none found")
                 sendArtworkFrame(Data([0xFF]))
                 return
             }
+            // 0xFE header carries the query so the watch keys the image to
+            // the track it belongs to, not whatever is current at end time.
+            sendArtworkFrame(Data([0xFE]) + Data(query.utf8))
             pendingArtwork = jpeg
             note("artwork: \(jpeg.count) B")
             pumpArtwork()
@@ -126,6 +145,25 @@ extension BleServer: CBPeripheralManagerDelegate {
     func peripheralManager(_ peripheral: CBPeripheralManager,
                            didAdd service: CBService, error: Error?) {
         if let e = error { note("add service error: \(e.localizedDescription)") }
+    }
+
+    /// iOS relaunched the app to continue peripheral work after a kill.
+    /// Re-publish and recover centrals that stayed subscribed through it.
+    func peripheralManager(_ peripheral: CBPeripheralManager,
+                           willRestoreState dict: [String: Any]) {
+        publish()
+        if let services = dict[CBPeripheralManagerRestoredStateServicesKey] as? [CBMutableService] {
+            for s in services {
+                for ch in s.characteristics ?? [] {
+                    guard let mutable = ch as? CBMutableCharacteristic else { continue }
+                    let centrals = mutable.subscribedCentrals ?? []
+                    if ch.uuid == BridgeGatt.status { subscribedCentrals = centrals }
+                    if ch.uuid == BridgeGatt.artwork { artworkCentrals = centrals }
+                }
+            }
+        }
+        watchConnected = !subscribedCentrals.isEmpty || !artworkCentrals.isEmpty
+        note("BLE state restored")
     }
 
     func peripheralManager(_ peripheral: CBPeripheralManager,
