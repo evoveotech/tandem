@@ -10,8 +10,12 @@ object Ams {
     const val CMD_PREV = 4
     const val CMD_VOL_UP = 5
     const val CMD_VOL_DOWN = 6
+    const val CMD_ADVANCE_REPEAT = 7
+    const val CMD_ADVANCE_SHUFFLE = 8
     const val CMD_SKIP_FWD = 9
     const val CMD_SKIP_BACK = 10
+    const val CMD_LIKE = 11
+    const val CMD_DISLIKE = 12
 
     // Entity IDs
     const val ENTITY_PLAYER = 0
@@ -22,6 +26,12 @@ object Ams {
     const val PLAYER_ATTR_NAME = 0
     const val PLAYER_ATTR_PLAYBACK_INFO = 1
     const val PLAYER_ATTR_VOLUME = 2
+
+    // Queue attributes
+    const val QUEUE_ATTR_INDEX = 0
+    const val QUEUE_ATTR_COUNT = 1
+    const val QUEUE_ATTR_SHUFFLE = 2
+    const val QUEUE_ATTR_REPEAT = 3
 
     // Track attributes
     const val TRACK_ATTR_ARTIST = 0

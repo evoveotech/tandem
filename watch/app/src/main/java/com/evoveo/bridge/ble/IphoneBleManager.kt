@@ -272,6 +272,16 @@ class IphoneBleManager(context: Context) : BleManager(context) {
                 ),
                 BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT
             ).enqueue()
+            writeCharacteristic(c,
+                com.evoveo.bridge.ams.Ams.entitySubscription(
+                    com.evoveo.bridge.ams.Ams.ENTITY_QUEUE,
+                    com.evoveo.bridge.ams.Ams.QUEUE_ATTR_INDEX,
+                    com.evoveo.bridge.ams.Ams.QUEUE_ATTR_COUNT,
+                    com.evoveo.bridge.ams.Ams.QUEUE_ATTR_SHUFFLE,
+                    com.evoveo.bridge.ams.Ams.QUEUE_ATTR_REPEAT
+                ),
+                BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT
+            ).enqueue()
         }
     }
 
