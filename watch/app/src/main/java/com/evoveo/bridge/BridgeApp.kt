@@ -3,6 +3,7 @@ package com.evoveo.bridge
 import android.app.Application
 import kotlinx.coroutines.flow.MutableStateFlow
 import com.evoveo.bridge.ams.AmsClient
+import com.evoveo.bridge.ams.ArtworkStore
 import com.evoveo.bridge.ancs.AncsClient
 import com.evoveo.bridge.ble.IphoneBleManager
 
@@ -24,6 +25,7 @@ object BridgeRuntime {
         manager.onNotificationSource = { ancs.onNotificationSource(it) }
         manager.onDataSource = { ancs.onDataSource(it) }
         manager.onAmsEntityUpdate = { ams.onEntityUpdate(it) }
+        manager.onArtworkFrame = { ArtworkStore.onFrame(it) }
         manager.onAmsSupportedCommands = { ams.onRemoteCommandUpdate(it) }
         manager.onBridgeStatus = { b ->
             // [0x01, batteryPercent]

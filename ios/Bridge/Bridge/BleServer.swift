@@ -15,7 +15,10 @@ final class BleServer: NSObject, ObservableObject {
 
     private var peripheral: CBPeripheralManager!
     private var statusChar: CBMutableCharacteristic?
+    private var artworkChar: CBMutableCharacteristic?
     private var subscribedCentrals: [CBCentral] = []
+    private var artworkCentrals: [CBCentral] = []
+    private var pendingArtwork = Data()
 
     override init() {
         super.init()
@@ -23,6 +26,7 @@ final class BleServer: NSObject, ObservableObject {
     }
 
     private func note(_ s: String) {
+        NSLog("[Bridge] %@", s)
         DispatchQueue.main.async { self.log.insert(s, at: 0); self.log = Array(self.log.prefix(60)) }
     }
 
@@ -39,14 +43,64 @@ final class BleServer: NSObject, ObservableObject {
             type: BridgeGatt.status,
             properties: [.read, .notify],
             value: nil, permissions: [.readEncryptionRequired])
+        let artwork = CBMutableCharacteristic(
+            type: BridgeGatt.artwork,
+            properties: [.notify],
+            value: nil, permissions: [])
+        artworkChar = artwork
         statusChar = status
         let service = CBMutableService(type: BridgeGatt.service, primary: true)
-        service.characteristics = [health, command, status]
+        service.characteristics = [health, command, status, artwork]
         peripheral.add(service)
         peripheral.startAdvertising([
             CBAdvertisementDataServiceUUIDsKey: [BridgeGatt.service],
             CBAdvertisementDataLocalNameKey: "Bridge-iPhone",
         ])
+    }
+
+    /// Streams a JPEG to the watch as framed notifies:
+    /// each frame is [index:1][chunk...]; a single 0xFF byte terminates the image.
+    private func serveArtwork(_ query: String) {
+        let parts = query.split(separator: "|", maxSplits: 1).map(String.init)
+        let title = parts.first ?? ""
+        let artist = parts.count > 1 ? parts[1] : ""
+        pendingArtwork = Data()   // abort any in-flight stream
+        artworkOffset = 0
+        frameIndex = 0
+        Task {
+            guard let jpeg = await ArtworkFetcher.fetch(title: title, artist: artist) else {
+                note("artwork: none found")
+                sendArtworkFrame(Data([0xFF]))
+                return
+            }
+            pendingArtwork = jpeg
+            note("artwork: \(jpeg.count) B")
+            pumpArtwork()
+        }
+    }
+
+    private var artworkOffset = 0
+    private var frameIndex = 0
+    private func pumpArtwork() {
+        guard let c = artworkChar, !artworkCentrals.isEmpty else { return }
+        while artworkOffset < pendingArtwork.count {
+            let end = min(artworkOffset + 179, pendingArtwork.count)
+            var frame = Data([UInt8(frameIndex & 0xFF)])
+            frame.append(pendingArtwork.subdata(in: artworkOffset..<end))
+            guard peripheral.updateValue(frame, for: c,
+                                         onSubscribedCentrals: artworkCentrals)
+            else { return } // queue full — isReadyToUpdateSubscribers resumes us
+            frameIndex += 1
+            artworkOffset = end
+        }
+        pendingArtwork = Data()
+        artworkOffset = 0
+        sendArtworkFrame(Data([0xFF]))
+    }
+
+    private func sendArtworkFrame(_ frame: Data) {
+        guard let c = artworkChar, !artworkCentrals.isEmpty else { return }
+        _ = peripheral.updateValue(frame, for: c, onSubscribedCentrals: artworkCentrals)
     }
 
     /// Push a one-byte status value to the watch (e.g. battery %).
@@ -60,6 +114,7 @@ extension BleServer: CBPeripheralManagerDelegate {
     func peripheralManagerDidUpdateState(_ peripheral: CBPeripheralManager) {
         state = peripheral.state
         if peripheral.state == .poweredOn { publish() }
+        NSLog("[Bridge] bt state %d", peripheral.state.rawValue)
     }
 
     func peripheralManagerDidStartAdvertising(_ peripheral: CBPeripheralManager, error: Error?) {
@@ -79,6 +134,9 @@ extension BleServer: CBPeripheralManagerDelegate {
         if characteristic.uuid == BridgeGatt.status {
             subscribedCentrals.append(central)
         }
+        if characteristic.uuid == BridgeGatt.artwork {
+            artworkCentrals.append(central)
+        }
         watchConnected = true
         note("watch subscribed to \(characteristic.uuid.uuidString.suffix(4))")
     }
@@ -87,7 +145,8 @@ extension BleServer: CBPeripheralManagerDelegate {
                            central: CBCentral,
                            didUnsubscribeFrom characteristic: CBCharacteristic) {
         subscribedCentrals.removeAll { $0 == central }
-        watchConnected = false
+        artworkCentrals.removeAll { $0 == central }
+        watchConnected = subscribedCentrals.isEmpty == false || artworkCentrals.isEmpty == false
         note("watch unsubscribed")
     }
 
@@ -102,7 +161,10 @@ extension BleServer: CBPeripheralManagerDelegate {
                     onHealthPacket?(t, s, e, v)
                 }
             case BridgeGatt.command:
-                if let first = data.first, let cmd = BridgeCommand(rawValue: first) {
+                if data.first == 0x05, let query = String(data: data.dropFirst(), encoding: .utf8) {
+                    note("artwork: \(query)")
+                    serveArtwork(query)
+                } else if let first = data.first, let cmd = BridgeCommand(rawValue: first) {
                     note("command \(cmd)")
                     onCommand?(cmd)
                 }
@@ -112,6 +174,10 @@ extension BleServer: CBPeripheralManagerDelegate {
                 peripheral.respond(to: req, withResult: .success)
             }
         }
+    }
+
+    func peripheralManagerIsReady(toUpdateSubscribers peripheral: CBPeripheralManager) {
+        pumpArtwork()
     }
 
     func peripheralManager(_ peripheral: CBPeripheralManager,

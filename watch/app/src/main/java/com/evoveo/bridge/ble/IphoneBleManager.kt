@@ -48,6 +48,8 @@ class IphoneBleManager(context: Context) : BleManager(context) {
     private var amsEntityUpdate: BluetoothGattCharacteristic? = null
     private var amsEntityAttr: BluetoothGattCharacteristic? = null
     private var bridgeHealth: BluetoothGattCharacteristic? = null
+    private var bridgeArtwork: BluetoothGattCharacteristic? = null
+    var onArtworkFrame: ((ByteArray) -> Unit)? = null
     private var bridgeCommand: BluetoothGattCharacteristic? = null
     private var bridgeStatus: BluetoothGattCharacteristic? = null
 
@@ -82,6 +84,9 @@ class IphoneBleManager(context: Context) : BleManager(context) {
 
     override fun initialize() {
         _state.value = LinkState.CONNECTING
+        // New services (e.g. artwork) appear when the iOS app updates —
+        // the bonded-device GATT cache must be refreshed to see them.
+        refreshDeviceCache()
         requestMtu(MTU)
             .with { _, mtu -> Log.i(TAG, "MTU=$mtu") }
             .enqueue()
@@ -195,6 +200,7 @@ class IphoneBleManager(context: Context) : BleManager(context) {
             bridgeHealth = svc.getCharacteristic(AppleGatt.BRIDGE_HEALTH)
             bridgeCommand = svc.getCharacteristic(AppleGatt.BRIDGE_COMMAND)
             bridgeStatus = svc.getCharacteristic(AppleGatt.BRIDGE_STATUS)
+            bridgeArtwork = svc.getCharacteristic(AppleGatt.BRIDGE_ARTWORK)
         }
 
         return notificationSource != null && dataSource != null && controlPoint != null
@@ -239,6 +245,10 @@ class IphoneBleManager(context: Context) : BleManager(context) {
         amsRemote?.let { enableNotifications(it).enqueue() }
         bridgeStatus?.let { c ->
             setNotificationCallback(c).with { _, d -> d.value?.let { onBridgeStatus?.invoke(it) } }
+            enableNotifications(c).enqueue()
+        }
+        bridgeArtwork?.let { c ->
+            setNotificationCallback(c).with { _, d -> d.value?.let { onArtworkFrame?.invoke(it) } }
             enableNotifications(c).enqueue()
         }
 
@@ -305,13 +315,26 @@ class IphoneBleManager(context: Context) : BleManager(context) {
 
     fun sendBridgeCommand(cmd: Byte) {
         val c = bridgeCommand ?: return
-        writeCharacteristic(c, byteArrayOf(cmd), BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT)
+        writeCharacteristic(c, byteArrayOf(cmd), BluetoothGattCharacteristic.WRITE_TYPE_NO_RESPONSE)
+            .fail { _, st -> Log.e(TAG, "command write failed: $st") }
+            .enqueue()
+    }
+
+    /** 0x05 + "title|artist" asks the iOS app to fetch + stream back album art. */
+    fun requestArtwork(title: String, artist: String) {
+        val c = bridgeCommand ?: return
+        val payload = byteArrayOf(0x05) + "$title|$artist".toByteArray(Charsets.UTF_8)
+        writeCharacteristic(c, payload, BluetoothGattCharacteristic.WRITE_TYPE_NO_RESPONSE)
+            .done { Log.i(TAG, "artwork request sent") }
+            .fail { _, st -> Log.e(TAG, "artwork write failed: $st") }
             .enqueue()
     }
 
     fun sendHealthPacket(bytes: ByteArray): Boolean {
         val c = bridgeHealth ?: return false
-        writeCharacteristic(c, bytes, BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT).enqueue()
+        writeCharacteristic(c, bytes, BluetoothGattCharacteristic.WRITE_TYPE_NO_RESPONSE)
+            .fail { _, st -> Log.e(TAG, "health write failed: $st") }
+            .enqueue()
         return true
     }
 
@@ -347,6 +370,7 @@ class IphoneBleManager(context: Context) : BleManager(context) {
         notificationSource = null; dataSource = null; controlPoint = null
         amsRemote = null; amsEntityUpdate = null; amsEntityAttr = null
         bridgeHealth = null; bridgeCommand = null; bridgeStatus = null
+        bridgeArtwork = null
         cancelBondTimeout(); unlistenBond()
         _state.value = LinkState.DISCONNECTED
     }

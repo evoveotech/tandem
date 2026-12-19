@@ -48,8 +48,15 @@ import androidx.wear.compose.material.ButtonDefaults
 import androidx.wear.compose.material.Icon
 import androidx.wear.compose.material.MaterialTheme
 import androidx.wear.compose.material.Text
+import android.graphics.Bitmap
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import com.evoveo.bridge.BridgeRuntime
 import com.evoveo.bridge.ams.Ams
+import com.evoveo.bridge.ams.ArtworkStore
 import com.evoveo.bridge.ui.BridgeColors
 import kotlinx.coroutines.delay
 
@@ -72,7 +79,24 @@ fun MediaScreen() {
     val progress = if (media.durationSec != null && media.durationSec!! > 0 && elapsed != null)
         (elapsed / media.durationSec!!).coerceIn(0f, 1f) else null
 
-    ScalingLazyColumn(
+    val artwork by ArtworkStore.artwork.collectAsState()
+    LaunchedEffect(media.title, media.artist) {
+        ArtworkStore.requestIfNeeded(
+            { t, a -> BridgeRuntime.manager.requestArtwork(t, a) },
+            media.title, media.artist
+        )
+    }
+
+    Box(Modifier.fillMaxSize()) {
+        artwork?.let { bmp ->
+            Image(
+                bitmap = bmp.asImageBitmap(), contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
+            Box(Modifier.fillMaxSize().background(androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.55f)))
+        }
+        ScalingLazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 18.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -232,6 +256,7 @@ fun MediaScreen() {
                 }
             }
         }
+    }
     }
 }
 

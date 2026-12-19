@@ -10,6 +10,7 @@ enum BridgeGatt {
     /// Watch → iPhone: single-byte commands (write)
     static let command = CBUUID(string: "E5B00003-3B1A-4C2E-9F5A-7D2C1A0B8E5F")
     /// iPhone → Watch: status notifies (battery, acks)
+    static let artwork = CBUUID(string: "E5B00005-3B1A-4C2E-9F5A-7D2C1A0B8E5F")
     static let status = CBUUID(string: "E5B00004-3B1A-4C2E-9F5A-7D2C1A0B8E5F")
 }
 

@@ -97,6 +97,24 @@ class BridgeService : Service() {
             }
             .launchIn(scope)
 
+        // Reconnect on link drops — the iPhone terminates the connection when
+        // the Bridge app or the link owner goes away; keep retrying forever.
+        BridgeRuntime.manager.state
+            .onEach { state ->
+                if (state == com.evoveo.bridge.ble.IphoneBleManager.LinkState.DISCONNECTED ||
+                    state == com.evoveo.bridge.ble.IphoneBleManager.LinkState.FAILED
+                ) {
+                    scope.launch {
+                        kotlinx.coroutines.delay(8_000)
+                        val s = BridgeRuntime.manager.state.value
+                        if (s == com.evoveo.bridge.ble.IphoneBleManager.LinkState.DISCONNECTED ||
+                            s == com.evoveo.bridge.ble.IphoneBleManager.LinkState.FAILED
+                        ) reconnectIfBonded()
+                    }
+                }
+            }
+            .launchIn(scope)
+
         // Also flush whenever new health data lands while already linked.
         com.evoveo.bridge.health.HealthSync.flushRequests
             .onEach {

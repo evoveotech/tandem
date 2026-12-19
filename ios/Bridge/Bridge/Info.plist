@@ -18,5 +18,21 @@
 	<string>1.0</string>
 	<key>CFBundleVersion</key>
 	<string>1</string>
+	<key>NSHealthShareUsageDescription</key>
+	<string>Bridge writes watch-recorded health samples into Apple Health.</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>Bridge writes watch-recorded health samples into Apple Health.</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Bridge uses Bluetooth to exchange data with your Galaxy Watch.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Bridge lets your watch trigger the iPhone camera shutter.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Bridge saves photos triggered from your watch.</string>
+	<key>NSAppleMusicUsageDescription</key>
+	<string>Bridge reads now-playing artwork to show it on your watch.</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>bluetooth-peripheral</string>
+	</array>
 </dict>
 </plist>

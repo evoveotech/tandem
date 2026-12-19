@@ -19,6 +19,7 @@ struct BridgeApp: App {
 
     private func wire() {
         camera.prepare()
+        Task { await ArtworkFetcher.requestAuthorization() }
         ble.onHealthPacket = { type, start, end, value in
             Task {
                 try? await health.authorize()
