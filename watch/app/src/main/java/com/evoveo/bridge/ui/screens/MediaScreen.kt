@@ -55,7 +55,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
@@ -96,11 +95,11 @@ fun MediaScreen() {
 
     Box(Modifier.fillMaxSize()) {
         artwork?.let { bmp ->
-            // Frosted backdrop: blurred art + tint, like the iOS Now Playing pane.
+            // Frosted backdrop: pre-blurred art + tint, like iOS Now Playing.
             Image(
                 bitmap = bmp.asImageBitmap(), contentDescription = null,
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize().blur(28.dp)
+                modifier = Modifier.fillMaxSize()
             )
             Box(Modifier.fillMaxSize().background(androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.45f)))
         }

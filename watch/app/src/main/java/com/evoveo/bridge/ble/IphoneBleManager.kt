@@ -10,7 +10,9 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.SharedPreferences
 import android.os.Handler
+import android.os.HandlerThread
 import android.os.Looper
+import android.os.Process
 import android.util.Log
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -23,9 +25,18 @@ import no.nordicsemi.android.ble.BleManager
  * iOS hides ANCS/AMS until the link is encrypted, so the order is:
  * connect → MTU → createBond → wait for iOS pairing accept → re-discover
  * services → subscribe (Data Source first, then Notification Source, then AMS).
+ *
+ * GATT callbacks run on a background handler — ANCS/AMS/artwork notify bursts
+ * would otherwise stall the UI thread and drop frames.
  */
 @SuppressLint("MissingPermission")
-class IphoneBleManager(context: Context) : BleManager(context) {
+class IphoneBleManager(context: Context) : BleManager(
+    context,
+    Handler(
+        HandlerThread("BridgeBle", Process.THREAD_PRIORITY_BACKGROUND)
+            .apply { start() }.looper
+    )
+) {
 
     enum class LinkState {
         DISCONNECTED, CONNECTING, BONDING, DISCOVERING, SUBSCRIBING, READY, FAILED
