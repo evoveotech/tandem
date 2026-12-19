@@ -23,13 +23,13 @@ SDK setup ──→ scaffold watch app ──→ Slice 1: BLE pair/bond ──�
 
 ## Watch face slices (Bridge Ultra / Modular Ultra)
 
-- [ ] WF1: `watchface.xml` — elevation bezel, date disc, badge slot, top slots, digital
+- [x] WF1: `watchface.xml` — elevation bezel, date disc, badge slot, top slots, digital
       time, forecast strip slot, bottom-row slots, elevation slot. `assembleDebug` green.
-- [ ] WF2: `complication/WeatherComplicationService` — Open-Meteo fetch, cache,
+- [x] WF2: `complication/WeatherComplicationService` — Open-Meteo fetch, cache,
       forecast-strip bitmap renderer. JVM tests for hour selection + code→icon map.
-- [ ] WF3: `complication/` rings (Health Services daily), compass (rotation vector),
+- [x] WF3: `complication/` rings (Health Services daily), compass (rotation vector),
       elevation (GPS/barometer) providers. JVM tests for cardinal/altitude/ring math.
-- [ ] WF4: Manifest wiring, `watchface-complications-data-source` dep, full build+test.
+- [x] WF4: Manifest wiring, `watchface-complications-data-source` dep, full build+test.
 
 ## Risks
 
