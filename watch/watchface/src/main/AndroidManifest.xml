@@ -7,7 +7,7 @@
 
         <property
             android:name="com.google.wear.watchface.format.version"
-            android:value="2" />
+            android:value="1" />
         <property
             android:name="com.google.wear.watchface.format.publisher"
             android:value="evoveo-bridge-0.1" />

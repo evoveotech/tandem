@@ -21,6 +21,16 @@ SDK setup ──→ scaffold watch app ──→ Slice 1: BLE pair/bond ──�
 - [ ] S6: Extras: camera shutter, contact sync, watch battery, file browse
 - [ ] S7: Package + sideload guide for user verification
 
+## Watch face slices (Bridge Ultra / Modular Ultra)
+
+- [ ] WF1: `watchface.xml` — elevation bezel, date disc, badge slot, top slots, digital
+      time, forecast strip slot, bottom-row slots, elevation slot. `assembleDebug` green.
+- [ ] WF2: `complication/WeatherComplicationService` — Open-Meteo fetch, cache,
+      forecast-strip bitmap renderer. JVM tests for hour selection + code→icon map.
+- [ ] WF3: `complication/` rings (Health Services daily), compass (rotation vector),
+      elevation (GPS/barometer) providers. JVM tests for cardinal/altitude/ring math.
+- [ ] WF4: Manifest wiring, `watchface-complications-data-source` dep, full build+test.
+
 ## Risks
 
 - iOS ANCS only works after system-level pairing (bond via Settings or in-app createBond)
