@@ -1,0 +1,23 @@
+name: Bridge
+options:
+  bundleIdPrefix: com.evoveo
+  createIntermediateGroups: true
+targets:
+  Bridge:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources: [Bridge]
+    info:
+      path: Bridge/Info.plist
+      generating: false
+    entitlements:
+      path: Bridge/Bridge.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.evoveo.bridge
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1"
+        DEVELOPMENT_TEAM: ""
+        CODE_SIGN_STYLE: Automatic
