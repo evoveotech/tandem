@@ -7,15 +7,21 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.wear.compose.navigation.currentBackStackEntryAsState
 import androidx.wear.compose.navigation.SwipeDismissableNavHost
 import androidx.wear.compose.navigation.composable
 import androidx.wear.compose.navigation.rememberSwipeDismissableNavController
 import com.evoveo.bridge.service.BridgeService
+import com.evoveo.bridge.ui.MiniPlayer
+import com.evoveo.bridge.ui.MiniPlayerBar
 import com.evoveo.bridge.ui.screens.AlertsScreen
 import com.evoveo.bridge.ui.screens.HomeScreen
 import com.evoveo.bridge.ui.screens.MediaScreen
@@ -69,18 +75,34 @@ fun BridgeRoot() {
     )
 
     val nav = rememberSwipeDismissableNavController()
-    SwipeDismissableNavHost(navController = nav, startDestination = "home") {
-        composable("home") {
-            HomeScreen(
-                onPair = { nav.navigate("pair") },
-                onAlerts = { nav.navigate("alerts") },
-                onMedia = { nav.navigate("media") },
-                onTools = { nav.navigate("tools") }
+    androidx.compose.foundation.layout.Box {
+        SwipeDismissableNavHost(navController = nav, startDestination = "home") {
+            composable("home") {
+                HomeScreen(
+                    onPair = { nav.navigate("pair") },
+                    onAlerts = { nav.navigate("alerts") },
+                    onMedia = { nav.navigate("media") },
+                    onTools = { nav.navigate("tools") }
+                )
+            }
+            composable("pair") { PairScreen(onBack = { nav.popBackStack() }) }
+            composable("alerts") { AlertsScreen() }
+            composable("media") { MediaScreen() }
+            composable("tools") { ToolsScreen() }
+        }
+
+        // Floating "now playing" pill — opens the media deck from anywhere.
+        val media by BridgeRuntime.ams.media.collectAsState()
+        val backStack by nav.currentBackStackEntryAsState()
+        val onMedia = backStack?.destination?.route == "media"
+        if (MiniPlayer.shouldShow(media, onMedia)) {
+            MiniPlayerBar(
+                media = media,
+                onClick = { nav.navigate("media") },
+                modifier = Modifier
+                    .align(androidx.compose.ui.Alignment.BottomCenter)
+                    .fillMaxWidth()
             )
         }
-        composable("pair") { PairScreen(onBack = { nav.popBackStack() }) }
-        composable("alerts") { AlertsScreen() }
-        composable("media") { MediaScreen() }
-        composable("tools") { ToolsScreen() }
     }
 }

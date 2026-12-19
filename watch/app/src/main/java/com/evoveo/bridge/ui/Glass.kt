@@ -65,8 +65,8 @@ object Glass {
     ): Modifier = pane(corner = 100.dp, tint = tint, alpha = alpha, rimAlpha = rimAlpha)
 
     /** Accent-tinted glass for the primary action. */
-    fun Modifier.accent(corner: Dp = 100.dp): Modifier =
-        pane(corner = corner, tint = BridgeColors.Accent, alpha = 0.26f, rimAlpha = 0.5f)
+    fun Modifier.accent(corner: Dp = 100.dp, alpha: Float = 0.26f): Modifier =
+        pane(corner = corner, tint = BridgeColors.Accent, alpha = alpha, rimAlpha = 0.5f)
 }
 
 /** Frosted container used for list cards across screens. */
