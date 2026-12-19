@@ -37,6 +37,8 @@ health-services = { group = "androidx.health", name = "health-services-client", 
 material-icons-extended = { group = "androidx.compose.material", name = "material-icons-extended" }
 
 junit = { group = "junit", name = "junit", version.ref = "junit" }
+wear-ongoing = { group = "androidx.wear", name = "wear-ongoing", version = "1.0.0" }
+
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

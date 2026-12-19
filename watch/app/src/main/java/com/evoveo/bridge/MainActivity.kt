@@ -32,14 +32,22 @@ import com.evoveo.bridge.ui.screens.PermissionGate
 
 class MainActivity : ComponentActivity() {
 
+    private val navTarget = mutableStateOf<String?>(null)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent { BridgeTheme { BridgeRoot() } }
+        navTarget.value = intent?.getStringExtra(BridgeService.EXTRA_NAV)
+        setContent { BridgeTheme { BridgeRoot(navTarget) } }
+    }
+
+    override fun onNewIntent(intent: android.content.Intent) {
+        super.onNewIntent(intent)
+        navTarget.value = intent.getStringExtra(BridgeService.EXTRA_NAV)
     }
 }
 
 @Composable
-fun BridgeRoot() {
+fun BridgeRoot(navTarget: androidx.compose.runtime.MutableState<String?>) {
     var granted by remember { mutableStateOf(false) }
     val launcher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
@@ -89,6 +97,15 @@ fun BridgeRoot() {
             composable("alerts") { AlertsScreen() }
             composable("media") { MediaScreen() }
             composable("tools") { ToolsScreen() }
+        }
+
+        // Deep link from the watch-face ongoing-activity icon.
+        val target = navTarget.value
+        androidx.compose.runtime.LaunchedEffect(target) {
+            if (target == BridgeService.NAV_MEDIA) {
+                nav.navigate("media")
+                navTarget.value = null
+            }
         }
 
         // Floating "now playing" pill — opens the media deck from anywhere.

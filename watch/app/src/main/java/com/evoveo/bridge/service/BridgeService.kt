@@ -16,11 +16,15 @@ import androidx.core.app.NotificationCompat
 import com.evoveo.bridge.BridgeRuntime
 import com.evoveo.bridge.MainActivity
 import com.evoveo.bridge.R
+import androidx.wear.ongoing.OngoingActivity
+import androidx.wear.ongoing.Status
 import com.evoveo.bridge.ancs.Ancs
 import com.evoveo.bridge.ancs.PhoneNotification
+import com.evoveo.bridge.ams.MediaState
 import com.evoveo.bridge.health.HealthBuffer
 import com.evoveo.bridge.health.HealthRecorder
 import com.evoveo.bridge.ui.IncomingCallActivity
+import com.evoveo.bridge.ui.MiniPlayer
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -44,6 +48,9 @@ class BridgeService : Service() {
         private const val CHANNEL_ALERTS = "iphone_alerts"
         private const val CHANNEL_CALLS = "iphone_calls"
         private const val FG_ID = 1
+        const val EXTRA_NAV = "nav"
+        const val NAV_MEDIA = "media"
+        private const val ONGOING_ID = 100
 
         fun start(ctx: Context) {
             ctx.startForegroundService(Intent(ctx, BridgeService::class.java))
@@ -85,6 +92,13 @@ class BridgeService : Service() {
 
         BridgeRuntime.ancs.callEnded
             .onEach { getSystemService(NotificationManager::class.java)?.cancel(FG_ID + 1) }
+            .launchIn(scope)
+
+        // Watch-face music icon: an ongoing activity pins a small launcher
+        // icon at the bottom of the watch face while real music plays on the
+        // iPhone; tapping it deep-links into the media deck.
+        BridgeRuntime.ams.media
+            .onEach(::syncOngoingActivity)
             .launchIn(scope)
 
         scope.launch { HealthRecorder.apply(this@BridgeService) }
@@ -208,6 +222,49 @@ class BridgeService : Service() {
             .setOngoing(true)
             .build()
         getSystemService(NotificationManager::class.java)?.notify(FG_ID + 1, notif)
+    }
+
+    private var ongoingKey: String? = null
+
+    private fun syncOngoingActivity(media: MediaState) {
+        val show = media.playing && media.title != null &&
+            MiniPlayer.isMusicPlayer(media.playerName)
+        val key = if (show) "${media.title}|${media.artist}" else null
+        if (key == ongoingKey) return
+        ongoingKey = key
+
+        val nm = getSystemService(NotificationManager::class.java) ?: return
+        if (key == null) {
+            nm.cancel(ONGOING_ID)
+            return
+        }
+
+        val tap = PendingIntent.getActivity(
+            this, 0,
+            Intent(this, MainActivity::class.java)
+                .putExtra(EXTRA_NAV, NAV_MEDIA)
+                .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+        )
+        val notif = NotificationCompat.Builder(this, CHANNEL_LINK)
+            .setSmallIcon(R.drawable.ic_music_note)
+            .setContentTitle(media.title)
+            .setContentText(media.artist)
+            .setOngoing(true)
+            .setContentIntent(tap)
+            .setCategory(NotificationCompat.CATEGORY_TRANSPORT)
+            .setPriority(NotificationCompat.PRIORITY_LOW)
+        OngoingActivity.Builder(applicationContext, ONGOING_ID, notif)
+            .setStaticIcon(R.drawable.ic_music_note)
+            .setTouchIntent(tap)
+            .setStatus(
+                Status.forPart(
+                    Status.TextPart("${media.title} · ${media.artist ?: ""}")
+                )
+            )
+            .build()
+            .apply(applicationContext)
+        nm.notify(ONGOING_ID, notif.build())
     }
 
     private fun createChannels() {

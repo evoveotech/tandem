@@ -75,6 +75,7 @@ dependencies {
 
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.kotlinx.coroutines.guava)
+    implementation(libs.wear.ongoing)
     implementation(libs.health.services)
 
     testImplementation(libs.junit)
