@@ -20,6 +20,7 @@ targets:
         NSBluetoothAlwaysUsageDescription: Tandem uses Bluetooth to connect with your Galaxy Watch for notifications, media control, and health sync.
         NSCameraUsageDescription: Tandem lets your watch trigger the camera shutter remotely.
         NSContactsUsageDescription: Tandem looks up contact names to deliver message replies initiated from your watch.
+        NSFocusStatusUsageDescription: Tandem mirrors your iPhone's Focus status to your watch so alerts stay quiet while a Focus is on.
         NSHealthShareUsageDescription: Tandem writes activity and health metrics received from your watch — steps, heart rate, distance, floors, calories, sleep, and blood oxygen — into Apple Health.
         NSHealthUpdateUsageDescription: Tandem writes activity and health metrics received from your watch — steps, heart rate, distance, floors, calories, sleep, and blood oxygen — into Apple Health.
         NSPhotoLibraryAddUsageDescription: Tandem saves photos captured with your watch's remote shutter to your photo library.

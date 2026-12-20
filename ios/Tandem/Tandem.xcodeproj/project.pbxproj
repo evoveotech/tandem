@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0726D347324224C63C553F6D /* FocusStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 668E4A07ACD96F8989E2C30F /* FocusStatus.swift */; };
 		12EB17EEAF9694B1895AB4AE /* TandemUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 107934CB558EA64720394F76 /* TandemUITests.swift */; };
 		29C3D9CDE7264D42AC79CDC9 /* Replier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F8DA24AC8EFB0880229CBAF /* Replier.swift */; };
 		3216D4712B7BD132744EED9B /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 42C16C60D04FAA8C5F9AE0B9 /* PrivacyInfo.xcprivacy */; };
@@ -39,6 +40,7 @@
 		42C16C60D04FAA8C5F9AE0B9 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		55A643A6AEAB57161082A30C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		5F53D395A66ABC2A47446876 /* Tandem.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Tandem.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		668E4A07ACD96F8989E2C30F /* FocusStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusStatus.swift; sourceTree = "<group>"; };
 		88511D5F9465A2B473EADC10 /* RingAndCamera.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RingAndCamera.swift; sourceTree = "<group>"; };
 		A7A35D7A4531CBA54475291D /* HealthStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthStore.swift; sourceTree = "<group>"; };
 		BD5AE163236CDC87FC6710FD /* ArtworkFetcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtworkFetcher.swift; sourceTree = "<group>"; };
@@ -54,6 +56,7 @@
 				0ADA80FFA2E1E44D0F51ED20 /* Assets.xcassets */,
 				C306C53E35D6FEF764E199FE /* BleServer.swift */,
 				F733EAA64AA778277DB05FCA /* ContentView.swift */,
+				668E4A07ACD96F8989E2C30F /* FocusStatus.swift */,
 				A7A35D7A4531CBA54475291D /* HealthStore.swift */,
 				55A643A6AEAB57161082A30C /* Info.plist */,
 				42C16C60D04FAA8C5F9AE0B9 /* PrivacyInfo.xcprivacy */,
@@ -197,6 +200,7 @@
 				E057BB227AF5B6CE7B4D5FB2 /* ArtworkFetcher.swift in Sources */,
 				C493F5C34EB25C85271436E4 /* BleServer.swift in Sources */,
 				FA0F94FEBD621D4FDAAB02D4 /* ContentView.swift in Sources */,
+				0726D347324224C63C553F6D /* FocusStatus.swift in Sources */,
 				A98633CBE99F203A9E59C026 /* HealthStore.swift in Sources */,
 				29C3D9CDE7264D42AC79CDC9 /* Replier.swift in Sources */,
 				6CA47335067798212C1D1725 /* RingAndCamera.swift in Sources */,

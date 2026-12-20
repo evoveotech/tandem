@@ -93,6 +93,7 @@ fun TandemRoot(navTarget: androidx.compose.runtime.MutableState<String?>) {
                     onPair = { nav.navigate("pair") },
                     onMedia = { nav.navigate("media") },
                     onTools = { nav.navigate("tools") },
+                    onSettings = { nav.navigate("notifSettings") },
                 )
             }
             composable("reply/{service}/{recipient}") { entry ->
@@ -104,6 +105,11 @@ fun TandemRoot(navTarget: androidx.compose.runtime.MutableState<String?>) {
             }
             composable("media") { MediaScreen() }
             composable("tools") { ToolsScreen() }
+            composable("notifSettings") {
+                com.evoveo.tandem.ui.screens.NotifySettingsScreen(
+                    onBack = { nav.popBackStack() }
+                )
+            }
         }
 
         // Deep link from the watch-face ongoing-activity icon.

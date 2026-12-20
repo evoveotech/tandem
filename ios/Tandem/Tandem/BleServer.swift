@@ -14,6 +14,9 @@ final class BleServer: NSObject, ObservableObject {
     var onCommand: ((TandemCommand) -> Void)?
     /// (service, recipient, text) — watch asked us to send a reply.
     var onReply: ((String, String, String) -> Void)?
+    /// Fired when the watch subscribes to the status channel — lets
+    /// producers (Focus, battery) push their current state immediately.
+    var onStatusSubscribed: (() -> Void)?
 
     private var peripheral: CBPeripheralManager!
     private var statusChar: CBMutableCharacteristic?
@@ -173,6 +176,7 @@ extension BleServer: CBPeripheralManagerDelegate {
                            didSubscribeTo characteristic: CBCharacteristic) {
         if characteristic.uuid == TandemGatt.status {
             subscribedCentrals.append(central)
+            onStatusSubscribed?()
         }
         if characteristic.uuid == TandemGatt.artwork {
             artworkCentrals.append(central)

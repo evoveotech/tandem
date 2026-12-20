@@ -16,6 +16,7 @@ import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.Link
 import androidx.compose.material.icons.rounded.NotificationsOff
 import androidx.compose.material.icons.rounded.Reply
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -45,6 +46,7 @@ fun AlertsScreen(
     onPair: () -> Unit,
     onMedia: () -> Unit,
     onTools: () -> Unit,
+    onSettings: () -> Unit,
 ) {
     val notifications by TandemRuntime.ancs.notifications.collectAsState()
     val link by TandemRuntime.manager.state.collectAsState()
@@ -98,6 +100,8 @@ fun AlertsScreen(
                 )
             }
         }
+        // Respect the user's hide-content policy: suppressed apps still show
+        // their card (so they can be opened/managed) but not the body text.
         items(notifications, key = { it.uid }) { n ->
             val app = n.appName ?: n.appId ?: "iPhone"
             val appIcon = remember(n.appId, n.appName) {
@@ -128,32 +132,33 @@ fun AlertsScreen(
                         maxLines = 1, overflow = TextOverflow.Ellipsis
                     )
                     Text(
-                        n.message ?: n.subtitle ?: "",
+                        if (TandemRuntime.policyStore.current.showContent(n))
+                            n.message ?: n.subtitle ?: ""
+                        else "New notification",
                         style = MaterialTheme.typography.caption2,
                         color = TandemColors.Muted,
                         maxLines = 2, overflow = TextOverflow.Ellipsis
                     )
-                    QuickReply.channelFor(n.appId)?.let { service ->
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier
-                                .padding(top = 4.dp)
-                                .clip(RoundedCornerShape(10.dp))
-                                .clickable {
-                                    onReply(service, n.title ?: n.appName ?: app)
-                                }
-                                .padding(horizontal = 8.dp, vertical = 3.dp)
-                        ) {
-                            Icon(
-                                Icons.Rounded.Reply, null,
-                                tint = TandemColors.Accent,
-                                modifier = Modifier.size(12.dp)
-                            )
-                            Text(
-                                " Reply",
-                                style = MaterialTheme.typography.caption2,
-                                color = TandemColors.Accent
-                            )
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        modifier = Modifier.padding(top = 4.dp)
+                    ) {
+                        QuickReply.channelFor(n.appId)?.let { service ->
+                            ActionChip("Reply") {
+                                onReply(service, n.title ?: n.appName ?: app)
+                            }
+                        }
+                        // ANCS action labels ("Accept", "Dismiss", "Like", …)
+                        // trigger the app's real remote action on the iPhone.
+                        if (n.hasPositiveAction) {
+                            ActionChip(n.positiveLabel ?: "OK") {
+                                TandemRuntime.ancs.performAction(n.uid, positive = true)
+                            }
+                        }
+                        if (n.hasNegativeAction) {
+                            ActionChip(n.negativeLabel ?: "Dismiss") {
+                                TandemRuntime.ancs.performAction(n.uid, positive = false)
+                            }
                         }
                     }
                 }
@@ -167,8 +172,32 @@ fun AlertsScreen(
             ) {
                 NavDot(Icons.Rounded.GraphicEq, "Media", onMedia)
                 NavDot(Icons.Rounded.Tune, "Tools", onTools)
+                NavDot(Icons.Rounded.Settings, "Alerts", onSettings)
             }
         }
+    }
+}
+
+@Composable
+private fun ActionChip(label: String, onClick: () -> Unit) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .clip(RoundedCornerShape(10.dp))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 8.dp, vertical = 3.dp)
+    ) {
+        Icon(
+            Icons.Rounded.Reply, null,
+            tint = TandemColors.Accent,
+            modifier = Modifier.size(12.dp)
+        )
+        Text(
+            " $label",
+            style = MaterialTheme.typography.caption2,
+            color = TandemColors.Accent,
+            maxLines = 1, overflow = TextOverflow.Ellipsis
+        )
     }
 }
 

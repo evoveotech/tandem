@@ -44,6 +44,7 @@ class TandemService : Service() {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val alertedUids = mutableSetOf<Long>()
+    private val historySigs = mutableMapOf<Long, Int>()
     private var reconnectJob: kotlinx.coroutines.Job? = null
     private var reconnectWait = RECONNECT_MIN_MS
 
@@ -97,6 +98,16 @@ class TandemService : Service() {
                     alertedUids.add(n.uid)
                     postAlert(n)
                 }
+                // History records every notification (even policy-suppressed
+                // ones), but only when uid is new or its content changed —
+                // attribute backfill re-emits the same models.
+                list.forEach { n ->
+                    val sig = listOf(n.appId, n.appName, n.title, n.message).hashCode()
+                    if (historySigs[n.uid] != sig) {
+                        historySigs[n.uid] = sig
+                        TandemRuntime.history.record(n)
+                    }
+                }
             }
             .launchIn(scope)
 
@@ -107,6 +118,7 @@ class TandemService : Service() {
         TandemRuntime.ancs.removed
             .onEach { uid ->
                 alertedUids.remove(uid)
+                historySigs.remove(uid)
                 getSystemService(NotificationManager::class.java)
                     ?.cancel(uid.toInt() and 0x7FFFFFFF)
             }
@@ -223,6 +235,14 @@ class TandemService : Service() {
 
     private fun postAlert(n: PhoneNotification) {
         if (n.categoryId == Ancs.CAT_INCOMING_CALL) return // handled by showIncomingCall
+        val policy = TandemRuntime.policyStore.current
+        val minuteOfDay = java.util.Calendar.getInstance()
+            .let { it.get(java.util.Calendar.HOUR_OF_DAY) * 60 +
+                it.get(java.util.Calendar.MINUTE) }
+        if (policy.decide(n, minuteOfDay) ==
+            com.evoveo.tandem.ancs.AlertDecision.SUPPRESS
+        ) return
+        val showContent = policy.showContent(n)
         val nm = getSystemService(NotificationManager::class.java) ?: return
         val open = PendingIntent.getActivity(
             this, 0, Intent(this, MainActivity::class.java),
@@ -231,8 +251,11 @@ class TandemService : Service() {
         val notif: Notification = NotificationCompat.Builder(this, CHANNEL_ALERTS)
             .setSmallIcon(R.drawable.ic_launcher)
             .setLargeIcon(AppIcons.bitmap(n.appId, n.appName))
-            .setContentTitle(n.title ?: n.appName ?: n.appId ?: "iPhone")
-            .setContentText(n.message ?: n.subtitle ?: "")
+            .setContentTitle(
+                if (showContent) n.title ?: n.appName ?: n.appId ?: "iPhone"
+                else n.appName ?: n.appId ?: "iPhone"
+            )
+            .setContentText(if (showContent) n.message ?: n.subtitle ?: "" else "New notification")
             .setContentIntent(open)
             .setAutoCancel(false)
             .setCategory(NotificationCompat.CATEGORY_MESSAGE)

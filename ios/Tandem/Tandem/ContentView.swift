@@ -6,6 +6,7 @@ struct TandemApp: App {
     @StateObject private var ring: RingController
     @StateObject private var camera: CameraController
     private let health: HealthStore
+    private let focus = FocusMonitor()
 
     init() {
         // Eager so the peripheral manager exists before CoreBluetooth hands
@@ -37,6 +38,15 @@ struct TandemApp: App {
         server.onReply = { service, recipient, text in
             Replier.send(service: service, recipient: recipient, text: text)
         }
+        // Focus sync: [0x02, 0/1] on the status channel — pushed on change
+        // and immediately whenever the watch (re)subscribes.
+        focus.onState = { focused in
+            server.sendStatus(Data([0x02, focused ? 1 : 0]))
+        }
+        server.onStatusSubscribed = { [focus] in
+            focus.pushNow()
+        }
+        focus.start()
     }
 
     var body: some Scene {

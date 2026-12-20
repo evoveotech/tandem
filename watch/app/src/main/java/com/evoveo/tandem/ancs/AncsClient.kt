@@ -17,6 +17,8 @@ data class PhoneNotification(
     val categoryId: Int,
     val hasPositiveAction: Boolean,
     val hasNegativeAction: Boolean,
+    val positiveLabel: String? = null,
+    val negativeLabel: String? = null,
     val receivedAt: Long = System.currentTimeMillis()
 )
 
@@ -102,7 +104,9 @@ class AncsClient(private val controlPoint: (ByteArray) -> Unit) {
             message = a.message,
             categoryId = ev?.categoryId ?: Ancs.CAT_OTHER,
             hasPositiveAction = ev?.hasPositiveAction ?: false,
-            hasNegativeAction = ev?.hasNegativeAction ?: false
+            hasNegativeAction = ev?.hasNegativeAction ?: false,
+            positiveLabel = a.positiveLabel,
+            negativeLabel = a.negativeLabel
         )
         _notifications.value = listOf(n) + _notifications.value.filterNot { it.uid == uid }
         _notifications.value = _notifications.value.take(50)

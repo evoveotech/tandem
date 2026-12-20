@@ -32,6 +32,8 @@
 	<string>Tandem lets your watch trigger the camera shutter remotely.</string>
 	<key>NSContactsUsageDescription</key>
 	<string>Tandem looks up contact names to deliver message replies initiated from your watch.</string>
+	<key>NSFocusStatusUsageDescription</key>
+	<string>Tandem mirrors your iPhone's Focus status to your watch so alerts stay quiet while a Focus is on.</string>
 	<key>NSHealthShareUsageDescription</key>
 	<string>Tandem writes activity and health metrics received from your watch — steps, heart rate, distance, floors, calories, sleep, and blood oxygen — into Apple Health.</string>
 	<key>NSHealthUpdateUsageDescription</key>

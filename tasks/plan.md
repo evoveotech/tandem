@@ -27,9 +27,29 @@ Reverted: watchface module + all complication providers deleted due to battery
 drain from sensor listeners / periodic refreshes. History in git if revisited —
 any future face must avoid held sensor listeners and frequent `requestUpdate()`.
 
+## Phase 2: Lynio/Bridge parity gap fill (autoresearch/improve-261220-2108)
+
+Dependency order for this session — pure-logic cores first (TDD), wiring after:
+
+```
+N1 NotificationPolicy ──┬─→ N3 wire into TandemService ──→ N6 settings UI
+N2 NotificationHistory ─┘         │
+N4 ANCS action labels ────────────┘ (same files)
+N5 Focus sync (iOS→watch) ─→ feeds N1's focusActive
+N7 Wear OS Tile (independent — androidx.wear.tiles)
+```
+
+Deferred to later phases (big lifts, own sessions): #16 MAP/PBAP, #20 Siri,
+#21 dialer (all HFP/BT-classic), #32 internet sharing, #33 multi-watch,
+#35 iPhone-side settings channel, #36 reminders push.
+
+Already done and claimed by issues: reconnect backoff (#17 partial),
+CBPeripheralManager willRestoreState (#17 partial).
+
 ## Risks
 
 - iOS ANCS only works after system-level pairing (bond via Settings or in-app createBond)
 - iOS kills background peripherals → health sync may need app foregrounded
 - Agent can't test BLE — every slice needs user on-device verification
 - Wear OS runtime BT permissions (API 31+) need careful UX
+- INFocusStatusCenter requires NSFocusStatusUsageDescription + Intents framework
