@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		29C3D9CDE7264D42AC79CDC9 /* Replier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F8DA24AC8EFB0880229CBAF /* Replier.swift */; };
+		3216D4712B7BD132744EED9B /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 42C16C60D04FAA8C5F9AE0B9 /* PrivacyInfo.xcprivacy */; };
 		488FBEAF0BF7DD672EA1AB62 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0ADA80FFA2E1E44D0F51ED20 /* Assets.xcassets */; };
 		6CA47335067798212C1D1725 /* RingAndCamera.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88511D5F9465A2B473EADC10 /* RingAndCamera.swift */; };
 		A78FBC3ECE7F631EDDF49BA3 /* TandemProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AFEADD09039AC5245730C15 /* TandemProtocol.swift */; };
@@ -22,6 +23,7 @@
 		209854DCB6C4CA9EF86AEDDB /* Tandem.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Tandem.entitlements; sourceTree = "<group>"; };
 		2AFEADD09039AC5245730C15 /* TandemProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TandemProtocol.swift; sourceTree = "<group>"; };
 		3F8DA24AC8EFB0880229CBAF /* Replier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Replier.swift; sourceTree = "<group>"; };
+		42C16C60D04FAA8C5F9AE0B9 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		55A643A6AEAB57161082A30C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		5F53D395A66ABC2A47446876 /* Tandem.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Tandem.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		88511D5F9465A2B473EADC10 /* RingAndCamera.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RingAndCamera.swift; sourceTree = "<group>"; };
@@ -41,6 +43,7 @@
 				F733EAA64AA778277DB05FCA /* ContentView.swift */,
 				A7A35D7A4531CBA54475291D /* HealthStore.swift */,
 				55A643A6AEAB57161082A30C /* Info.plist */,
+				42C16C60D04FAA8C5F9AE0B9 /* PrivacyInfo.xcprivacy */,
 				3F8DA24AC8EFB0880229CBAF /* Replier.swift */,
 				88511D5F9465A2B473EADC10 /* RingAndCamera.swift */,
 				209854DCB6C4CA9EF86AEDDB /* Tandem.entitlements */,
@@ -126,6 +129,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				488FBEAF0BF7DD672EA1AB62 /* Assets.xcassets in Resources */,
+				3216D4712B7BD132744EED9B /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -281,7 +285,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.evoveo.tandem;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -303,7 +307,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.evoveo.tandem;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = 1;
