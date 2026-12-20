@@ -23,7 +23,6 @@ import com.evoveo.bridge.service.BridgeService
 import com.evoveo.bridge.ui.MiniPlayer
 import com.evoveo.bridge.ui.MiniPlayerBar
 import com.evoveo.bridge.ui.screens.AlertsScreen
-import com.evoveo.bridge.ui.screens.HomeScreen
 import com.evoveo.bridge.ui.screens.MediaScreen
 import com.evoveo.bridge.ui.screens.PairScreen
 import com.evoveo.bridge.ui.screens.ToolsScreen
@@ -84,20 +83,17 @@ fun BridgeRoot(navTarget: androidx.compose.runtime.MutableState<String?>) {
 
     val nav = rememberSwipeDismissableNavController()
     androidx.compose.foundation.layout.Box {
-        SwipeDismissableNavHost(navController = nav, startDestination = "home") {
-            composable("home") {
-                HomeScreen(
-                    onPair = { nav.navigate("pair") },
-                    onAlerts = { nav.navigate("alerts") },
-                    onMedia = { nav.navigate("media") },
-                    onTools = { nav.navigate("tools") }
-                )
-            }
+        SwipeDismissableNavHost(navController = nav, startDestination = "alerts") {
             composable("pair") { PairScreen(onBack = { nav.popBackStack() }) }
             composable("alerts") {
-                AlertsScreen { service, recipient ->
-                    nav.navigate("reply/$service/${android.net.Uri.encode(recipient)}")
-                }
+                AlertsScreen(
+                    onReply = { service, recipient ->
+                        nav.navigate("reply/$service/${android.net.Uri.encode(recipient)}")
+                    },
+                    onPair = { nav.navigate("pair") },
+                    onMedia = { nav.navigate("media") },
+                    onTools = { nav.navigate("tools") },
+                )
             }
             composable("reply/{service}/{recipient}") { entry ->
                 com.evoveo.bridge.ui.screens.ReplyScreen(

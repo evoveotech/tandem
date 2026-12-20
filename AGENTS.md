@@ -8,7 +8,7 @@ Galaxy Watch ↔ iPhone bridge. Structure: `watch/` (Kotlin/Wear OS app),
 
 ```bash
 cd watch && JAVA_HOME=/opt/homebrew/opt/openjdk@17 \
-  ANDROID_HOME=$HOME/Library/Android/sdk ./gradlew assembleDebug test
+  ANDROID_HOME=$HOME/Library/Android/sdk ./gradlew assembleRelease test
 cd ios/Bridge && xcodegen && xcodebuild -project Bridge.xcodeproj \
   -scheme Bridge -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max' build
 ```

@@ -12,7 +12,7 @@ On the **watch**: Settings → Developer options → enable **ADB debugging** an
 export ANDROID_HOME=$HOME/Library/Android/sdk
 $ANDROID_HOME/platform-tools/adb connect <watch-ip>:5555
 $ANDROID_HOME/platform-tools/adb -s <watch-ip>:5555 install -r \
-  watch/app/build/outputs/apk/debug/app-debug.apk
+  watch/app/build/outputs/apk/release/app-release.apk
 ```
 
 ## 2. Pair to the iPhone
@@ -74,14 +74,14 @@ battery. To clear it off the watch:
 # switch to a Samsung face first: long-press current face → pick a stock face
 $ANDROID_HOME/platform-tools/adb -s <watch-ip>:5555 uninstall com.evoveo.bridge.watchface
 $ANDROID_HOME/platform-tools/adb -s <watch-ip>:5555 install -r \
-  watch/app/build/outputs/apk/debug/app-debug.apk   # providers removed from the app too
+  watch/app/build/outputs/apk/release/app-release.apk   # providers removed from the app too
 ```
 
 ## Rebuild
 
 ```bash
 cd watch && JAVA_HOME=/opt/homebrew/opt/openjdk@17 \
-  ANDROID_HOME=$HOME/Library/Android/sdk ./gradlew assembleDebug
+  ANDROID_HOME=$HOME/Library/Android/sdk ./gradlew assembleRelease
 cd ios/Bridge && xcodegen && xcodebuild -project Bridge.xcodeproj \
   -scheme Bridge -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max' build
 ```

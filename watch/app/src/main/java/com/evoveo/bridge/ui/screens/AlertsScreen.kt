@@ -12,8 +12,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.GraphicEq
+import androidx.compose.material.icons.rounded.Link
 import androidx.compose.material.icons.rounded.NotificationsOff
 import androidx.compose.material.icons.rounded.Reply
+import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -37,8 +40,15 @@ import com.evoveo.bridge.ui.Glass
 import com.evoveo.bridge.ui.QuickReply
 
 @Composable
-fun AlertsScreen(onReply: (service: String, recipient: String) -> Unit) {
+fun AlertsScreen(
+    onReply: (service: String, recipient: String) -> Unit,
+    onPair: () -> Unit,
+    onMedia: () -> Unit,
+    onTools: () -> Unit,
+) {
     val notifications by BridgeRuntime.ancs.notifications.collectAsState()
+    val link by BridgeRuntime.manager.state.collectAsState()
+    val linked = link == com.evoveo.bridge.ble.IphoneBleManager.LinkState.READY
 
     ScalingLazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -46,6 +56,28 @@ fun AlertsScreen(onReply: (service: String, recipient: String) -> Unit) {
         verticalArrangement = Arrangement.spacedBy(6.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        if (!linked) {
+            item {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .then(with(Glass) { Modifier.accent() })
+                        .clickable(onClick = onPair)
+                        .padding(horizontal = 14.dp, vertical = 12.dp)
+                ) {
+                    Icon(
+                        Icons.Rounded.Link, null,
+                        tint = BridgeColors.Accent,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Text(
+                        "  Pair iPhone",
+                        style = MaterialTheme.typography.title3
+                    )
+                }
+            }
+        }
         item {
             Text("Notifications", style = MaterialTheme.typography.title3)
         }
@@ -127,5 +159,29 @@ fun AlertsScreen(onReply: (service: String, recipient: String) -> Unit) {
                 }
             }
         }
+
+        item {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                modifier = Modifier.padding(top = 10.dp)
+            ) {
+                NavDot(Icons.Rounded.GraphicEq, "Media", onMedia)
+                NavDot(Icons.Rounded.Tune, "Tools", onTools)
+            }
+        }
+    }
+}
+
+@Composable
+private fun NavDot(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, onClick: () -> Unit) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier
+            .clip(RoundedCornerShape(14.dp))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 6.dp)
+    ) {
+        Icon(icon, null, tint = BridgeColors.Muted, modifier = Modifier.size(20.dp))
+        Text(label, style = MaterialTheme.typography.caption2, color = BridgeColors.Muted)
     }
 }
