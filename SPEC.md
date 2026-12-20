@@ -1,9 +1,9 @@
-# Spec: Bridge — Galaxy Watch ↔ iPhone companion
+# Spec: Tandem — Galaxy Watch ↔ iPhone companion
 
 ## Objective
 
 Make a Samsung Galaxy Watch 5 Pro work with an iPhone 16 Pro Max like an Apple Watch, without any
-Android phone in the loop day-to-day. Same approach as Orienlabs Bridge / Galaxios: the watch talks
+Android phone in the loop day-to-day. Same approach as Orienlabs Tandem / Galaxios: the watch talks
 to iOS's built-in Bluetooth services (ANCS, AMS, HFP) plus a custom BLE channel to a companion iOS
 app for health sync and extras.
 
@@ -17,9 +17,9 @@ Target user: the owner. Verification loop: agent compiles → user sideloads →
 ## Tech Stack
 
 - **Watch app:** Kotlin, Jetpack Compose for Wear OS (`androidx.wear.compose`), coroutines/StateFlow.
-  minSdk 30 (Wear OS 3.5) · targetSdk 35. Package `com.evoveo.bridge`.
+  minSdk 30 (Wear OS 3.5) · targetSdk 35. Package `com.evoveo.tandem`.
 - **iOS app:** SwiftUI + CoreBluetooth (peripheral role) + HealthKit. Min iOS 15.0.
-- **References:** MIT-licensed `reference/watchbridge` and `reference/galaxios` — read-only,
+- **References:** MIT-licensed `reference/watchtandem` and `reference/galaxios` — read-only,
   rewrite core, keep attribution.
 
 ## Commands
@@ -34,7 +34,7 @@ adb connect <watch-ip>:5555
 adb -s <watch-ip>:5555 install -r app/build/outputs/apk/debug/app-debug.apk
 
 # iOS app
-xcodebuild -project ios/Bridge.xcodeproj -scheme Bridge \
+xcodebuild -project ios/Tandem.xcodeproj -scheme Tandem \
   -destination 'platform=iOS Simulator' build
 ```
 
@@ -42,7 +42,7 @@ xcodebuild -project ios/Bridge.xcodeproj -scheme Bridge \
 
 ```
 watch/                    → Wear OS app (Kotlin + Compose for Wear OS)
-  app/src/main/java/com/evoveo/bridge/
+  app/src/main/java/com/evoveo/tandem/
     ble/                  → scan, bond, GATT connection, state machine
     ancs/                 → ANCS protocol client + attribute parser
     ams/                  → AMS media client
@@ -75,7 +75,7 @@ managers as thin wrappers.
 
 ## Watch Face: REMOVED
 
-The "Bridge Ultra" WFF face + `complication/*` providers were removed (see commit history).
+The "Tandem Ultra" WFF face + `complication/*` providers were removed (see commit history).
 Reason: sensor listeners + periodic complication refreshes caused unacceptable battery drain.
 If a face is revisited, providers must not hold sensor listeners and must rely on
 `UPDATE_PERIOD_SECONDS`-driven pulls only.

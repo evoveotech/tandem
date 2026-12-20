@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "bridge"
+rootProject.name = "tandem"
 include(":app")

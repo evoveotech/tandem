@@ -1,4 +1,4 @@
-# Plan: Bridge app
+# Plan: Tandem app
 
 ## Dependency order
 
@@ -21,7 +21,7 @@ SDK setup ──→ scaffold watch app ──→ Slice 1: BLE pair/bond ──�
 - [ ] S6: Extras: camera shutter, contact sync, watch battery, file browse
 - [ ] S7: Package + sideload guide for user verification
 
-## Watch face (Bridge Ultra) — REMOVED
+## Watch face (Tandem Ultra) — REMOVED
 
 Reverted: watchface module + all complication providers deleted due to battery
 drain from sensor listeners / periodic refreshes. History in git if revisited —

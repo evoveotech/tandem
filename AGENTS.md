@@ -1,7 +1,7 @@
-# Bridge project
+# Tandem project
 
-Galaxy Watch ↔ iPhone bridge. Structure: `watch/` (Kotlin/Wear OS app),
-`ios/Bridge/` (SwiftUI companion), `reference/` (MIT open-source refs, read-only),
+Galaxy Watch ↔ iPhone tandem. Structure: `watch/` (Kotlin/Wear OS app),
+`ios/Tandem/` (SwiftUI companion), `reference/` (MIT open-source refs, read-only),
 `SPEC.md`, `tasks/plan.md`.
 
 ## Build
@@ -9,8 +9,8 @@ Galaxy Watch ↔ iPhone bridge. Structure: `watch/` (Kotlin/Wear OS app),
 ```bash
 cd watch && JAVA_HOME=/opt/homebrew/opt/openjdk@17 \
   ANDROID_HOME=$HOME/Library/Android/sdk ./gradlew assembleRelease test
-cd ios/Bridge && xcodegen && xcodebuild -project Bridge.xcodeproj \
-  -scheme Bridge -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max' build
+cd ios/Tandem && xcodegen && xcodebuild -project Tandem.xcodeproj \
+  -scheme Tandem -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max' build
 ```
 
 SDK lives at `~/Library/Android/sdk` (platform-tools/adb, android-35, build-tools

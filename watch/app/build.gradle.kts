@@ -7,11 +7,11 @@ plugins {
 }
 
 android {
-    namespace = "com.evoveo.bridge"
+    namespace = "com.evoveo.tandem"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.evoveo.bridge"
+        applicationId = "com.evoveo.tandem"
         minSdk = 30
         targetSdk = 34
         versionCode = 1

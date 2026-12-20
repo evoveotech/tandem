@@ -1,6 +1,6 @@
-# Bridge — Setup Guide
+# Tandem — Setup Guide
 
-Galaxy Watch ↔ iPhone bridge: ANCS notifications + calls, AMS media control,
+Galaxy Watch ↔ iPhone tandem: ANCS notifications + calls, AMS media control,
 custom BLE channel for health/commands. Wear OS 4+ watch, iOS 16+ phone.
 
 ## 1. Install the watch app (one-time)
@@ -17,7 +17,7 @@ $ANDROID_HOME/platform-tools/adb -s <watch-ip>:5555 install -r \
 
 ## 2. Pair to the iPhone
 
-1. Open **Bridge** on the watch, grant Bluetooth + notification permissions.
+1. Open **Tandem** on the watch, grant Bluetooth + notification permissions.
 2. Tap **Pair iPhone**, select your phone in the list (Apple devices sort first).
 3. The iPhone shows a Bluetooth pairing dialog → tap **Pair**.
 4. Watch shows **Connected**. From now on iOS notifications, calls, and media
@@ -25,7 +25,7 @@ $ANDROID_HOME/platform-tools/adb -s <watch-ip>:5555 install -r \
 
 ## 3. Install the iOS companion app (health, ring, camera)
 
-Open `ios/Bridge/Bridge.xcodeproj` in Xcode → Signing → pick your Apple ID team →
+Open `ios/Tandem/Tandem.xcodeproj` in Xcode → Signing → pick your Apple ID team →
 run on your iPhone. Free Apple ID works (re-sign every 7 days, or use SideStore);
 a $99/yr developer account signs for a year.
 
@@ -48,31 +48,31 @@ iOS has no silent send-message API, so replies go through two Shortcuts you
 install once. The Shortcuts app flashes briefly on the iPhone when a reply
 sends.
 
-**"BridgeSMS" shortcut** (iMessage/SMS):
-1. Shortcuts app → **+** → name it **BridgeSMS**.
+**"TandemSMS" shortcut** (iMessage/SMS):
+1. Shortcuts app → **+** → name it **TandemSMS**.
 2. Add action **Split Text** — input: *Shortcut Input*, separator: `|` (custom).
 3. Add action **Send Message** — message: *item 2* of Split result,
    recipients: *item 1*.
 
-**"BridgeWhatsApp" shortcut** (WhatsApp):
-1. Same as above, named **BridgeWhatsApp**.
+**"TandemWhatsApp" shortcut** (WhatsApp):
+1. Same as above, named **TandemWhatsApp**.
 2. Instead of Send Message, use **Send Message via WhatsApp** — message:
    *item 2*, recipient: *item 1* (WhatsApp resolves the contact name).
 
-Then on the watch: open a notification in Bridge → tap **Reply** → pick a
+Then on the watch: open a notification in Tandem → tap **Reply** → pick a
 canned reply. The iOS app resolves the sender's name to a number via Contacts
 (grant Contacts permission on first launch) and fires the matching shortcut.
 Works best when the iPhone is unlocked; a locked phone may delay the send
 until next unlock.
 
-## 6. Remove the Bridge Ultra watch face (battery drain)
+## 6. Remove the Tandem Ultra watch face (battery drain)
 
 The face and its complication providers were removed because they drained the
 battery. To clear it off the watch:
 
 ```bash
 # switch to a Samsung face first: long-press current face → pick a stock face
-$ANDROID_HOME/platform-tools/adb -s <watch-ip>:5555 uninstall com.evoveo.bridge.watchface
+$ANDROID_HOME/platform-tools/adb -s <watch-ip>:5555 uninstall com.evoveo.tandem.watchface
 $ANDROID_HOME/platform-tools/adb -s <watch-ip>:5555 install -r \
   watch/app/build/outputs/apk/release/app-release.apk   # providers removed from the app too
 ```
@@ -82,6 +82,6 @@ $ANDROID_HOME/platform-tools/adb -s <watch-ip>:5555 install -r \
 ```bash
 cd watch && JAVA_HOME=/opt/homebrew/opt/openjdk@17 \
   ANDROID_HOME=$HOME/Library/Android/sdk ./gradlew assembleRelease
-cd ios/Bridge && xcodegen && xcodebuild -project Bridge.xcodeproj \
-  -scheme Bridge -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max' build
+cd ios/Tandem && xcodegen && xcodebuild -project Tandem.xcodeproj \
+  -scheme Tandem -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max' build
 ```

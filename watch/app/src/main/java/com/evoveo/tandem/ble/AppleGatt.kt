@@ -1,0 +1,30 @@
+package com.evoveo.tandem.ble
+
+import java.util.UUID
+
+/** Apple Bluetooth service/characteristic UUIDs (ANCS + AMS + shared). */
+object AppleGatt {
+    // Apple Notification Center Service
+    val ANCS_SERVICE: UUID = UUID.fromString("7905F431-B5CE-4E99-A40F-4B1E122D00D0")
+    val ANCS_NOTIFICATION_SOURCE: UUID = UUID.fromString("9FBF120D-6301-42D9-8C58-25E699A21DBD")
+    val ANCS_CONTROL_POINT: UUID = UUID.fromString("69D1D8F3-45E1-49A8-9821-9BBDFDAAD9D9")
+    val ANCS_DATA_SOURCE: UUID = UUID.fromString("22EAC6E9-24D6-4BB5-BE44-B36ACE7C7BFB")
+
+    // Apple Media Service
+    val AMS_SERVICE: UUID = UUID.fromString("89D3502B-0F36-433A-8EF4-C502AD55F8DC")
+    val AMS_REMOTE_COMMAND: UUID = UUID.fromString("9B3C81D8-57B1-4A8A-B8DF-0E56F7CA51C2")
+    val AMS_ENTITY_UPDATE: UUID = UUID.fromString("2F7CABCE-808D-411F-9A0C-BB92BA96C102")
+    val AMS_ENTITY_ATTRIBUTE: UUID = UUID.fromString("C6B2F38C-23AB-46D8-A6AB-A3A870BBD5D7")
+
+    // Tandem custom channel (hosted by our iOS app)
+    val BRIDGE_SERVICE: UUID = UUID.fromString("E5B00001-3B1A-4C2E-9F5A-7D2C1A0B8E5F")
+    val BRIDGE_HEALTH: UUID = UUID.fromString("E5B00002-3B1A-4C2E-9F5A-7D2C1A0B8E5F")
+    val BRIDGE_COMMAND: UUID = UUID.fromString("E5B00003-3B1A-4C2E-9F5A-7D2C1A0B8E5F")
+    val BRIDGE_ARTWORK: UUID = UUID.fromString("E5B00005-3B1A-4C2E-9F5A-7D2C1A0B8E5F")
+    val BRIDGE_STATUS: UUID = UUID.fromString("E5B00004-3B1A-4C2E-9F5A-7D2C1A0B8E5F")
+
+    val CCCD: UUID = UUID.fromString("00002902-0000-1000-8000-00805F9B34FB")
+
+    /** Apple Inc. Bluetooth SIG company identifier. */
+    const val APPLE_COMPANY_ID = 0x004C
+}
