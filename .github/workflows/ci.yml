@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v3
+      - name: Build release APK + unit tests
+        working-directory: watch
+        run: ./gradlew assembleRelease testDebugUnitTest --no-daemon
+
+  ios:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install xcodegen
+        run: brew install xcodegen
+      - name: Build iOS companion (unsigned)
+        working-directory: ios/Tandem
+        run: |
+          xcodegen
+          xcodebuild -project Tandem.xcodeproj -scheme Tandem \
+            -destination 'platform=iOS Simulator,name=iPhone 17 Pro Max' \
+            build CODE_SIGNING_ALLOWED=NO
