@@ -1,6 +1,6 @@
 name: Tandem
 options:
-  bundleIdPrefix: com.evoveo
+  bundleIdPrefix: com.evoveotech
   createIntermediateGroups: true
 targets:
   Tandem:
@@ -32,11 +32,11 @@ targets:
         com.apple.developer.healthkit: true
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.evoveo.tandem
+        PRODUCT_BUNDLE_IDENTIFIER: com.evoveotech.tandem
         MARKETING_VERSION: "1.0.0"
         CURRENT_PROJECT_VERSION: "1"
         TARGETED_DEVICE_FAMILY: "1"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        DEVELOPMENT_TEAM: T859L4FY76
+        DEVELOPMENT_TEAM: V64Y34CXW2
 
         CODE_SIGN_STYLE: Automatic
