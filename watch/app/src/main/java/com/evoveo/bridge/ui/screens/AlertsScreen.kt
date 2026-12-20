@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.NotificationsOff
+import androidx.compose.material.icons.rounded.Reply
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -33,9 +34,10 @@ import com.evoveo.bridge.BridgeRuntime
 import com.evoveo.bridge.ui.AppIcons
 import com.evoveo.bridge.ui.BridgeColors
 import com.evoveo.bridge.ui.Glass
+import com.evoveo.bridge.ui.QuickReply
 
 @Composable
-fun AlertsScreen() {
+fun AlertsScreen(onReply: (service: String, recipient: String) -> Unit) {
     val notifications by BridgeRuntime.ancs.notifications.collectAsState()
 
     ScalingLazyColumn(
@@ -99,6 +101,29 @@ fun AlertsScreen() {
                         color = BridgeColors.Muted,
                         maxLines = 2, overflow = TextOverflow.Ellipsis
                     )
+                    QuickReply.channelFor(n.appId)?.let { service ->
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier
+                                .padding(top = 4.dp)
+                                .clip(RoundedCornerShape(10.dp))
+                                .clickable {
+                                    onReply(service, n.title ?: n.appName ?: app)
+                                }
+                                .padding(horizontal = 8.dp, vertical = 3.dp)
+                        ) {
+                            Icon(
+                                Icons.Rounded.Reply, null,
+                                tint = BridgeColors.Accent,
+                                modifier = Modifier.size(12.dp)
+                            )
+                            Text(
+                                " Reply",
+                                style = MaterialTheme.typography.caption2,
+                                color = BridgeColors.Accent
+                            )
+                        }
+                    }
                 }
             }
         }

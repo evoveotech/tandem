@@ -12,6 +12,8 @@ final class BleServer: NSObject, ObservableObject {
 
     var onHealthPacket: ((HealthPacketType, Date, Date, Double) -> Void)?
     var onCommand: ((BridgeCommand) -> Void)?
+    /// (service, recipient, text) — watch asked us to send a reply.
+    var onReply: ((String, String, String) -> Void)?
 
     private var peripheral: CBPeripheralManager!
     private var statusChar: CBMutableCharacteristic?
@@ -202,6 +204,14 @@ extension BleServer: CBPeripheralManagerDelegate {
                 if data.first == 0x05, let query = String(data: data.dropFirst(), encoding: .utf8) {
                     note("artwork: \(query)")
                     serveArtwork(query)
+                } else if data.first == 0x06, let payload = String(data: data.dropFirst(), encoding: .utf8) {
+                    // "service|recipient|text" — relay through a Shortcut.
+                    let parts = payload.split(separator: "|", maxSplits: 2,
+                                              omittingEmptySubsequences: false).map(String.init)
+                    if parts.count == 3 {
+                        note("reply \(parts[0]) -> \(parts[1])")
+                        onReply?(parts[0], parts[1], parts[2])
+                    }
                 } else if let first = data.first, let cmd = BridgeCommand(rawValue: first) {
                     note("command \(cmd)")
                     onCommand?(cmd)

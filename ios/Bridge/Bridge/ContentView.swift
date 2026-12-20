@@ -34,6 +34,9 @@ struct BridgeApp: App {
             case .requestBattery: server.sendStatus(StatusPayload.battery())
             }
         }
+        server.onReply = { service, recipient, text in
+            Replier.send(service: service, recipient: recipient, text: text)
+        }
     }
 
     var body: some Scene {
@@ -50,6 +53,7 @@ struct BridgeApp: App {
     /// Data wiring lives in init() so background relaunches keep working.
     private func wire() {
         camera.prepare()
+        Replier.requestAuthorization()
         Task { await ArtworkFetcher.requestAuthorization() }
         Task { try? await health.authorize() }
     }

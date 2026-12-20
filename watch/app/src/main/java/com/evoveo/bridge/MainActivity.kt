@@ -94,7 +94,18 @@ fun BridgeRoot(navTarget: androidx.compose.runtime.MutableState<String?>) {
                 )
             }
             composable("pair") { PairScreen(onBack = { nav.popBackStack() }) }
-            composable("alerts") { AlertsScreen() }
+            composable("alerts") {
+                AlertsScreen { service, recipient ->
+                    nav.navigate("reply/$service/${android.net.Uri.encode(recipient)}")
+                }
+            }
+            composable("reply/{service}/{recipient}") { entry ->
+                com.evoveo.bridge.ui.screens.ReplyScreen(
+                    service = entry.arguments?.getString("service") ?: "sms",
+                    recipient = entry.arguments?.getString("recipient") ?: "",
+                    onDone = { nav.popBackStack() }
+                )
+            }
             composable("media") { MediaScreen() }
             composable("tools") { ToolsScreen() }
         }

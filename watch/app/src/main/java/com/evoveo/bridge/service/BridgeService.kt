@@ -33,6 +33,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
 /**
@@ -43,9 +44,13 @@ class BridgeService : Service() {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val alertedUids = mutableSetOf<Long>()
+    private var reconnectJob: kotlinx.coroutines.Job? = null
+    private var reconnectWait = RECONNECT_MIN_MS
 
     companion object {
         private const val TAG = "BridgeService"
+        private const val RECONNECT_MIN_MS = 8_000L
+        private const val RECONNECT_MAX_MS = 5 * 60_000L
         private const val CHANNEL_LINK = "link_status"
         private const val CHANNEL_ALERTS = "iphone_alerts"
         private const val CHANNEL_CALLS = "iphone_calls"
@@ -129,19 +134,34 @@ class BridgeService : Service() {
             .launchIn(scope)
 
         // Reconnect on link drops — the iPhone terminates the connection when
-        // the Bridge app or the link owner goes away; keep retrying forever.
+        // the Bridge app or the link owner goes away; keep retrying, but back
+        // off exponentially so a dead iPhone app doesn't keep the BLE radio
+        // cycling a 30s connect attempt every 8 seconds.
         BridgeRuntime.manager.state
             .onEach { state ->
-                if (state == com.evoveo.bridge.ble.IphoneBleManager.LinkState.DISCONNECTED ||
-                    state == com.evoveo.bridge.ble.IphoneBleManager.LinkState.FAILED
-                ) {
-                    scope.launch {
-                        kotlinx.coroutines.delay(8_000)
-                        val s = BridgeRuntime.manager.state.value
-                        if (s == com.evoveo.bridge.ble.IphoneBleManager.LinkState.DISCONNECTED ||
-                            s == com.evoveo.bridge.ble.IphoneBleManager.LinkState.FAILED
-                        ) reconnectIfBonded()
+                when (state) {
+                    com.evoveo.bridge.ble.IphoneBleManager.LinkState.READY -> {
+                        reconnectJob?.cancel()
+                        reconnectWait = RECONNECT_MIN_MS
                     }
+                    com.evoveo.bridge.ble.IphoneBleManager.LinkState.DISCONNECTED,
+                    com.evoveo.bridge.ble.IphoneBleManager.LinkState.FAILED -> {
+                        if (reconnectJob?.isActive != true) {
+                            reconnectJob = scope.launch {
+                                while (isActive) {
+                                    kotlinx.coroutines.delay(reconnectWait)
+                                    val s = BridgeRuntime.manager.state.value
+                                    if (s != com.evoveo.bridge.ble.IphoneBleManager.LinkState.DISCONNECTED &&
+                                        s != com.evoveo.bridge.ble.IphoneBleManager.LinkState.FAILED
+                                    ) break
+                                    reconnectIfBonded()
+                                    reconnectWait = (reconnectWait * 2)
+                                        .coerceAtMost(RECONNECT_MAX_MS)
+                                }
+                            }
+                        }
+                    }
+                    else -> {}
                 }
             }
             .launchIn(scope)
@@ -160,7 +180,7 @@ class BridgeService : Service() {
         scope.launch {
             while (true) {
                 runCatching { com.evoveo.bridge.health.MovaServer.flush(this@BridgeService) }
-                kotlinx.coroutines.delay(3 * 60_000L)
+                kotlinx.coroutines.delay(30 * 60_000L)
             }
         }
 
@@ -195,7 +215,7 @@ class BridgeService : Service() {
                         it.name?.contains("apple", true) == true
                 }
                 ?: return // nothing sensible to reconnect to — user pairs manually
-            BridgeRuntime.manager.connectTo(target)
+            BridgeRuntime.manager.connectTo(target, background = true)
         } catch (e: SecurityException) {
             Log.w(TAG, "no BT permission at reconnect", e)
         }

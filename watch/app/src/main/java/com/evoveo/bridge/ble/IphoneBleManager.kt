@@ -333,6 +333,20 @@ class IphoneBleManager(context: Context) : BleManager(
             .enqueue()
     }
 
+    /**
+     * 0x06 + "service|recipient|text" asks the iOS app to relay a reply
+     * (service: "sms" or "whatsapp") through a Shortcuts automation.
+     */
+    fun sendReply(service: String, recipient: String, text: String) {
+        val c = bridgeCommand ?: return
+        val payload = byteArrayOf(0x06) +
+            "$service|$recipient|$text".toByteArray(Charsets.UTF_8)
+        writeCharacteristic(c, payload, BluetoothGattCharacteristic.WRITE_TYPE_NO_RESPONSE)
+            .done { Log.i(TAG, "reply sent: $service -> $recipient") }
+            .fail { _, st -> Log.e(TAG, "reply write failed: $st") }
+            .enqueue()
+    }
+
     /** 0x05 + "title|artist" asks the iOS app to fetch + stream back album art. */
     fun requestArtwork(title: String, artist: String) {
         val c = bridgeCommand ?: return
@@ -359,13 +373,18 @@ class IphoneBleManager(context: Context) : BleManager(
         context.getSharedPreferences("bridge", Context.MODE_PRIVATE)
             .getString("last_device", null)
 
-    fun connectTo(device: BluetoothDevice) {
+    /**
+     * [background] = parked, low-power connect: the BLE chip waits for the
+     * peer to advertise instead of running a 30s high-duty scan. Used by the
+     * service's reconnect loop; the pair screen uses foreground connects.
+     */
+    fun connectTo(device: BluetoothDevice, background: Boolean = false) {
         _state.value = LinkState.CONNECTING
-        connect(device)
+        val req = connect(device)
             .retry(2, 500)
-            .timeout(30_000)
-            .useAutoConnect(false)
-            .fail { _, s -> _state.value = LinkState.FAILED; Log.e(TAG, "connect failed: $s") }
+            .useAutoConnect(background)
+        if (!background) req.timeout(30_000)
+        req.fail { _, s -> _state.value = LinkState.FAILED; Log.e(TAG, "connect failed: $s") }
             .enqueue()
     }
 

@@ -14,6 +14,7 @@
 		7630BBE9725082AB4A3E5D58 /* ArtworkFetcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69C8F3987F5710FCE4A847E3 /* ArtworkFetcher.swift */; };
 		A23865388378AF66553C201A /* HealthStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50A027B2A0589CBC04DBB7AD /* HealthStore.swift */; };
 		E03F9FCEC73346A9F1D1A930 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3BFF44BFCFAEFE4A2B3C5F9E /* Assets.xcassets */; };
+		E5D6635B9EA2FE62DCFC1B6C /* Replier.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8CB761508551D8FBCA4C8AF /* Replier.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -26,6 +27,7 @@
 		58E003C57BDD9F417908C0C4 /* Bridge.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Bridge.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		69C8F3987F5710FCE4A847E3 /* ArtworkFetcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtworkFetcher.swift; sourceTree = "<group>"; };
 		7FCE4D5EE91735CC7D826092 /* BleServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BleServer.swift; sourceTree = "<group>"; };
+		C8CB761508551D8FBCA4C8AF /* Replier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Replier.swift; sourceTree = "<group>"; };
 		F3FDBB95CB51498415D62C73 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -41,6 +43,7 @@
 				F3FDBB95CB51498415D62C73 /* ContentView.swift */,
 				50A027B2A0589CBC04DBB7AD /* HealthStore.swift */,
 				015E0581D699A8D25C81E072 /* Info.plist */,
+				C8CB761508551D8FBCA4C8AF /* Replier.swift */,
 				2E596084B05F4F0B620D0AD6 /* RingAndCamera.swift */,
 			);
 			path = Bridge;
@@ -138,6 +141,7 @@
 				58D7D81A24E86B63C87AC988 /* BridgeProtocol.swift in Sources */,
 				0FE072A577B6451650C4C68D /* ContentView.swift in Sources */,
 				A23865388378AF66553C201A /* HealthStore.swift in Sources */,
+				E5D6635B9EA2FE62DCFC1B6C /* Replier.swift in Sources */,
 				1EDB7B7679A4C4885BE035BF /* RingAndCamera.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

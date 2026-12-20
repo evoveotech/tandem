@@ -29,7 +29,43 @@ Open `ios/Bridge/Bridge.xcodeproj` in Xcode → Signing → pick your Apple ID t
 run on your iPhone. Free Apple ID works (re-sign every 7 days, or use SideStore);
 a $99/yr developer account signs for a year.
 
-## 4. Remove the Bridge Ultra watch face (battery drain)
+## 4. Calls on the watch speaker (one-time toggle)
+
+The watch already pairs to the iPhone over classic Bluetooth — enabling the
+phone-audio profile routes call audio to the watch speaker/mic:
+
+1. On the **watch**: Settings → Connections → **Bluetooth**.
+2. Tap your iPhone in the paired list → enable **Calls** (phone call audio).
+3. Answer a call from the watch's incoming-call screen → audio plays on the
+   watch speaker, mic picks up your voice.
+
+Battery note: keeping the classic-BT call link costs some power — turn the
+toggle off if you don't use watch calls.
+
+## 5. Reply to SMS / WhatsApp from the watch
+
+iOS has no silent send-message API, so replies go through two Shortcuts you
+install once. The Shortcuts app flashes briefly on the iPhone when a reply
+sends.
+
+**"BridgeSMS" shortcut** (iMessage/SMS):
+1. Shortcuts app → **+** → name it **BridgeSMS**.
+2. Add action **Split Text** — input: *Shortcut Input*, separator: `|` (custom).
+3. Add action **Send Message** — message: *item 2* of Split result,
+   recipients: *item 1*.
+
+**"BridgeWhatsApp" shortcut** (WhatsApp):
+1. Same as above, named **BridgeWhatsApp**.
+2. Instead of Send Message, use **Send Message via WhatsApp** — message:
+   *item 2*, recipient: *item 1* (WhatsApp resolves the contact name).
+
+Then on the watch: open a notification in Bridge → tap **Reply** → pick a
+canned reply. The iOS app resolves the sender's name to a number via Contacts
+(grant Contacts permission on first launch) and fires the matching shortcut.
+Works best when the iPhone is unlocked; a locked phone may delay the send
+until next unlock.
+
+## 6. Remove the Bridge Ultra watch face (battery drain)
 
 The face and its complication providers were removed because they drained the
 battery. To clear it off the watch:

@@ -69,7 +69,7 @@ class DeviceScanner(context: Context) {
         }
 
         val settings = ScanSettings.Builder()
-            .setScanMode(ScanSettings.SCAN_MODE_LOW_LATENCY)
+            .setScanMode(ScanSettings.SCAN_MODE_LOW_POWER)
             .build()
         scanner.startScan(emptyList(), settings, callback)
 
