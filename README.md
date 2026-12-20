@@ -34,6 +34,7 @@ over Bluetooth and brings the two platforms together:
 | **Now-playing pill on the watch face** | Wear OS ongoing activity |
 
 <p align="center">
+  <img src="docs/screenshots/demo.gif" width="280" alt="Tandem running on the watch"/> &nbsp;
   <img src="docs/screenshots/notifications.png" width="280" alt="Notifications on the watch"/>
 </p>
 
