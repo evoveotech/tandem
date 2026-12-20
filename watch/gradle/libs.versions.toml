@@ -38,7 +38,7 @@ health-services = { group = "androidx.health", name = "health-services-client", 
 material-icons-extended = { group = "androidx.compose.material", name = "material-icons-extended" }
 
 junit = { group = "junit", name = "junit", version.ref = "junit" }
-wear-ongoing = { group = "androidx.wear", name = "wear-ongoing", version = "1.0.0" }
+wear-ongoing = { group = "androidx.wear", name = "wear-ongoing", version = "1.1.1" }
 wear-tiles = { group = "androidx.wear.tiles", name = "tiles", version.ref = "wearTiles" }
 protolayout-material = { group = "androidx.wear.protolayout", name = "protolayout-material", version = "1.3.0" }
 wear-tiles-tooling = { group = "androidx.wear.tiles", name = "tiles-tooling", version.ref = "wearTiles" }
