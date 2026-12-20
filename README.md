@@ -24,7 +24,11 @@ over Bluetooth and brings the two platforms together:
 
 | Feature | How |
 |---|---|
-| **iPhone notifications on the watch** | ANCS — with real per-app icons |
+| **iPhone notifications on the watch** | ANCS — with real per-app icons and **labeled action buttons** ("Accept", "Dismiss", "Like"…) |
+| **Per-app alert controls** | mute / hide-content / VIP per app, quiet hours, VIPs punch through |
+| **Focus (DND) sync** | iPhone Focus state mirrors to the watch — alerts stay quiet |
+| **Notification history** | bounded on-watch log, survives restarts, includes suppressed alerts |
+| **Wear OS tile** | glance at link state, iPhone battery, Focus, latest alert |
 | **Answer / decline calls** | ANCS notification actions |
 | **Call audio on the watch speaker/mic** | Classic-BT hands-free link |
 | **Canned SMS / WhatsApp replies** | watch → GATT → iOS Shortcuts |
@@ -37,6 +41,33 @@ over Bluetooth and brings the two platforms together:
   <img src="docs/screenshots/demo.gif" width="280" alt="Tandem running on the watch"/> &nbsp;
   <img src="docs/screenshots/notifications.png" width="280" alt="Notifications on the watch"/>
 </p>
+
+## Why Tandem over the paid apps
+
+The Galaxy-Watch-on-iPhone space has a handful of products — all closed-source,
+most paid or ad-supported, all cloud-tied. Tandem is the only one that is
+**free, MIT-licensed, and local-only**: no account, no analytics, no
+subscription, nothing leaves the devices except your own Bluetooth packets.
+
+| | **Tandem** | Lynio ($10–40) | Merge ($4–6/mo) | Bridge (free + ads) |
+|---|---|---|---|---|
+| Notifications | ✅ + real action buttons + history | ✅ | ✅ | ✅ |
+| Alert controls (mute/hide/VIP/quiet) | ✅ | partial | — | — |
+| Focus / DND sync | ✅ | ✅ | — | — |
+| Health → Apple Health | ✅ | ✅ | ✅ | paid tier |
+| Call answer/audio | ✅ | ✅ | ✅ | ✅ |
+| Camera shutter | ✅ (+ viewfinder planned) | — | ✅ | ✅ |
+| True replies from the watch | [#16](https://github.com/evoveotech/tandem/issues/16) — MAP/PBAP (no app has this) | — | — | — |
+| Siri from the watch | [#20](https://github.com/evoveotech/tandem/issues/20) | — | — | — |
+| Watch dialer + favorites | [#21](https://github.com/evoveotech/tandem/issues/21) | calls only | ✅ | — |
+| Internet sharing to watch | [#32](https://github.com/evoveotech/tandem/issues/32) | — | — | ✅ |
+| **Price** | **Free** | $10–40 | $36–72/yr | ads / freemium |
+| **Source** | **MIT** | closed | closed | closed |
+| **Cloud/account** | **none** | required | required | analytics |
+
+*Competitor rows reflect public feature listings as of Dec 2026 — tell us if
+we got one wrong. Galaxios (MIT, sideload-only) is the open-source sibling
+that proved MAP replies work; its implementation lives in our `reference/`.*
 
 ## Repository layout
 
@@ -83,7 +114,7 @@ PRDs live in that directory.
 
 - [#16](https://github.com/evoveotech/tandem/issues/16) **Real replies + contacts** — MAP/PBAP over Bluetooth Classic (reference code already in `reference/galaxios/classic/`)
 - [#17](https://github.com/evoveotech/tandem/issues/17) **Background execution** — iOS 26 keeps companions alive after force-quit
-- [#18](https://github.com/evoveotech/tandem/issues/18) **Notification controls** — per-app filters, quiet hours, content hiding, history
+- [#18](https://github.com/evoveotech/tandem/issues/18) ~~**Notification controls**~~ ✅ per-app mute/hide/VIP, quiet hours, action buttons, history — **shipped**; grouping + images next
 - [#19](https://github.com/evoveotech/tandem/issues/19) **Deep health sync** — sleep stages, SpO2, HRV, GPS routes, auto-sync
 - [#20](https://github.com/evoveotech/tandem/issues/20) **Siri button** — voice sessions over the existing HFP link (`AT+BVRA`)
 - [#21](https://github.com/evoveotech/tandem/issues/21) **Watch dialer** — outbound calls (`ATD`) + Favourites tile
@@ -92,12 +123,15 @@ PRDs live in that directory.
 
 **Nice-to-have**
 
-- [#24](https://github.com/evoveotech/tandem/issues/24) Focus/DND sync + Wear OS tile
+- [#24](https://github.com/evoveotech/tandem/issues/24) ~~Focus/DND sync + Wear OS tile~~ ✅ **shipped** — Focus suppresses alerts; tile shows link/battery/Focus
 - [#25](https://github.com/evoveotech/tandem/issues/25) Camera viewfinder (Wi-Fi Aware) + video/burst/countdown
 - [#26](https://github.com/evoveotech/tandem/issues/26) iOS widget/Live Activity + weather push
 - [#27](https://github.com/evoveotech/tandem/issues/27) Turn-by-turn nav card + Shortcut runner
 - [#32](https://github.com/evoveotech/tandem/issues/32) Internet sharing — watch surfs through the iPhone
 - [#33](https://github.com/evoveotech/tandem/issues/33) Multi-watch support
+- [#34](https://github.com/evoveotech/tandem/issues/34) CarPlay-resilient connection profiles
+- [#35](https://github.com/evoveotech/tandem/issues/35) iPhone-side watch settings (language, time, complications)
+- [#36](https://github.com/evoveotech/tandem/issues/36) Reminders sync
 
 **Moonshot**
 
@@ -106,7 +140,7 @@ PRDs live in that directory.
 - [#30](https://github.com/evoveotech/tandem/issues/30) Clipboard, calendar, file manager (galaxios parity)
 - [#31](https://github.com/evoveotech/tandem/issues/31) OTA watch-app updates — no more adb ritual
 
-Suggested order: reliability (#22, #17) → notification controls (#18) →
+Suggested order: reliability (#22, #17) → ~~notification controls (#18)~~ ✅ →
 MAP/PBAP (#16) → dialer (#21) → Siri (#20) → health (#19) → the rest.
 
 ## Contributing
