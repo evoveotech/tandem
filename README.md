@@ -70,6 +70,40 @@ packets, one-byte commands (ring/camera/battery/artwork), and reply relays.
 Everything else — icons, rings, replies — is rendered or routed on-device;
 there is no cloud dependency.
 
+## What's next
+
+A research pass (Dec 2026, `autoresearch/improve-261220-2108/`) mapped the
+competitive landscape and the EU DMA's iOS-opening features — the roadmap below
+is what fell out. Full PRDs live in that directory.
+
+**Must-have**
+
+- [#16](https://github.com/evoveotech/tandem/issues/16) **Real replies + contacts** — MAP/PBAP over Bluetooth Classic (reference code already in `reference/galaxios/classic/`)
+- [#17](https://github.com/evoveotech/tandem/issues/17) **Background execution** — iOS 26 keeps companions alive after force-quit
+- [#18](https://github.com/evoveotech/tandem/issues/18) **Notification controls** — per-app filters, quiet hours, content hiding, history
+- [#19](https://github.com/evoveotech/tandem/issues/19) **Deep health sync** — sleep stages, SpO2, HRV, GPS routes, auto-sync
+- [#20](https://github.com/evoveotech/tandem/issues/20) **Siri button** — voice sessions over the existing HFP link (`AT+BVRA`)
+- [#21](https://github.com/evoveotech/tandem/issues/21) **Watch dialer** — outbound calls (`ATD`) + Favourites tile
+- [#22](https://github.com/evoveotech/tandem/issues/22) **ANCS reliability** — Service-Changed gating, GATT cache, bounded reconnect
+- [#23](https://github.com/evoveotech/tandem/issues/23) **Find My Watch** — reverse ring + RSSI radar
+
+**Nice-to-have**
+
+- [#24](https://github.com/evoveotech/tandem/issues/24) Focus/DND sync + Wear OS tile
+- [#25](https://github.com/evoveotech/tandem/issues/25) Camera viewfinder (Wi-Fi Aware) + burst/countdown
+- [#26](https://github.com/evoveotech/tandem/issues/26) iOS widget/Live Activity + weather push
+- [#27](https://github.com/evoveotech/tandem/issues/27) Turn-by-turn nav card + Shortcut runner
+
+**Moonshot**
+
+- [#28](https://github.com/evoveotech/tandem/issues/28) Fall detection → SOS dial (experimental)
+- [#29](https://github.com/evoveotech/tandem/issues/29) EU Notification Forwarding (`AccessoryNotifications`)
+- [#30](https://github.com/evoveotech/tandem/issues/30) Clipboard, calendar, file manager (galaxios parity)
+- [#31](https://github.com/evoveotech/tandem/issues/31) OTA watch-app updates — no more adb ritual
+
+Suggested order: reliability (#22, #17) → notification controls (#18) →
+MAP/PBAP (#16) → dialer (#21) → Siri (#20) → health (#19) → the rest.
+
 ## Contributing
 
 Smart people welcome. See **[CONTRIBUTING.md](CONTRIBUTING.md)** — good first

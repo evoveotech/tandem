@@ -1,0 +1,26 @@
+{
+  "version": "2.1.0",
+  "source": "improve",
+  "timestamp": "2026-12-20",
+  "status": "COMPLETE",
+  "results_tsv": "results.tsv",
+  "findings": [
+    {"feature": "map-pbap-replies-contacts", "tier": "must-have", "confidence": "HIGH", "prd_path": "prd-map-pbap-replies-contacts.md"},
+    {"feature": "ios-background-execution", "tier": "must-have", "confidence": "HIGH", "prd_path": "prd-ios-background-execution.md"},
+    {"feature": "notification-controls", "tier": "must-have", "confidence": "HIGH", "prd_path": "prd-notification-controls.md"},
+    {"feature": "deep-health-sync", "tier": "must-have", "confidence": "HIGH", "prd_path": "prd-deep-health-sync.md"},
+    {"feature": "siri-button-hfp", "tier": "must-have", "confidence": "HIGH", "prd_path": "prd-siri-button-hfp.md"},
+    {"feature": "watch-dialer-favorites", "tier": "must-have", "confidence": "HIGH", "prd_path": "prd-watch-dialer-favorites.md"},
+    {"feature": "ancs-reliability", "tier": "must-have", "confidence": "HIGH", "prd_path": "prd-ancs-reliability.md"},
+    {"feature": "find-my-watch", "tier": "must-have", "confidence": "HIGH", "prd_path": "prd-find-my-watch.md"},
+    {"feature": "focus-sync-tile", "tier": "nice-to-have", "confidence": "MEDIUM-HIGH", "prd_path": "prd-focus-sync-tile.md"},
+    {"feature": "camera-viewfinder", "tier": "nice-to-have", "confidence": "MEDIUM-HIGH", "prd_path": "prd-camera-viewfinder.md"},
+    {"feature": "ios-widgets-weather", "tier": "nice-to-have", "confidence": "HIGH", "prd_path": "prd-ios-widgets-weather.md"},
+    {"feature": "nav-shortcut-runner", "tier": "nice-to-have", "confidence": "MEDIUM", "prd_path": "prd-nav-shortcut-runner.md"},
+    {"feature": "fall-detection-sos", "tier": "moonshot", "confidence": "MEDIUM", "prd_path": "prd-fall-detection-sos.md"},
+    {"feature": "eu-notification-forwarding", "tier": "moonshot", "confidence": "MEDIUM", "prd_path": "prd-eu-notification-forwarding.md"},
+    {"feature": "galaxios-parity-pack", "tier": "moonshot", "confidence": "MEDIUM", "prd_path": "prd-galaxios-parity-pack.md"},
+    {"feature": "ota-watch-updates", "tier": "moonshot", "confidence": "MEDIUM", "prd_path": "prd-ota-watch-updates.md"}
+  ],
+  "config": {"goal": "features for Tandem", "icp": "Galaxy+iPhone owners / Apple-switchers", "depth": "deep", "categories_explored": 5, "insights_total": 25, "prds_generated": 16}
+}
