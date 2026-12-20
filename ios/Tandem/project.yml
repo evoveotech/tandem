@@ -40,3 +40,16 @@ targets:
         DEVELOPMENT_TEAM: V64Y34CXW2
 
         CODE_SIGN_STYLE: Automatic
+    scheme:
+      testTargets: [TandemUITests]
+  TandemUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources: [TandemUITests]
+    dependencies:
+      - target: Tandem
+    settings:
+      base:
+        DEVELOPMENT_TEAM: V64Y34CXW2
+        GENERATE_INFOPLIST_FILE: YES

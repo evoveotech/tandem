@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		12EB17EEAF9694B1895AB4AE /* TandemUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 107934CB558EA64720394F76 /* TandemUITests.swift */; };
 		29C3D9CDE7264D42AC79CDC9 /* Replier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F8DA24AC8EFB0880229CBAF /* Replier.swift */; };
 		3216D4712B7BD132744EED9B /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 42C16C60D04FAA8C5F9AE0B9 /* PrivacyInfo.xcprivacy */; };
 		488FBEAF0BF7DD672EA1AB62 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0ADA80FFA2E1E44D0F51ED20 /* Assets.xcassets */; };
@@ -18,10 +19,22 @@
 		FA0F94FEBD621D4FDAAB02D4 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F733EAA64AA778277DB05FCA /* ContentView.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		E5534285717512470A272EA5 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 65C5B6802EBC009E346053A9 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8CE1F118854B2D568517693A;
+			remoteInfo = Tandem;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		0ADA80FFA2E1E44D0F51ED20 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		107934CB558EA64720394F76 /* TandemUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TandemUITests.swift; sourceTree = "<group>"; };
 		209854DCB6C4CA9EF86AEDDB /* Tandem.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Tandem.entitlements; sourceTree = "<group>"; };
 		2AFEADD09039AC5245730C15 /* TandemProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TandemProtocol.swift; sourceTree = "<group>"; };
+		36ABA4431BCAC85E00C4C62F /* TandemUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TandemUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		3F8DA24AC8EFB0880229CBAF /* Replier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Replier.swift; sourceTree = "<group>"; };
 		42C16C60D04FAA8C5F9AE0B9 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		55A643A6AEAB57161082A30C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -52,10 +65,19 @@
 			path = Tandem;
 			sourceTree = "<group>";
 		};
+		826B8821B9D13CF8014B2982 /* TandemUITests */ = {
+			isa = PBXGroup;
+			children = (
+				107934CB558EA64720394F76 /* TandemUITests.swift */,
+			);
+			path = TandemUITests;
+			sourceTree = "<group>";
+		};
 		90B0D721ADB7BDABE34F39FF /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				5F53D395A66ABC2A47446876 /* Tandem.app */,
+				36ABA4431BCAC85E00C4C62F /* TandemUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -64,6 +86,7 @@
 			isa = PBXGroup;
 			children = (
 				0216488B340A087B291983D5 /* Tandem */,
+				826B8821B9D13CF8014B2982 /* TandemUITests */,
 				90B0D721ADB7BDABE34F39FF /* Products */,
 			);
 			sourceTree = "<group>";
@@ -71,6 +94,24 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		478185C79D894ECF1EEE635B /* TandemUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A54F9C4699D7BDB702F44ABD /* Build configuration list for PBXNativeTarget "TandemUITests" */;
+			buildPhases = (
+				034657D71E5B6215B354265A /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				6412DF1E55106F9C1F767B20 /* PBXTargetDependency */,
+			);
+			name = TandemUITests;
+			packageProductDependencies = (
+			);
+			productName = TandemUITests;
+			productReference = 36ABA4431BCAC85E00C4C62F /* TandemUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 		8CE1F118854B2D568517693A /* Tandem */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 98C0B197E4080EAA779C817C /* Build configuration list for PBXNativeTarget "Tandem" */;
@@ -98,6 +139,10 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
+					478185C79D894ECF1EEE635B = {
+						DevelopmentTeam = V64Y34CXW2;
+						TestTargetID = 8CE1F118854B2D568517693A;
+					};
 					8CE1F118854B2D568517693A = {
 						DevelopmentTeam = V64Y34CXW2;
 						ProvisioningStyle = Automatic;
@@ -119,6 +164,7 @@
 			projectRoot = "";
 			targets = (
 				8CE1F118854B2D568517693A /* Tandem */,
+				478185C79D894ECF1EEE635B /* TandemUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -136,6 +182,14 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		034657D71E5B6215B354265A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				12EB17EEAF9694B1895AB4AE /* TandemUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		4E54CE9230FCBF9DA0BBD1EC /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -151,6 +205,14 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		6412DF1E55106F9C1F767B20 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8CE1F118854B2D568517693A /* Tandem */;
+			targetProxy = E5534285717512470A272EA5 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		0CF2B687895DB98B0E229CD7 /* Release */ = {
@@ -270,6 +332,25 @@
 			};
 			name = Debug;
 		};
+		55AC91430F18BA8197502B45 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				DEVELOPMENT_TEAM = V64Y34CXW2;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.evoveotech.TandemUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Tandem;
+			};
+			name = Release;
+		};
 		78EFA9569B9534580DA5D890 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -291,6 +372,25 @@
 				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
+		};
+		AB22AE2B41D3A623ECFC6059 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				DEVELOPMENT_TEAM = V64Y34CXW2;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.evoveotech.TandemUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Tandem;
+			};
+			name = Debug;
 		};
 		AED94A8BF873E145860A2BF3 /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -322,6 +422,15 @@
 			buildConfigurations = (
 				AED94A8BF873E145860A2BF3 /* Debug */,
 				78EFA9569B9534580DA5D890 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A54F9C4699D7BDB702F44ABD /* Build configuration list for PBXNativeTarget "TandemUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AB22AE2B41D3A623ECFC6059 /* Debug */,
+				55AC91430F18BA8197502B45 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

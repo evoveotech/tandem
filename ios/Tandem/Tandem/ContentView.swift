@@ -55,7 +55,9 @@ struct TandemApp: App {
         camera.prepare()
         Replier.requestAuthorization()
         Task { await ArtworkFetcher.requestAuthorization() }
-        Task { try? await health.authorize() }
+        if !ProcessInfo.processInfo.arguments.contains("-uiTestsSkipAuth") {
+            Task { try? await health.authorize() }
+        }
     }
 }
 
