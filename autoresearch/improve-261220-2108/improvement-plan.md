@@ -97,3 +97,43 @@ camera shutter, watch battery readout, now-playing pill, boot receiver.
 HIGH = 3+ corroborating sources or in-repo reference code. MEDIUM = 1-2 sources or
 needs on-device validation (agent has no hardware — everything lands as COMPILED
 until you verify on the Watch 5 Pro + iPhone 16).
+
+## Post-hoc: Orienlabs Bridge README parity check (added 2026-12-20)
+
+Full README feature list mapped — coverage verdict:
+
+| Bridge feature | Tandem status |
+|---|---|
+| Bidirectional notif sync/dismiss | SHIPPED |
+| Rich previews (images, actions, quick replies) | Actions+images → #18 scope; replies → #16 (better: real MAP replies) |
+| App grouping, per-app controls, history | #18 (expanded) |
+| Health sync incl. real-time streaming | #19 (expanded) + body comp (better) |
+| Media + artwork + bezel volume | SHIPPED |
+| Contact sync | #16 PBAP (better: recents too) |
+| Camera shutter + video modes | #25 (expanded; better: live viewfinder) |
+| Auto-connect / service mode / battery opt | #17, #22 |
+| Find device both ways | #23 |
+| Watch app manager + screenshots | #30 (expanded) |
+| **Internet sharing** | NEW issue #32 |
+| **Multi-watch** (Pro) | NEW issue #33 |
+| Analytics | Rejected by design — local-only is the differentiator |
+
+## Post-hoc: Orienlabs Bridge README parity check (added 2026-12-20)
+
+Full README feature list mapped — coverage verdict:
+
+| Bridge feature | Tandem status |
+|---|---|
+| Bidirectional notif sync/dismiss | SHIPPED |
+| Rich previews (images, actions, quick replies) | Actions+images -> #18 scope; replies -> #16 (better: real MAP replies) |
+| App grouping, per-app controls, history | #18 (expanded) |
+| Health sync incl. real-time streaming | #19 (expanded) + body comp (better) |
+| Media + artwork + bezel volume | SHIPPED |
+| Contact sync | #16 PBAP (better: recents too) |
+| Camera shutter + video modes | #25 (expanded; better: live viewfinder) |
+| Auto-connect / service mode / battery opt | #17, #22 |
+| Find device both ways | #23 |
+| Watch app manager + screenshots | #30 (expanded) |
+| **Internet sharing** | NEW issue #32 |
+| **Multi-watch** (Pro) | NEW issue #33 |
+| Analytics | Rejected by design — local-only is the differentiator |

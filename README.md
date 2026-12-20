@@ -73,8 +73,11 @@ there is no cloud dependency.
 ## What's next
 
 A research pass (Dec 2026, `autoresearch/improve-261220-2108/`) mapped the
-competitive landscape and the EU DMA's iOS-opening features — the roadmap below
-is what fell out. Full PRDs live in that directory.
+competitive landscape — including every feature in Orienlabs Bridge — plus the
+EU DMA's iOS-opening features. The roadmap below is what fell out: Bridge
+parity **plus** real MAP/PBAP replies, Siri, a real dialer, Focus sync, and
+fall detection — free, open, and local-only (no analytics, no account). Full
+PRDs live in that directory.
 
 **Must-have**
 
@@ -90,9 +93,11 @@ is what fell out. Full PRDs live in that directory.
 **Nice-to-have**
 
 - [#24](https://github.com/evoveotech/tandem/issues/24) Focus/DND sync + Wear OS tile
-- [#25](https://github.com/evoveotech/tandem/issues/25) Camera viewfinder (Wi-Fi Aware) + burst/countdown
+- [#25](https://github.com/evoveotech/tandem/issues/25) Camera viewfinder (Wi-Fi Aware) + video/burst/countdown
 - [#26](https://github.com/evoveotech/tandem/issues/26) iOS widget/Live Activity + weather push
 - [#27](https://github.com/evoveotech/tandem/issues/27) Turn-by-turn nav card + Shortcut runner
+- [#32](https://github.com/evoveotech/tandem/issues/32) Internet sharing — watch surfs through the iPhone
+- [#33](https://github.com/evoveotech/tandem/issues/33) Multi-watch support
 
 **Moonshot**
 
